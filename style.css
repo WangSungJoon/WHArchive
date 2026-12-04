@@ -55,6 +55,12 @@ main{max-width:var(--max);margin:0 auto;padding:20px var(--gut) 64px}
 h2{font-size:var(--t-title);font-weight:800;margin-bottom:10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 h2 small{font-size:var(--t-meta);font-weight:500;color:var(--muted-fg)}
 h3{font-size:var(--t-section);font-weight:800;margin-bottom:8px}
+.mi{width:44px;height:44px;object-fit:contain;flex:none;margin-left:auto;align-self:center}
+h3:has(>.mi){display:flex;align-items:center;gap:8px}
+h3>.mi{width:36px;height:36px}
+.duo{display:inline-flex;vertical-align:middle;margin-right:6px}
+.duo img{width:30px;height:30px}
+.duo img+img{margin-left:-10px}
 
 .box{border:1.5px solid var(--line);background:var(--card)}
 .pad{padding:16px}

@@ -6,6 +6,7 @@
   const C = D.common || {};
   const SHORT = {santafe: '싼타페 HEV', gv70: 'GV70'};
   const $ = id => document.getElementById(id);
+  const mi = n => `<img class="mi" src="img/m/${n}.webp" alt="" aria-hidden="true">`; // 우리·두리 감정 이미지
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const won = n => n == null ? '–' : Math.round(n).toLocaleString('ko-KR') + '원';
   const man = n => n == null ? '–' : n.toLocaleString('ko-KR') + '만원';
@@ -66,7 +67,7 @@
   const row = (label, cell) => `<tr><th scope="row">${label}</th>${cars.map(cell).join('')}</tr>`;
   const C0 = C.brief || {};
   $('v-home').innerHTML = `
-    ${C0.keyPoints?.length ? `<div class="box pad key"><h3>지금 알아둘 것</h3>${list(C0.keyPoints)}</div>` : ''}
+    ${C0.keyPoints?.length ? `<div class="box pad key"><h3>지금 알아둘 것${mi('doori_surprised')}</h3>${list(C0.keyPoints)}</div>` : ''}
     <div class="g2">${cars.map(c => `<a class="box car" href="#${c.id}" style="${carVar(c)}">
       <div class="car-photo"><img src="${esc(heroImg(c))}" alt="${esc(c.name)}"></div>
       <div class="car-body">
@@ -83,7 +84,7 @@
       </div></a>`).join('')}</div>
 
     <div>
-      <h2>한눈에 비교</h2>
+      <h2>한눈에 비교${mi('woori_thinking')}</h2>
       ${fuelBar()}
       <table class="cmp num">
         <thead><tr><th></th>${cars.map(c => `<th scope="col" style="${carVar(c)}"><a href="#${c.id}"><i class="dot"></i>${SHORT[c.id]}</a></th>`).join('')}</tr></thead>
@@ -104,7 +105,7 @@
     </div>
 
     <div>
-      <h2>색상 계열 비교</h2>
+      <h2>색상 계열 비교${mi('doori_happy')}</h2>
       <div class="seg" id="crossMode" role="group" aria-label="외장·내장">
         <button type="button" data-mode="ext" aria-pressed="true">외장</button>
         <button type="button" data-mode="int" aria-pressed="false">내장</button>
@@ -211,7 +212,7 @@
       </div>
 
       ${c.interiorColors?.length ? `<div>
-        <h2>내장 색상</h2>
+        <h2>내장 색상${mi('woori_happy')}</h2>
         <div class="ints">${c.interiorColors.map(x => `<figure class="int">
           ${x.img ? `<button type="button" data-src="${esc(x.img)}" data-cap="${esc(c.name + ' · 내장 ' + x.name)}"><img src="${esc(x.img)}" alt="${esc(c.name + ' 내장 ' + x.name)}" loading="lazy"></button>` : `<div class="ph" style="background:${esc(x.hex || 'var(--surface)')}"></div>`}
           <figcaption><b>${esc(x.name)}</b>${x.trims ? `<span class="meta">${esc(x.trims)}</span>` : ''}</figcaption>
@@ -219,12 +220,12 @@
       </div>` : ''}
 
       <div class="g2">
-        <div class="box pad"><h3>좋은 점</h3>${list(b.pros || c.pros, 'bul pros')}</div>
-        <div class="box pad"><h3>아쉬운 점</h3>${list(b.cons || c.cons, 'bul cons')}</div>
+        <div class="box pad"><h3>좋은 점${mi('doori_happy')}</h3>${list(b.pros || c.pros, 'bul pros')}</div>
+        <div class="box pad"><h3>아쉬운 점${mi('doori_sad')}</h3>${list(b.cons || c.cons, 'bul cons')}</div>
       </div>
 
       <div>
-        <h2>트림별 가격 <small>${esc(b.priceBasis || '')}</small></h2>
+        <h2>트림별 가격 <small>${esc(b.priceBasis || '')}</small>${mi('doori_thinking')}</h2>
         <table class="trims num">
           <thead><tr><th>트림</th><th>가격</th><th>연비</th></tr></thead>
           <tbody>${(c.trims || []).map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${man(t.price)}</td><td>${t.efficiency ? t.efficiency.toFixed(1) : '–'}</td></tr>`).join('')}</tbody>
@@ -233,7 +234,7 @@
 
       <div class="g2">
         <div class="box pad"><h3>안전·편의</h3>${list(b.safety || c.safety, 'chips')}<p class="meta" style="margin-top:10px">보증: ${esc(b.warranty || c.warranty)}</p></div>
-        <div class="box pad"><h3>지점 전시</h3><ul class="disp">${displayRows(c)}</ul>
+        <div class="box pad"><h3>지점 전시${mi('woori_sleepy')}</h3><ul class="disp">${displayRows(c)}</ul>
           ${near.length ? `<p class="meta" style="margin-top:8px">근처 전시: ${near.map(n => `${esc(n.name)} ${n.phone ? `<a href="tel:${esc(n.phone.replace(/[^\d+]/g, ''))}">${esc(n.phone)}</a>` : ''}`).join(' · ')}</p>` : ''}
           <div class="btns"><a class="btn" href="#branch">지점 정보</a></div></div>
       </div>
@@ -286,7 +287,7 @@
   /* ── 지점 ── */
   $('v-branch').innerHTML = `
     <div>
-      <h2>마곡 · 영등포 · 종로 <small>${C.displayCheckedAt ? `전시 현황 ${esc(C.displayCheckedAt)} 기준 · 수시 변동` : ''}</small></h2>
+      <h2>마곡 · 영등포 · 종로 <small>${C.displayCheckedAt ? `전시 현황 ${esc(C.displayCheckedAt)} 기준 · 수시 변동` : ''}</small>${mi('woori_neutral')}</h2>
       <div class="g3">${(C.branches || []).map(b => `<article class="box pad branch">
         <h3>${esc(b.name)} <span class="tag">${esc(b.type)}</span></h3>
         <div class="addr">${esc(b.address)}</div>
@@ -302,7 +303,7 @@
     </div>
 
     ${C.genesisShowrooms?.length ? `<div>
-      <h2>GV70 실물 — 제네시스 전시장</h2>
+      <h2>GV70 실물 — 제네시스 전시장${mi('doori_neutral')}</h2>
       ${C.genesisSalesNote ? `<p class="meta" style="margin:-4px 0 10px">${esc(C.genesisSalesNote)}</p>` : ''}
       <div class="g3">${C.genesisShowrooms.map(g => `<article class="box pad">
         <h3>${esc(g.name)}</h3><div class="addr">${esc(g.address)}</div>${g.display ? `<p class="meta" style="margin-top:6px">${esc(g.display)}</p>` : ''}
@@ -310,7 +311,7 @@
     </div>` : ''}
 
     <div class="box pad">
-      <h3>전시차·시승 직접 확인</h3>
+      <h3>전시차·시승 직접 확인${mi('woori_greeting')}</h3>
       ${C0.howTo?.length ? `<ol class="steps">${C0.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p>${esc(C.howToCheckDisplay)}</p>`}
     </div>`;
 
