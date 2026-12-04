@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>차량 선택 브리핑</title>
-<meta name="description" content="투싼 하이브리드 · 싼타페 하이브리드 · 제네시스 GV70 — 처음 차를 고르는 사람을 위한 가격·연비·주유비·색상·전시 지점 비교">
+<meta name="description" content="투싼 하이브리드 · 싼타페 하이브리드 · 제네시스 GV70 비교 — 가격·연비·주유비·색상·전시 지점">
 <meta name="theme-color" content="#e5e3dc">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
@@ -12,98 +12,25 @@
 </head>
 <body>
 
-<nav class="nav" aria-label="목차">
-  <div class="nav-in">
-    <a href="#top">한눈에</a>
-    <a href="#money">돈 비교</a>
-    <a href="#trims">트림·가격</a>
-    <a href="#colors">색상</a>
-    <a href="#check">초보자 체크</a>
-    <a href="#benefits">혜택·팁</a>
-    <a href="#branches">지점·전시차</a>
-    <a href="#sources">출처</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home">차량 선택 브리핑<span class="beta">BETA</span></a>
+    <nav class="tabs" aria-label="페이지">
+      <a href="#home" data-v="home">종합</a>
+      <a href="#tucson" data-v="tucson"><i class="dot" style="--car:var(--c-tucson)"></i>투싼 HEV</a>
+      <a href="#santafe" data-v="santafe"><i class="dot" style="--car:var(--c-santafe)"></i>싼타페 HEV</a>
+      <a href="#gv70" data-v="gv70"><i class="dot" style="--car:var(--c-gv70)"></i>GV70</a>
+      <a href="#branch" data-v="branch">지점·전시</a>
+    </nav>
   </div>
-</nav>
+</header>
 
 <main>
-  <section id="top">
-    <div class="eyebrow">CAR BRIEFING<span class="beta">BETA</span></div>
-    <h1>투싼 하이브리드 · 싼타페 하이브리드 · GV70<br>처음 차 고르는 사람을 위한 비교</h1>
-    <p class="lead">전문 수치는 빼고 <b>가격 · 연비 · 기름값 · 크기 · 색상 · 어디서 볼 수 있는지</b>만 모았습니다. <span id="asOf"></span></p>
-    <div class="grid3" id="cards"></div>
-  </section>
-
-  <section id="money">
-    <h2><span class="no">01</span>돈 비교 — 차값과 기름값</h2>
-    <p class="lead">기름값과 한 달 주행거리를 바꾸면 아래 계산이 바로 바뀝니다.</p>
-    <div class="box fuelbar">
-      <label>휘발유 <input id="fuel" type="number" inputmode="numeric" min="1000" max="3000" step="10"> 원/L</label>
-      <label>한 달에 <input id="km" type="number" inputmode="numeric" min="100" max="10000" step="100" value="1000"> km 운전</label>
-      <span class="meta" id="fuelSrc"></span>
-    </div>
-    <div class="tbl-wrap"><table id="moneyTbl"></table></div>
-    <p class="hint">연비는 정부 공인 복합연비 기준입니다. 실제 연비는 운전 습관·계절·도로에 따라 10~20% 정도 달라질 수 있습니다. 주유비는 '가득 주유' = 연료탱크 용량 × 기름값으로 계산했습니다(실제로는 경고등이 켜진 뒤 넣으므로 조금 적게 듭니다).</p>
-  </section>
-
-  <section id="trims">
-    <h2><span class="no">02</span>트림(등급)별 가격</h2>
-    <p class="lead">트림은 같은 차의 '등급'입니다. 위로 갈수록 편의·안전 장비가 늘고 비싸집니다.</p>
-    <div id="trimList"></div>
-  </section>
-
-  <section id="colors">
-    <h2><span class="no">03</span>색상 — 외장 × 내장 조합 보기</h2>
-    <p class="lead">차를 고른 뒤 색 칩을 누르면 사진이 바뀝니다. 오른쪽 위에 작은 네모가 붙은 칩은 공식 사진을 찾지 못해 색만 보여 주는 칩입니다.</p>
-    <div class="seg" id="colorCar" role="group" aria-label="차량 선택"></div>
-    <div class="combo">
-      <div>
-        <div class="stage" id="extStage"></div>
-        <div class="swatches" id="extSw" role="group" aria-label="외장 색상"></div>
-        <div class="picked" id="extName"></div>
-      </div>
-      <div>
-        <div class="stage photo" id="intStage"></div>
-        <div class="swatches" id="intSw" role="group" aria-label="내장 색상"></div>
-        <div class="picked" id="intName"></div>
-      </div>
-    </div>
-    <p class="hint" id="colorRules"></p>
-
-    <h3 style="margin-top:28px">세 차의 비슷한 색 나란히 보기</h3>
-    <div class="seg" id="crossMode" role="group" aria-label="외장·내장 선택">
-      <button type="button" data-mode="ext" aria-pressed="true">외장</button>
-      <button type="button" data-mode="int" aria-pressed="false">내장</button>
-    </div>
-    <div class="cross" id="cross"></div>
-  </section>
-
-  <section id="check">
-    <h2><span class="no">04</span>초보자 체크포인트</h2>
-    <p class="lead">누구에게 맞는지, 좋은 점과 아쉬운 점, 꼭 알아둘 안전 장비.</p>
-    <div class="grid3" id="checks"></div>
-  </section>
-
-  <section id="benefits">
-    <h2><span class="no">05</span>구매 혜택 · 팁</h2>
-    <div class="grid3" id="benefitGrid" style="grid-template-columns:1fr"></div>
-  </section>
-
-  <section id="branches">
-    <h2><span class="no">06</span>마곡 · 영등포 · 종로 지점과 전시차</h2>
-    <p class="lead">전시차는 수시로 바뀝니다. 방문 전에 꼭 전화로 확인하세요.</p>
-    <div class="grid3" id="branchGrid"></div>
-    <div id="genesis"></div>
-    <div class="box pad" style="margin-top:12px">
-      <h3>전시차 직접 확인하는 방법</h3>
-      <div id="howTo"></div>
-    </div>
-  </section>
-
-  <section id="sources">
-    <h2><span class="no">07</span>출처</h2>
-    <ul class="sources" id="srcList"></ul>
-    <footer>베타 브리핑 · 가격·색상·전시 여부는 바뀔 수 있으니 계약 전 공식 견적과 지점 확인이 필요합니다. 차량 이미지 출처: 현대자동차·제네시스 공식 사이트(개인 비교용).</footer>
-  </section>
+  <section class="view" id="v-home" data-v="home" aria-label="종합 브리핑"></section>
+  <section class="view" id="v-tucson" data-v="tucson" hidden></section>
+  <section class="view" id="v-santafe" data-v="santafe" hidden></section>
+  <section class="view" id="v-gv70" data-v="gv70" hidden></section>
+  <section class="view" id="v-branch" data-v="branch" aria-label="지점·전시" hidden></section>
 </main>
 
 <dialog class="lb" id="lb">

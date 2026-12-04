@@ -1,155 +1,165 @@
-/* 렌더러 — 데이터는 data.js(window.DATA)에서 온다.
-   data.js 재생성: python3 merge.py  (data/*.json → data.js) */
+/* 렌더러 — 데이터: data.js(window.DATA). 재생성: python3 merge.py
+   페이지: #home(종합) · #tucson · #santafe · #gv70 · #branch (해시 라우팅) */
 (() => {
   const D = window.DATA;
-  const ORDER = ['tucson', 'santafe', 'gv70'];
-  const cars = ORDER.map(id => D.cars.find(c => c.id === id)).filter(Boolean);
+  const cars = ['tucson', 'santafe', 'gv70'].map(id => D.cars.find(c => c.id === id)).filter(Boolean);
   const C = D.common || {};
+  const SHORT = {tucson: '투싼 HEV', santafe: '싼타페 HEV', gv70: 'GV70'};
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const won = n => n == null ? '–' : Math.round(n).toLocaleString('ko-KR') + '원';
-  const man = n => {
-    if (n == null) return '–';
-    const eok = Math.floor(n / 10000), rest = Math.round(n % 10000);
-    return eok ? `${eok}억${rest ? ' ' + rest.toLocaleString('ko-KR') + '만' : ''}원` : n.toLocaleString('ko-KR') + '만원';
-  };
-  const range = (a, b, f) => a == null ? '–' : (b == null || a === b ? f(a) : `${f(a)} ~ ${f(b)}`);
-  const kml = n => n == null ? '–' : n.toFixed(1) + 'km/L';
+  const man = n => n == null ? '–' : n.toLocaleString('ko-KR') + '만원';
+  const manR = (a, b) => a == null ? '–' : b == null || a === b ? man(a) : `${a.toLocaleString('ko-KR')}~${man(b)}`;
+  const kml = (a, b) => a == null ? '–' : (b == null || a === b ? a.toFixed(1) : `${a.toFixed(1)}~${b.toFixed(1)}`) + 'km/L';
+  const wb = s => esc(s).replace(/~/g, '~<wbr>');  // 범위는 '~' 뒤에서만 줄바꿈
   const carVar = c => `--car:var(--c-${c.id})`;
-  const hero = c => c.exteriorColors?.find(x => x.img) || null;
+  const B = c => c.brief || {};
+  const list = (arr, cls = 'bul') => arr?.length ? `<ul class="${cls}">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const srcList = arr => arr?.length ? `<ul class="src">${arr.filter(s => s?.url).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join('')}</ul>` : '';
+  const heroImg = c => c.exteriorColors?.find(x => x.img)?.img || c.gallery?.[0]?.src;
+  const stClass = s => /있음|확인됨/.test(s || '') ? 'yes' : /없음/.test(s || '') ? 'no' : 'ask';
+  const tel = p => p ? `<a class="btn" href="tel:${esc(String(p).replace(/[^\d+]/g, ''))}">전화 ${esc(p)}</a>` : '';
+  const mapBtn = u => u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">지도</a>` : '';
 
-  $('asOf').textContent = `조사 기준일 ${C.asOf || cars[0]?.asOf || ''}`;
+  /* ── 기름값 상태 — 종합 카드·비교표·차종 페이지가 공유 ── */
+  const fp = C.fuelPrice || {};
+  const fuel = {p: Math.round(fp.seoulGasoline || fp.nationalGasoline || 1900), km: 1000};
+  const fpDay = String(fp.date || '').slice(0, 10);
+  const calc = c => {
+    const t = c.fuel?.tankL, lo = c.efficiency?.min, hi = c.efficiency?.max ?? lo;
+    return {
+      full: t ? t * fuel.p : null,
+      reach: t && lo ? [Math.round(t * lo / 10) * 10, Math.round(t * hi / 10) * 10] : null,
+      month: hi ? [Math.round(fuel.km / hi * fuel.p / 1000) * 1000, Math.round(fuel.km / lo * fuel.p / 1000) * 1000] : null,
+    };
+  };
+  const wonR = r => r ? (r[0] === r[1] ? won(r[0]) : `${r[0].toLocaleString('ko-KR')}~${won(r[1])}`) : '–';
+  function refreshFuel() {
+    cars.forEach(c => {
+      const k = calc(c);
+      document.querySelectorAll(`[data-full="${c.id}"]`).forEach(el => el.textContent = won(k.full));
+      document.querySelectorAll(`[data-month="${c.id}"]`).forEach(el => el.innerHTML = wb(wonR(k.month)));
+      document.querySelectorAll(`[data-reach="${c.id}"]`).forEach(el => el.innerHTML = k.reach ? wb(`${k.reach[0].toLocaleString('ko-KR')}~${k.reach[1].toLocaleString('ko-KR')}km`) : '–');
+    });
+    const cheapest = (f) => { const v = cars.map(c => f(calc(c))); const m = Math.min(...v.filter(x => x != null)); return cars.filter((_, i) => v[i] === m).map(c => c.id); };
+    document.querySelectorAll('.cmp [data-best]').forEach(el => el.classList.remove('best'));
+    cheapest(k => k.full).forEach(id => document.querySelector(`.cmp [data-full="${id}"]`)?.classList.add('best'));
+    cheapest(k => k.month?.[0]).forEach(id => document.querySelector(`.cmp [data-month="${id}"]`)?.classList.add('best'));
+    document.querySelectorAll('[data-kmlabel]').forEach(el => el.textContent = fuel.km.toLocaleString('ko-KR') + 'km');
+  }
+  const fuelBar = () => `<div class="fuelbar">
+      <label>휘발유 <input data-fuel="p" type="number" inputmode="numeric" min="1000" max="3000" step="10" value="${fuel.p}"> 원/L</label>
+      <label>월 주행 <input data-fuel="km" type="number" inputmode="numeric" min="100" max="10000" step="100" value="${fuel.km}"> km</label>
+      <span class="meta">${fpDay ? `오피넷 ${esc(fpDay)} 서울 평균 ${won(fp.seoulGasoline)}` : ''}</span>
+    </div>`;
+  document.addEventListener('input', e => {
+    const k = e.target.dataset?.fuel; if (!k) return;
+    fuel[k] = +e.target.value || 0;
+    document.querySelectorAll(`[data-fuel="${k}"]`).forEach(x => { if (x !== e.target) x.value = e.target.value; });
+    refreshFuel();
+  });
 
-  /* ── 한눈에 카드 ── */
-  $('cards').innerHTML = cars.map(c => {
-    const h = hero(c), g = c.gallery?.[0];
-    const src = h?.img || g?.src;
-    return `<article class="box car" style="${carVar(c)}">
-      <div class="car-photo ${h ? 'cut' : ''}">${src ? `<img src="${esc(src)}" alt="${esc(c.name)}" loading="lazy">` : '<span class="muted">사진 준비 중</span>'}</div>
+  /* ── 종합 ── */
+  const minId = f => { const v = cars.map(f); const m = Math.min(...v.filter(x => x != null)); return cars[v.indexOf(m)]?.id; };
+  const maxId = f => { const v = cars.map(f); const m = Math.max(...v.filter(x => x != null)); return cars[v.indexOf(m)]?.id; };
+  const cheapStart = minId(c => c.priceRange?.min), bestEff = maxId(c => c.efficiency?.max);
+  const row = (label, cell) => `<tr><th scope="row">${label}</th>${cars.map(cell).join('')}</tr>`;
+  const C0 = C.brief || {};
+  $('v-home').innerHTML = `
+    ${C0.keyPoints?.length ? `<div class="box pad key"><h3>지금 알아둘 것</h3>${list(C0.keyPoints)}</div>` : ''}
+    <div class="g3">${cars.map(c => `<a class="box car" href="#${c.id}" style="${carVar(c)}">
+      <div class="car-photo"><img src="${esc(heroImg(c))}" alt="${esc(c.name)}"></div>
       <div class="car-body">
         <div class="car-name"><i class="dot"></i>${esc(c.name)}</div>
-        <div class="meta">${esc(c.segment)} · ${esc(c.modelYear)}</div>
-        <p style="margin:0">${esc(c.oneLine)}</p>
-        <dl class="kv num" style="margin-top:auto">
-          <dt>가격</dt><dd>${range(c.priceRange?.min, c.priceRange?.max, man)}</dd>
-          <dt>연비</dt><dd>${range(c.efficiency?.min, c.efficiency?.max, kml)}</dd>
+        <div class="tagline">${esc(B(c).tagline || c.oneLine)}</div>
+        <dl class="kv num">
+          <dt>가격</dt><dd>${manR(c.priceRange?.min, c.priceRange?.max)}</dd>
+          <dt>연비</dt><dd>${kml(c.efficiency?.min, c.efficiency?.max)}</dd>
           <dt>가득 주유</dt><dd data-full="${c.id}"></dd>
           <dt>좌석</dt><dd>${esc(c.body?.seats)}인승</dd>
         </dl>
-      </div></article>`;
-  }).join('');
+        <div class="fit meta">${esc((B(c).fit || []).join(' · '))}</div>
+        <span class="more">상세 보기 →</span>
+      </div></a>`).join('')}</div>
 
-  /* ── 돈 비교 (기름값 입력 → 재계산) ── */
-  const fp = C.fuelPrice || {};
-  $('fuel').value = fp.seoulGasoline || fp.nationalGasoline || 1700;
-  $('fuelSrc').innerHTML = fp.date
-    ? `오피넷 ${esc(fp.date)} 기준 · 서울 ${won(fp.seoulGasoline)} / 전국 ${won(fp.nationalGasoline)}${fp.premiumGasoline ? ` / 고급휘발유 ${won(fp.premiumGasoline)}` : ''}`
-    : '기름값 조사 중 — 직접 입력하세요';
+    <div>
+      <h2>한눈에 비교</h2>
+      ${fuelBar()}
+      <table class="cmp num">
+        <thead><tr><th></th>${cars.map(c => `<th scope="col" style="${carVar(c)}"><a href="#${c.id}"><i class="dot"></i>${SHORT[c.id]}</a></th>`).join('')}</tr></thead>
+        <tbody>
+          ${row('시작 가격', c => `<td class="${c.id === cheapStart ? 'best' : ''}"><b>${man(c.priceRange?.min)}</b></td>`)}
+          ${row('최고 등급', c => `<td>${man(c.priceRange?.max)}</td>`)}
+          ${row('연비', c => `<td class="${c.id === bestEff ? 'best' : ''}"><b>${wb(kml(c.efficiency?.min, c.efficiency?.max))}</b></td>`)}
+          ${row('가득 주유', c => `<td data-best data-full="${c.id}"></td>`)}
+          ${row('1회 주유 거리', c => `<td data-reach="${c.id}"></td>`)}
+          ${row('월 기름값<br><span class="meta" data-kmlabel></span>', c => `<td data-best data-month="${c.id}"></td>`)}
+          ${row('크기', c => `<td>${esc(c.segment)}</td>`)}
+          ${row('좌석', c => `<td>${esc(c.body?.seats)}인승</td>`)}
+          ${row('트렁크', c => `<td>${esc(B(c).trunk || c.body?.trunk)}</td>`)}
+          ${row('지점 전시', c => { const s = (C.branches || []).map(b => b.display?.[c.id]?.status); const has = s.some(x => stClass(x) === 'yes'); return `<td class="st ${has ? 'yes' : stClass(s[0])}">${has ? '일부 있음' : esc(s[0] || '전화 확인')}</td>`; })}
+        </tbody>
+      </table>
+      <p class="meta" style="margin-top:6px">연비: 공인 복합연비 · 실주행 10~20% 차이 가능 · 가득 주유 = 탱크 용량 × 기름값</p>
+    </div>
 
-  function money() {
-    const p = +$('fuel').value || 0, km = +$('km').value || 0;
-    const rows = cars.map(c => {
-      const tank = c.fuel?.tankL, eMin = c.efficiency?.min, eMax = c.efficiency?.max ?? eMin;
-      return {
-        c, start: c.priceRange?.min, top: c.priceRange?.max, tank,
-        full: tank ? tank * p : null,
-        reach: tank && eMin ? [tank * eMin, tank * eMax] : null,
-        month: eMax ? [km / eMax * p, km / eMin * p] : null,
-      };
-    });
-    const minOf = f => Math.min(...rows.map(f).filter(v => v != null));
-    const best = (v, f) => v != null && v === minOf(f) ? ' class="best"' : '';
-    const line = (label, cell) => `<tr><th scope="row">${label}</th>${rows.map(cell).join('')}</tr>`;
-    $('moneyTbl').innerHTML =
-      `<thead><tr><th></th>${rows.map(r => `<th scope="col" style="${carVar(r.c)}"><span class="car-name" style="font-size:inherit"><i class="dot"></i>${esc(r.c.name)}</span></th>`).join('')}</tr></thead><tbody>` +
-      line('시작 가격', r => `<td${best(r.start, x => x.start)}><b class="num">${man(r.start)}</b></td>`) +
-      line('최고 등급', r => `<td class="num">${man(r.top)}</td>`) +
-      line('연비', r => `<td class="num">${range(r.c.efficiency?.min, r.c.efficiency?.max, kml)}<div class="meta">${esc(r.c.efficiency?.note)}</div></td>`) +
-      line('기름통 크기', r => `<td class="num">${r.tank ? r.tank + 'L' : '–'}<div class="meta">${esc(r.c.fuel?.type)}</div></td>`) +
-      line('가득 주유 1번', r => `<td${best(r.full, x => x.full)}><b class="num">${won(r.full)}</b></td>`) +
-      line('가득 채우면 약', r => `<td class="num">${r.reach ? range(Math.round(r.reach[0] / 10) * 10, Math.round(r.reach[1] / 10) * 10, n => n.toLocaleString('ko-KR') + 'km') : '–'}</td>`) +
-      line(`한 달 기름값<br><span class="meta">${km.toLocaleString('ko-KR')}km 기준</span>`, r => `<td${best(r.month?.[0], x => x.month?.[0])}><b class="num">${r.month ? range(Math.round(r.month[0] / 1000) * 1000, Math.round(r.month[1] / 1000) * 1000, won) : '–'}</b></td>`) +
-      '</tbody>';
-    rows.forEach(r => { const el = document.querySelector(`[data-full="${r.c.id}"]`); if (el) el.textContent = won(r.full); });
-  }
-  $('fuel').addEventListener('input', money);
-  $('km').addEventListener('input', money);
-  money();
+    <div>
+      <h2>색상 계열 비교</h2>
+      <div class="seg" id="crossMode" role="group" aria-label="외장·내장">
+        <button type="button" data-mode="ext" aria-pressed="true">외장</button>
+        <button type="button" data-mode="int" aria-pressed="false">내장</button>
+      </div>
+      <div class="cross" id="cross"></div>
+    </div>
 
-  /* ── 트림 ── */
-  $('trimList').innerHTML = cars.map((c, i) => `<details class="box" ${i ? '' : 'open'} style="${carVar(c)}">
-    <summary><i class="dot"></i>${esc(c.name)} <span class="meta num">${range(c.priceRange?.min, c.priceRange?.max, man)}</span></summary>
-    <div class="inner">
-      <div class="tbl-wrap"><table><thead><tr><th>트림</th><th>가격</th><th>연비</th><th>참고</th></tr></thead><tbody>
-      ${(c.trims || []).map(t => `<tr><td><b>${esc(t.name)}</b></td><td class="num">${man(t.price)}</td><td class="num">${kml(t.efficiency)}</td><td class="meta">${esc(t.note)}</td></tr>`).join('')}
-      </tbody></table></div>
-      ${c.options?.length ? `<h3 style="margin-top:14px">자주 고르는 옵션</h3><ul class="clean">${c.options.map(o => `<li>${esc(o.name)} <b class="num">${o.price != null ? '+' + man(o.price) : ''}</b> <span class="meta">${esc(o.note)}</span></li>`).join('')}</ul>` : ''}
-      <p class="hint">${esc(c.priceRange?.note)}</p>
-      ${c.electrified ? `<p class="hint">전기차 버전: ${esc(c.electrified)}</p>` : ''}
-    </div></details>`).join('');
+    <div class="stack">
+      ${C.benefits?.length ? `<details class="box"><summary>세금 혜택 · 출고 대기</summary><div class="inner">
+        <div><h4>세금 혜택</h4><ul class="bul">${C.benefits.map(b => `<li><b>${esc(b.title)}</b> — ${esc(b.body)}${b.source?.url ? ` <a class="meta" href="${esc(b.source.url)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`).join('')}</ul></div>
+        ${C.waiting?.length ? `<div><h4>출고 대기</h4><ul class="bul">${C.waiting.map(w => `<li><b>${esc(w.model)}</b> ${esc(w.period)}</li>`).join('')}</ul></div>` : ''}
+      </div></details>` : ''}
+      ${C.tips?.length ? `<details class="box"><summary>구매 팁</summary><div class="inner"><ul class="bul">${C.tips.map(t => typeof t === 'string' ? `<li>${esc(t)}</li>` : `<li>${esc(t.text)}${t.source?.url ? ` <a class="meta" href="${esc(t.source.url)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`).join('')}</ul></div></details>` : ''}
+    </div>
+    <p class="foot">가격: 제조사 가격표 2026-12-01 · 유가: 오피넷 ${esc(fpDay)} · 계약 전 공식 견적 확인 필요</p>`;
 
-  /* ── 색상 ── */
-  const famOf = hex => {
+  /* 색 계열 분류 (hex → 계열) */
+  // 색 이름 우선 — 투톤은 마지막 색 단어(포인트 색) 기준. 이름에 색 단어가 없을 때만 hex 로 추정
+  const WORDS = [['화이트', '흰색'], ['블랙', '검정'], ['실버', '회색·은색'], ['그레이', '회색·은색'], ['그래파이트', '회색·은색'],
+    ['블루', '파랑'], ['그린', '초록'], ['세이지', '초록'], ['베이지', '베이지'], ['샌드', '베이지'],
+    ['브라운', '갈색·와인'], ['카퍼', '갈색·와인'], ['브래스', '갈색·와인'], ['버건디', '갈색·와인'], ['와인', '갈색·와인'],
+    ['레드', '빨강·주황'], ['오렌지', '빨강·주황']];
+  const famOf = x => {
+    let best = null, at = -1;
+    for (const [w, f] of WORDS) { const i = (x.name || '').lastIndexOf(w); if (i > at) { at = i; best = f; } }
+    return best || famHex(x.hex);
+  };
+  const famHex = hex => {
     const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex || '');
     if (!m) return '기타';
     const [r, g, b] = m.slice(1).map(h => parseInt(h, 16) / 255);
     const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
     const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
-    if (l > .78 && s < .35) return '흰색 계열';
-    if (l < .16) return '검정 계열';
-    if (s < .14) return '회색·은색 계열';
+    if (l > .78 && s < .35) return '흰색';
+    if (l < .16) return '검정';
+    if (s < .14) return '회색·은색';
     let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
     h = (h * 60 + 360) % 360;
-    if (h < 20 || h >= 330) return l < .35 ? '갈색·와인 계열' : '빨강 계열';
-    if (h < 70) return l > .6 ? '베이지 계열' : '갈색·와인 계열';
-    if (h < 170) return '초록 계열';
-    if (h < 260) return '파랑 계열';
-    return '보라 계열';
+    if (h < 20 || h >= 330) return l < .35 ? '갈색·와인' : '빨강·주황';
+    if (h < 70) return l > .6 ? '베이지' : '갈색·와인';
+    if (h < 170) return '초록';
+    if (h < 260) return '파랑';
+    return '보라';
   };
-  const FAMS = ['흰색 계열', '회색·은색 계열', '검정 계열', '파랑 계열', '초록 계열', '베이지 계열', '갈색·와인 계열', '빨강 계열', '보라 계열', '기타'];
-
-  let cur = cars[0], ext = 0, int = 0;
-  function stage(el, item, label) {
-    el.innerHTML = item?.img
-      ? `<img src="${esc(item.img)}" alt="${esc(cur.name + ' ' + label + ' ' + item.name)}">`
-      : `<div class="ph" style="background:${esc(item?.hex || 'var(--surface)')}"></div>`;
-    el.insertAdjacentHTML('beforeend', `<span class="cap">${label}${item && !item.img ? ' · 색 견본' : ''}</span>`);
-  }
-  function swatches(el, list, sel, kind) {
-    el.innerHTML = (list || []).map((x, i) =>
-      `<button type="button" class="sw" style="--c:${esc(x.hex || '#999')}" aria-pressed="${i === sel}" data-i="${i}" title="${esc(x.name)}" aria-label="${esc(x.name)}">${x.img ? '' : '<span class="nophoto"></span>'}</button>`).join('');
-    el.onclick = e => {
-      const b = e.target.closest('.sw'); if (!b) return;
-      if (kind === 'ext') ext = +b.dataset.i; else int = +b.dataset.i;
-      paint();
-    };
-  }
-  function paint() {
-    const e = cur.exteriorColors?.[ext], n = cur.interiorColors?.[int];
-    stage($('extStage'), e, '외장'); stage($('intStage'), n, '내장');
-    swatches($('extSw'), cur.exteriorColors, ext, 'ext'); swatches($('intSw'), cur.interiorColors, int, 'int');
-    $('extName').innerHTML = e ? `${esc(e.name)}${e.code ? ` <span class="meta">${esc(e.code)}</span>` : ''}${e.extraCost ? ` <span class="tag">+${man(e.extraCost)}</span>` : ''}` : '색상 정보 없음';
-    $('intName').innerHTML = n ? `${esc(n.name)} <span class="meta">${esc(n.trims)}</span>` : '색상 정보 없음';
-    $('colorRules').textContent = cur.colorRules ? '조합 제한: ' + cur.colorRules : '';
-    [...$('colorCar').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.id === cur.id));
-  }
-  $('colorCar').innerHTML = cars.map(c => `<button type="button" data-id="${c.id}">${esc(c.name)}</button>`).join('');
-  $('colorCar').onclick = e => {
-    const b = e.target.closest('button'); if (!b) return;
-    cur = cars.find(c => c.id === b.dataset.id); ext = 0; int = 0; paint();
-  };
-  paint();
-
+  const FAMS = ['흰색', '회색·은색', '검정', '파랑', '초록', '베이지', '갈색·와인', '빨강·주황', '보라', '기타'];
   let mode = 'ext';
   function cross() {
     const key = mode === 'ext' ? 'exteriorColors' : 'interiorColors';
-    const fams = FAMS.filter(f => cars.some(c => (c[key] || []).some(x => famOf(x.hex) === f)));
-    $('cross').style.setProperty('--n', cars.length);
-    $('cross').innerHTML = `<div class="head">색 계열</div>${cars.map(c => `<div class="head" style="${carVar(c)}"><span class="car-name" style="font-size:inherit"><i class="dot"></i>${esc(c.name)}</span></div>`).join('')}` +
+    const fams = FAMS.filter(f => cars.some(c => (c[key] || []).some(x => famOf(x) === f)));
+    const el = $('cross'); el.style.setProperty('--n', cars.length);
+    el.innerHTML = `<div class="head">계열</div>${cars.map(c => `<div class="head" style="${carVar(c)}"><i class="dot"></i>${SHORT[c.id]}</div>`).join('')}` +
       fams.map(f => `<div class="fam">${f}</div>` + cars.map(c => {
-        const items = (c[key] || []).map((x, i) => ({x, i})).filter(o => famOf(o.x.hex) === f);
-        return `<div class="cell" data-car="${esc(c.name)}">${items.length ? items.map(({x, i}) =>
-          `<button type="button" class="chip" data-car="${c.id}" data-i="${i}" style="--c:${esc(x.hex)}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : '<i></i>'}<span>${esc(x.name)}</span></button>`).join('') : '<span class="meta">없음</span>'}</div>`;
+        const items = (c[key] || []).map((x, i) => ({x, i})).filter(o => famOf(o.x) === f);
+        return `<div class="cell${items.length ? '' : ' none'}" data-car="${SHORT[c.id]}">${items.length ? items.map(({x, i}) =>
+          `<button type="button" class="chip" data-car="${c.id}" data-i="${i}" style="--c:${esc(x.hex)}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : '<i></i>'}<span>${esc(x.name)}</span></button>`).join('') : '<span class="meta">–</span>'}</div>`;
       }).join('')).join('');
   }
   $('crossMode').onclick = e => {
@@ -160,68 +170,173 @@
   };
   $('cross').onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;
-    const c = cars.find(x => x.id === b.dataset.car), x = c[mode === 'ext' ? 'exteriorColors' : 'interiorColors'][+b.dataset.i];
-    if (x.img) open(x.img, `${c.name} · ${mode === 'ext' ? '외장' : '내장'} ${x.name}`);
-    else { cur = c; mode === 'ext' ? (ext = +b.dataset.i, int = 0) : (int = +b.dataset.i, ext = 0); paint(); $('colors').scrollIntoView(); }
+    const c = cars.find(x => x.id === b.dataset.car);
+    state[c.id][mode] = +b.dataset.i;
+    paint(c);
+    location.hash = c.id;
   };
   cross();
 
-  /* ── 초보자 체크 ── */
-  $('checks').innerHTML = cars.map(c => `<article class="box pad" style="${carVar(c)}">
-    <div class="car-name"><i class="dot"></i>${esc(c.name)}</div>
-    <p><b>이런 분께:</b> ${esc(c.fitFor)}</p>
-    <dl class="kv"><dt>크기</dt><dd>${esc(c.segment)}${c.body?.lengthM ? ` · 길이 ${c.body.lengthM}m` : ''}</dd><dt>좌석</dt><dd>${esc(c.body?.seats)}인승</dd></dl>
-    <p class="meta" style="margin:6px 0 12px">트렁크: ${esc(c.body?.trunk)}</p>
-    <h3>좋은 점</h3><ul class="clean pros">${(c.pros || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <h3 style="margin-top:12px">아쉬운 점</h3><ul class="clean cons">${(c.cons || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <h3 style="margin-top:12px">안전·편의 장비</h3><ul class="clean">${(c.safety || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <p class="meta" style="margin-top:12px"><b>보증:</b> ${esc(c.warranty)}</p>
-    ${c.whereToSee ? `<p class="meta"><b>구매·전시:</b> ${esc(c.whereToSee)}</p>` : ''}
-    ${c.gallery?.length ? `<div class="gallery">${c.gallery.map(g => `<button type="button" data-src="${esc(g.src)}" data-cap="${esc(c.name + ' · ' + (g.caption || ''))}"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"></button>`).join('')}</div>` : ''}
-  </article>`).join('');
-  $('checks').onclick = e => { const b = e.target.closest('[data-src]'); if (b) open(b.dataset.src, b.dataset.cap); };
+  /* ── 차종 페이지 ── */
+  const state = Object.fromEntries(cars.map(c => [c.id, {ext: 0, int: 0}]));
+  const displayRows = c => (C.branches || []).map(b => {
+    const d = b.display?.[c.id] || {};
+    return `<li><span>${esc((b.name || '').replace('현대자동차 ', ''))}</span><span class="st ${stClass(d.status)}">${esc(d.status || '전화 확인')}</span></li>`;
+  }).join('');
+  const nearbyOf = c => (C.branches || []).flatMap(b => b.display?.[c.id]?.nearby || [])
+    .filter((n, i, a) => a.findIndex(x => x.name === n.name) === i);
 
-  /* ── 혜택·팁 ── */
-  const srcLink = s => s?.url ? ` <a class="meta" href="${esc(s.url)}" target="_blank" rel="noopener">출처</a>` : '';
-  $('benefitGrid').innerHTML =
-    (C.benefits?.length ? `<div class="box pad"><h3>세금·혜택</h3><ul class="clean">${C.benefits.map(b => `<li><b>${esc(b.title)}</b> — ${esc(b.body)}${srcLink(b.source)}</li>`).join('')}</ul></div>` : '') +
-    (C.waiting?.length ? `<div class="box pad"><h3>계약하면 언제 받나 (출고 대기)</h3><ul class="clean">${C.waiting.map(w => `<li><b>${esc(w.model)}</b> ${esc(w.period)}${srcLink(w.source)}</li>`).join('')}</ul></div>` : '') +
-    (C.tips?.length ? `<div class="box pad"><h3>초보자 구매 팁</h3><ul class="clean">${C.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '') || '<div class="empty box">조사 중</div>';
+  cars.forEach(c => {
+    const b = B(c), near = nearbyOf(c);
+    $('v-' + c.id).innerHTML = `
+      <div class="hero">
+        <div>
+          <div class="stage" data-stage="ext"></div>
+          <div class="swatches" data-sw="ext" role="group" aria-label="외장 색상"></div>
+          <div class="picked" data-name="ext"></div>
+        </div>
+        <div class="summary" style="${carVar(c)}">
+          <h1 class="car-name"><i class="dot"></i>${esc(c.name)}</h1>
+          <div class="meta">${esc(c.segment)} · ${esc(String(c.modelYear || '').split(/\s*[(（]/)[0])}</div>
+          <p class="tagline" style="margin-top:6px">${esc(b.tagline || c.oneLine)}</p>
+          <div class="figs num">
+            <div class="fig"><span>가격</span><b>${manR(c.priceRange?.min, c.priceRange?.max)}</b></div>
+            <div class="fig"><span>연비</span><b>${kml(c.efficiency?.min, c.efficiency?.max)}</b></div>
+            <div class="fig"><span>가득 주유</span><b data-full="${c.id}"></b></div>
+            <div class="fig"><span>월 기름값 · <span data-kmlabel></span></span><b data-month="${c.id}"></b></div>
+            <div class="fig"><span>좌석</span><b>${esc(c.body?.seats)}인승</b></div>
+            <div class="fig"><span>트렁크</span><b style="font-size:var(--t-label)">${esc(b.trunk || c.body?.trunk)}</b></div>
+          </div>
+          ${list(b.fit, 'chips')}
+        </div>
+      </div>
+
+      <div class="g2">
+        <div>
+          <h2>내장 색상</h2>
+          <div class="stage photo" data-stage="int"></div>
+          <div class="swatches" data-sw="int" role="group" aria-label="내장 색상"></div>
+          <div class="picked" data-name="int"></div>
+        </div>
+        <div class="stack">
+          <div class="box pad"><h3>좋은 점</h3>${list(b.pros || c.pros, 'bul pros')}</div>
+          <div class="box pad"><h3>아쉬운 점</h3>${list(b.cons || c.cons, 'bul cons')}</div>
+        </div>
+      </div>
+
+      <div>
+        <h2>트림별 가격 <small>${esc(b.priceBasis || '')}</small></h2>
+        <table class="trims num">
+          <thead><tr><th>트림</th><th>가격</th><th>연비</th></tr></thead>
+          <tbody>${(c.trims || []).map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${man(t.price)}</td><td>${t.efficiency ? t.efficiency.toFixed(1) : '–'}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+
+      <div class="g2">
+        <div class="box pad"><h3>안전·편의</h3>${list(b.safety || c.safety, 'chips')}<p class="meta" style="margin-top:10px">보증: ${esc(b.warranty || c.warranty)}</p></div>
+        <div class="box pad"><h3>지점 전시</h3><ul class="disp">${displayRows(c)}</ul>
+          ${near.length ? `<p class="meta" style="margin-top:8px">근처 전시: ${near.map(n => `${esc(n.name)} ${n.phone ? `<a href="tel:${esc(n.phone.replace(/[^\d+]/g, ''))}">${esc(n.phone)}</a>` : ''}`).join(' · ')}</p>` : ''}
+          <div class="btns"><a class="btn" href="#branch">지점 정보</a></div></div>
+      </div>
+
+      ${c.gallery?.length ? `<div><h2>사진</h2><div class="gallery">${c.gallery.map(g => `<button type="button" data-src="${esc(g.src)}" data-cap="${esc(c.name + ' · ' + (g.caption || ''))}"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"></button>`).join('')}</div></div>` : ''}
+
+      <details class="box"><summary>자세히 — 트림 설명 · 옵션 · 기준</summary><div class="inner">
+        <div><h4>트림 설명</h4><ul class="bul">${(c.trims || []).map(t => `<li><b>${esc(t.name)}</b> ${esc(t.note)}</li>`).join('')}</ul></div>
+        ${c.options?.length ? `<div><h4>옵션 가격</h4><ul class="bul">${c.options.map(o => `<li>${esc(o.name)} <b>${o.price != null ? '+' + man(o.price) : ''}</b> <span class="meta">${esc(o.note)}</span></li>`).join('')}</ul></div>` : ''}
+        <div><h4>가격 기준</h4><p>${esc(c.priceRange?.note)}</p></div>
+        <div><h4>연비</h4><p>${esc(c.efficiency?.note)}</p><p class="meta">연료: ${esc(c.fuel?.type)} · 탱크 ${esc(c.fuel?.tankL)}L · 1회 주유 <span data-reach="${c.id}"></span></p></div>
+        ${c.colorRules ? `<div><h4>색상 조합 제한</h4><p>${esc(c.colorRules)}</p></div>` : ''}
+        ${c.electrified ? `<div><h4>전기차 버전</h4><p>${esc(c.electrified)}</p></div>` : ''}
+        ${c.whereToSee ? `<div><h4>구매·전시</h4><p>${esc(c.whereToSee)}</p></div>` : ''}
+      </div></details>
+      <details class="box"><summary>자세히 — 장단점 · 안전 장비 전체</summary><div class="inner">
+        ${c.fitFor ? `<div><h4>추천 대상</h4><p>${esc(c.fitFor)}</p></div>` : ''}
+        <div><h4>좋은 점</h4>${list(c.pros, 'bul pros')}</div>
+        <div><h4>아쉬운 점</h4>${list(c.cons, 'bul cons')}</div>
+        <div><h4>안전·편의 장비</h4>${list(c.safety)}</div>
+        <div><h4>보증</h4><p>${esc(c.warranty)}</p></div>
+      </div></details>
+      <details class="box"><summary>출처</summary><div class="inner">${srcList(c.sources)}</div></details>`;
+
+    const v = $('v-' + c.id);
+    v.addEventListener('click', e => {
+      const sw = e.target.closest('.sw');
+      if (sw) { state[c.id][sw.parentElement.dataset.sw] = +sw.dataset.i; paint(c); return; }
+      const st = e.target.closest('[data-stage]');
+      if (st) { const k = st.dataset.stage, x = item(c, k); if (x?.img) open(x.img, `${c.name} · ${k === 'ext' ? '외장' : '내장'} ${x.name}`); return; }
+      const g = e.target.closest('[data-src]');
+      if (g) open(g.dataset.src, g.dataset.cap);
+    });
+    paint(c);
+  });
+
+  function item(c, k) { return (k === 'ext' ? c.exteriorColors : c.interiorColors)?.[state[c.id][k]]; }
+  function paint(c) {
+    const v = $('v-' + c.id);
+    ['ext', 'int'].forEach(k => {
+      const lst = k === 'ext' ? c.exteriorColors : c.interiorColors, x = item(c, k), label = k === 'ext' ? '외장' : '내장';
+      v.querySelector(`[data-stage="${k}"]`).innerHTML = (x?.img
+        ? `<img src="${esc(x.img)}" alt="${esc(c.name + ' ' + label + ' ' + x.name)}">`
+        : `<div class="ph" style="background:${esc(x?.hex || 'var(--surface)')}"></div>`) +
+        `<span class="cap">${label}${x && !x.img ? ' · 색 견본' : ''}</span>`;
+      v.querySelector(`[data-sw="${k}"]`).innerHTML = (lst || []).map((y, i) =>
+        `<button type="button" class="sw" style="--c:${esc(y.hex || '#999')}" aria-pressed="${i === state[c.id][k]}" data-i="${i}" title="${esc(y.name)}" aria-label="${esc(y.name)}">${y.img ? '' : '<span class="np"></span>'}</button>`).join('');
+      v.querySelector(`[data-name="${k}"]`).innerHTML = x
+        ? `${esc(x.name)}${x.code ? ` <span class="meta">${esc(x.code)}</span>` : ''}${x.extraCost ? ` <span class="tag">+${man(x.extraCost)}</span>` : ''}${k === 'int' && x.trims ? ` <span class="meta">${esc(x.trims)}</span>` : ''}`
+        : '–';
+    });
+  }
 
   /* ── 지점 ── */
-  const stClass = s => /확인됨|있음/.test(s || '') ? 'yes' : /없음/.test(s || '') ? 'no' : 'ask';
-  const tel = p => p ? `<a class="btn" href="tel:${esc(String(p).replace(/[^\d+]/g, ''))}">전화 ${esc(p)}</a>` : '';
-  const map = u => u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">지도</a>` : '';
-  $('branchGrid').innerHTML = (C.branches || []).map(b => `<article class="box pad branch">
-    <h3>${esc(b.name)} <span class="tag">${esc(b.type)}</span></h3>
-    <div>${esc(b.address)}</div>
-    ${b.hours ? `<div class="meta">${esc(b.hours)}</div>` : ''}
-    <div class="status">${cars.map(c => { const d = b.display?.[c.id] || {}; return `<span style="${carVar(c)}"><i class="dot" style="display:inline-block;margin-right:6px"></i>${esc(c.name)}</span><span><span class="st ${stClass(d.status)}">${esc(d.status || '확인 불가 — 전화 문의')}</span>${d.note ? `<div class="meta">${esc(d.note)}</div>` : ''}</span>`; }).join('')}</div>
-    ${b.testDrive ? `<div class="meta"><b>시승:</b> ${esc(b.testDrive)}</div>` : ''}
-    <div class="btns">${tel(b.phone)}${map(b.mapUrl)}</div>
-  </article>`).join('') || '<div class="empty box">조사 중</div>';
-  $('genesis').innerHTML = C.genesisShowrooms?.length ? `<h3 style="margin-top:20px">GV70을 직접 보려면 — 가까운 제네시스 전시장</h3><div class="grid3">${C.genesisShowrooms.map(g => `<article class="box pad">
-    <h3>${esc(g.name)}</h3><div>${esc(g.address)}</div>${g.display ? `<div class="meta" style="margin-top:6px">${esc(g.display)}</div>` : ''}<div class="btns">${tel(g.phone)}${map(g.mapUrl)}</div></article>`).join('')}</div>` : '';
-  const how = C.howToCheckDisplay || '';
-  const steps = how.split(/\n+|→|(?=\d+[.)]\s)/).map(s => s.replace(/^\d+[.)]\s*/, '').trim()).filter(Boolean);
-  $('howTo').innerHTML = steps.length > 1 ? `<ol class="steps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p>${esc(how || '조사 중')}</p>`;
+  $('v-branch').innerHTML = `
+    <div>
+      <h2>마곡 · 영등포 · 종로 <small>${C.displayCheckedAt ? `전시 현황 ${esc(C.displayCheckedAt)} 기준 · 수시 변동` : ''}</small></h2>
+      <div class="g3">${(C.branches || []).map(b => `<article class="box pad branch">
+        <h3>${esc(b.name)} <span class="tag">${esc(b.type)}</span></h3>
+        <div class="addr">${esc(b.address)}</div>
+        <div class="mx">${cars.map(c => { const d = b.display?.[c.id] || {}; return `<span style="${carVar(c)}"><i class="dot"></i>${SHORT[c.id]}</span><span class="st ${stClass(d.status)}">${esc(d.status || '전화 확인')}</span>`; }).join('')}</div>
+        <div class="btns">${tel(b.phone)}${mapBtn(b.mapUrl)}</div>
+        <details class="box" style="margin-top:12px"><summary>자세히</summary><div class="inner">
+          ${cars.map(c => { const d = b.display?.[c.id] || {}; return (d.note || d.nearby?.length) ? `<div><h4>${SHORT[c.id]}</h4>${d.note ? `<p>${esc(d.note)}</p>` : ''}${d.nearby?.length ? `<ul class="bul">${d.nearby.map(n => `<li>${esc(n.name)} · ${esc(n.address)} ${n.phone ? `<a href="tel:${esc(n.phone.replace(/[^\d+]/g, ''))}">${esc(n.phone)}</a>` : ''}</li>`).join('')}</ul>` : ''}</div>` : ''; }).join('')}
+          ${b.testDrive ? `<div><h4>시승</h4><p>${esc(b.testDrive)}</p></div>` : ''}
+          ${b.extra ? `<div><h4>참고</h4><p>${esc(b.extra)}</p></div>` : ''}
+          ${srcList(b.sources)}
+        </div></details>
+      </article>`).join('')}</div>
+    </div>
 
-  /* ── 출처 ── */
-  const all = [
-    ...cars.flatMap(c => (c.sources || []).map(s => ({...s, by: c.name}))),
-    ...(C.branches || []).flatMap(b => (b.sources || []).map(s => ({...s, by: b.name}))),
-    ...(C.genesisShowrooms || []).flatMap(g => (g.sources || []).map(s => ({...s, by: g.name}))),
-    ...[fp.source, ...(C.benefits || []).map(b => b.source), ...(C.waiting || []).map(w => w.source)].filter(s => s?.url).map(s => ({...s, by: '공통'})),
-  ];
-  const seen = new Set();
-  $('srcList').innerHTML = all.filter(s => s.url && !seen.has(s.url) && seen.add(s.url))
-    .map(s => `<li><span class="meta">[${esc(s.by)}]</span> <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join('');
+    ${C.genesisShowrooms?.length ? `<div>
+      <h2>GV70 실물 — 제네시스 전시장</h2>
+      ${C.genesisSalesNote ? `<p class="meta" style="margin:-4px 0 10px">${esc(C.genesisSalesNote)}</p>` : ''}
+      <div class="g3">${C.genesisShowrooms.map(g => `<article class="box pad">
+        <h3>${esc(g.name)}</h3><div class="addr">${esc(g.address)}</div>${g.display ? `<p class="meta" style="margin-top:6px">${esc(g.display)}</p>` : ''}
+        <div class="btns">${tel(g.phone)}${mapBtn(g.mapUrl)}</div></article>`).join('')}</div>
+    </div>` : ''}
+
+    <div class="box pad">
+      <h3>전시차·시승 직접 확인</h3>
+      ${C0.howTo?.length ? `<ol class="steps">${C0.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p>${esc(C.howToCheckDisplay)}</p>`}
+    </div>`;
+
+  /* ── 라우팅 ── */
+  const VIEWS = ['home', ...cars.map(c => c.id), 'branch'];
+  function route() {
+    const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+    document.querySelectorAll('.view').forEach(s => s.hidden = s.dataset.v !== v);
+    document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.querySelector('.tabs a[aria-current]')?.scrollIntoView({inline: 'nearest', block: 'nearest'});
+    const car = cars.find(c => c.id === v);
+    document.title = car ? `${SHORT[v]} · 차량 선택 브리핑` : v === 'branch' ? '지점·전시 · 차량 선택 브리핑' : '차량 선택 브리핑';
+    window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+  route();
+  refreshFuel();
 
   /* ── 확대 보기 ── */
   const lb = $('lb');
   function open(src, cap) { $('lbImg').src = src; $('lbImg').alt = cap; $('lbCap').textContent = cap; lb.showModal(); }
-  $('extStage').onclick = () => { const e = cur.exteriorColors?.[ext]; if (e?.img) open(e.img, `${cur.name} · 외장 ${e.name}`); };
-  $('intStage').onclick = () => { const n = cur.interiorColors?.[int]; if (n?.img) open(n.img, `${cur.name} · 내장 ${n.name}`); };
   $('lbClose').onclick = () => lb.close();
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 })();
