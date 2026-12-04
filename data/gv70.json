@@ -197,60 +197,11 @@
    "img": "img/gv70/ext-matterhorn-white-ft7.png"
   },
   {
-   "name": "세빌 실버 (유광)",
-   "code": "SSS",
-   "hex": "#8A8C8E",
-   "extraCost": 0,
-   "img": "img/gv70/ext-savile-silver-sss.png"
-  },
-  {
-   "name": "마칼루 그레이 (유광)",
-   "code": "NCM",
-   "hex": "#2E3236",
-   "extraCost": 0,
-   "img": "img/gv70/ext-makalu-gray-ncm.png"
-  },
-  {
-   "name": "마칼루 그레이 매트 (무광)",
-   "code": "MPE",
-   "hex": "#3A3D41",
-   "extraCost": 70,
-   "img": "img/gv70/ext-makalu-gray-matt-mpe.png"
-  },
-  {
    "name": "비크 블랙 (유광)",
    "code": "PH3",
    "hex": "#121619",
    "extraCost": 0,
    "img": "img/gv70/ext-vik-black-ph3.png"
-  },
-  {
-   "name": "트롬소 그린 (유광, 2027 신규)",
-   "code": "PBG",
-   "hex": "#1F3B46",
-   "extraCost": 0,
-   "img": "img/gv70/ext-tromso-green-pbg.png"
-  },
-  {
-   "name": "베링 블루 (유광)",
-   "code": "GBE",
-   "hex": "#5C666C",
-   "extraCost": 0,
-   "img": "img/gv70/ext-bering-blue-gbe.png"
-  },
-  {
-   "name": "세레스 블루 (유광)",
-   "code": "ASA",
-   "hex": "#2E3B4E",
-   "extraCost": 0,
-   "img": "img/gv70/ext-ceres-blue-asa.png"
-  },
-  {
-   "name": "세레스 블루 매트 (무광, 그래파이트 패키지 전용)",
-   "code": "MSA",
-   "hex": "#3A4556",
-   "extraCost": 70,
-   "img": null
   }
  ],
  "interiorColors": [
@@ -297,7 +248,7 @@
    "img": "img/gv70/int-obsidian-black-ultramarine-blue-two-tone.jpg"
   }
  ],
- "colorRules": "기본(스탠다드 디자인) 내장은 블랙, 블랙/베이지 2종뿐. 브라운·블루·버건디 투톤은 시그니처 디자인 셀렉션(I 170만원·II 300만원) 필요. 레드·울트라마린 블루 내장은 스포츠 패키지 전용. 그래파이트 패키지는 외장 4색(우유니 화이트·마칼루 그레이·베링 블루 유광, 세레스 블루 매트)과 블랙/울트라마린 블루 내장만 가능. 매트(무광) 외장 +70만원",
+ "colorRules": "기본(스탠다드 디자인) 내장은 블랙, 블랙/베이지 2종뿐. 브라운·블루·버건디 투톤은 시그니처 디자인 셀렉션(I 170만원·II 300만원) 필요. 레드·울트라마린 블루 내장은 스포츠 패키지 전용. 그래파이트 패키지: 외장 우유니 화이트만, 내장 블랙/울트라마린 블루만. 매트(무광) 외장 +70만원",
  "gallery": [
   {
    "src": "img/gv70/gal-1.jpg",

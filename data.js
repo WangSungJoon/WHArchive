@@ -1,325 +1,6 @@
 window.DATA = {
  "cars": [
   {
-   "id": "tucson",
-   "name": "투싼 하이브리드",
-   "brand": "현대",
-   "modelYear": "디 올 뉴 투싼 Hybrid (5세대 완전변경, 2026년 10월 출시 · 27년형)",
-   "asOf": "2026-12-04",
-   "oneLine": "연비 좋고 기본 안전사양 넉넉한 첫 패밀리 SUV",
-   "segment": "준중형 SUV",
-   "brief": {
-    "tagline": "고연비 하이브리드 · 첫 SUV로 무난",
-    "fit": [
-     "첫 SUV 구매자",
-     "아이 있는 2~4인 가족",
-     "연 1.5만km 이상 주행자"
-    ],
-    "pros": [
-     "복합 17.4km/L 고연비",
-     "최하위 트림부터 서라운드뷰 기본",
-     "4.7m 차체, 넉넉한 실내·트렁크",
-     "하이브리드 배터리 10년 20만km 보증"
-    ],
-    "cons": [
-     "가솔린보다 약 460만~485만원 비쌈",
-     "2027년 출고분 세제혜택 종료 가능",
-     "큰 휠·4WD 시 연비 14~15km/L대"
-    ],
-    "safety": [
-     "서라운드뷰 모니터(전 트림)",
-     "후측방 모니터(전 트림)",
-     "고속도로 주행 보조(전 트림)",
-     "주차 충돌방지 보조(전 트림)",
-     "원격 스마트 주차(익스클루시브~)",
-     "주행 보조 2(인스퍼레이션)"
-    ],
-    "warranty": "HEV 부품 10년 20만km · 일반 보증 확인 필요",
-    "trunk": "약 645L(확인 필요)·2열 6:4 폴딩",
-    "priceBasis": "2WD 기본가, 세제혜택 후(2026-12-01 가격표), 옵션 제외",
-    "effNote": "17인치 2WD 17.4 · 큰 휠·4WD는 14.3까지 하락"
-   },
-   "priceRange": {
-    "min": 3615,
-    "max": 4510,
-    "note": "최저 2WD H-Pick, 최고 인스퍼레이션+4WD(HTRAC +240만원), 옵션 제외 — 세 차 동일 기준. 현대닷컴 가격표(2026년 12월 1일 기준) 2WD 기본가, 세제혜택 후 금액(하이브리드 개별소비세 감면 약 100만원 반영). 세제혜택 전 3,715만~4,370만원. 4WD +240만원. 개별소비세 기본세율(5% 환원 여부) 가격표 미표기 — 확인 필요. 하이브리드 세제 감면 2026년 12월 31일 종료 예정 보도 — 2027년 출고분 약 100만원 이상 인상 가능"
-   },
-   "trims": [
-    {
-     "name": "H-Pick",
-     "price": 3615,
-     "efficiency": 17.4,
-     "note": "17인치 2WD. 세제 전 3,715만원. 서라운드뷰 기본"
-    },
-    {
-     "name": "Exclusive (익스클루시브)",
-     "price": 3990,
-     "efficiency": 17.4,
-     "note": "세제 전 4,090만원. 통풍·전동시트, 전동 트렁크, 원격주차"
-    },
-    {
-     "name": "XRT",
-     "price": 4165,
-     "efficiency": 15.5,
-     "note": "18인치 블랙휠 2WD. 세제 전 4,265만원. 오프로드풍"
-    },
-    {
-     "name": "Inspiration (인스퍼레이션)",
-     "price": 4270,
-     "efficiency": 16.0,
-     "note": "18인치 2WD. 세제 전 4,370만원. 천연가죽·주행보조2"
-    }
-   ],
-   "options": [
-    {
-     "name": "HTRAC(4WD) + 그라운드 뷰",
-     "price": 240,
-     "note": "사륜구동. 연비 약 1~2km/L 하락"
-    },
-    {
-     "name": "현대 스마트센스",
-     "price": 50,
-     "note": "Insp. 기본. 주행보조2·회피 조향"
-    },
-    {
-     "name": "파노라마 선루프 (+루프랙)",
-     "price": 110,
-     "note": "H-Pick은 루프랙 포함 120만원"
-    },
-    {
-     "name": "컴포트I(하이브리드)",
-     "price": 54,
-     "note": "H-Pick 전용. 전동·통풍시트"
-    },
-    {
-     "name": "컴포트II",
-     "price": 69,
-     "note": "Ex·XRT. 메모리·동승석 전동·2열 열선"
-    },
-    {
-     "name": "익스테리어 디자인I",
-     "price": 60,
-     "note": "H-Pick·Ex. 18인치 휠·LED"
-    },
-    {
-     "name": "익스테리어 디자인III",
-     "price": 105,
-     "note": "Insp. 20인치 휠·지능형 램프"
-    },
-    {
-     "name": "커넥트 플러스",
-     "price": 95,
-     "note": "Ex·XRT. 17인치 화면·디지털 키"
-    },
-    {
-     "name": "컨비니언스",
-     "price": 95,
-     "note": "Insp. HUD·디지털 키 2"
-    },
-    {
-     "name": "빌트인 캠 2 Plus (블랙박스)",
-     "price": 65,
-     "note": "XRT(커넥트+ 시)·Insp."
-    },
-    {
-     "name": "스마트 익스테리어",
-     "price": 135,
-     "note": "Ex(커넥트+ 시). 블랙박스+외관"
-    },
-    {
-     "name": "Audio by BANG & OLUFSEN 사운드",
-     "price": 110,
-     "note": "XRT·Insp. 12스피커"
-    },
-    {
-     "name": "하이패스",
-     "price": 20,
-     "note": "H-Pick 선택(Ex 이상 기본)"
-    }
-   ],
-   "efficiency": {
-    "min": 14.3,
-    "max": 17.4,
-    "note": "정부 신고 복합연비(km/L). 2WD: 17인치 17.4(빌트인 캠 장착 시 16.3), 18인치 16.0, 18인치 XRT·20인치 15.5. 4WD: 17인치 15.2, 18인치 14.5, 18인치 XRT·20인치 14.3. 휠 클수록·4WD일수록 연비 하락"
-   },
-   "fuel": {
-    "type": "휘발유",
-    "tankL": 54
-   },
-   "body": {
-    "lengthM": 4.7,
-    "seats": 5,
-    "trunk": "이전 세대보다 커져 넉넉함(보도 기준 약 645L, 공식 제원 미기재 — 확인 필요). 유모차·캠핑 짐 무난, 2열 6:4 폴딩 시 긴 짐 적재 가능"
-   },
-   "safety": [
-    "전 트림 기본: 전방 충돌방지 보조(차량·보행자·자전거 등)",
-    "전 트림 기본: 후방 카메라(후방 모니터) + 서라운드 뷰 모니터(위에서 내려다보는 화면)",
-    "전 트림 기본: 후측방 모니터(깜빡이 켜면 옆뒤 영상 표시)·후측방 충돌 경고",
-    "전 트림 기본: 전방/후방 주차 충돌방지 보조, 전·후·측방 주차 거리 경고",
-    "전 트림 기본: 스마트 크루즈 컨트롤(정차 후 재출발) + 고속도로 주행 보조",
-    "전 트림 기본: 9에어백, 페달 오조작 안전 보조, 안전 하차 경고, 차로 유지 보조",
-    "Exclusive 이상: 원격 스마트 주차 보조(밖에서 키로 입출차), 기억 후진 보조",
-    "Inspiration 기본(그 외 '현대 스마트센스' 50만원): 고속도로 주행 보조 2, 교차로·회피 조향 보조, 후측방 충돌방지 보조(주행)"
-   ],
-   "warranty": "하이브리드 전용 부품(전기 구동 모터·고전압 배터리·HPCU) 10년 20만km 무상 보증(먼저 도달 기준). 차체·엔진 등 일반 보증은 현대차 기본 조건 — 기간 확인 필요",
-   "pros": [
-    "연비 우수: 17인치 2WD 복합 17.4km/L(같은 차 가솔린 12.2)",
-    "최저가 H-Pick부터 서라운드 뷰·후측방 모니터·고속도로 주행 보조 기본 — 초보 운전·주차에 유리",
-    "이전 세대보다 길어진 차체(4.7m), 실내·트렁크 넉넉 — 가족용 충분",
-    "시동 없이 배터리 전력으로 에어컨·히터·충전 사용 가능(차박·대기 시 편리)",
-    "하이브리드 배터리 10년 20만km 보증 — 배터리 걱정 적음"
-   ],
-   "cons": [
-    "같은 트림 가솔린보다 약 460만~485만원 비쌈 — 연 1.5만km 기준 기름값 회수에 약 7년(언론 계산)",
-    "하이브리드 세제혜택 2026년 말 종료 예정 — 2027년 출고분 가격 인상 가능",
-    "큰 휠·4WD 선택 시 연비 14~15km/L대로 하락",
-    "갓 나온 신형(5세대) — 출고 대기·초기 품질 지켜볼 필요",
-    "매트 도장(레드록 오렌지·드리프트우드 그레이 매트) 30만원 추가, 세차·관리 까다로움"
-   ],
-   "fitFor": "출퇴근·주말 나들이 겸용 첫 SUV 구매자, 아이 있거나 짐 많은 2~4인 가족, 연 1.5만km 이상 주행해 기름값 아끼려는 사람. 주행거리 적고 예산 빠듯하면 가솔린 모델도 비교 필요",
-   "exteriorColors": [
-    {
-     "name": "세레니티 화이트 펄",
-     "code": "W6H",
-     "hex": "#E4E4E6",
-     "extraCost": 10,
-     "img": "img/tucson/ext-serenity-white-pearl.png"
-    },
-    {
-     "name": "쉬머링 실버 메탈릭",
-     "code": "R2T",
-     "hex": "#A9ACAF",
-     "extraCost": 0,
-     "img": "img/tucson/ext-shimmering-silver-metallic.png"
-    },
-    {
-     "name": "고요 카퍼 펄",
-     "code": "VC2",
-     "hex": "#B49E8A",
-     "extraCost": 0,
-     "img": "img/tucson/ext-goyo-copper-pearl.png"
-    },
-    {
-     "name": "드리프트우드 그레이 메탈릭",
-     "code": "DGM",
-     "hex": "#8A877C",
-     "extraCost": 0,
-     "img": "img/tucson/ext-driftwood-gray-metallic.png"
-    },
-    {
-     "name": "에코트로닉 그레이 펄",
-     "code": "PE2",
-     "hex": "#6E7174",
-     "extraCost": 0,
-     "img": "img/tucson/ext-ecotronic-gray-pearl.png"
-    },
-    {
-     "name": "팬텀 블랙 펄",
-     "code": "TCM",
-     "hex": "#232427",
-     "extraCost": 0,
-     "img": "img/tucson/ext-phantom-black-pearl.png"
-    },
-    {
-     "name": "레드록 오렌지 매트",
-     "code": "RRP",
-     "hex": "#9E4A35",
-     "extraCost": 30,
-     "img": "img/tucson/ext-redrock-orange-matte.png"
-    },
-    {
-     "name": "드리프트우드 그레이 매트",
-     "code": "DDM",
-     "hex": "#8C897E",
-     "extraCost": 30,
-     "img": "img/tucson/ext-driftwood-gray-matte.png"
-    }
-   ],
-   "interiorColors": [
-    {
-     "name": "블랙 모노톤",
-     "hex": "#26272B",
-     "trims": "전 트림(Insp.만 천연가죽)",
-     "img": "img/tucson/int-black-mono.jpg"
-    },
-    {
-     "name": "머드 그레이/도브 그레이 투톤",
-     "hex": "#B5B6BA",
-     "trims": "XRT 제외 전 트림",
-     "img": "img/tucson/int-mud-gray-dove-gray.jpg"
-    },
-    {
-     "name": "블랙/샌드 베이지 투톤",
-     "hex": "#B3ABA0",
-     "trims": "XRT 제외 전 트림",
-     "img": "img/tucson/int-black-sand-beige.jpg"
-    },
-    {
-     "name": "블랙/인레이 소일 브라운",
-     "hex": "#6B4A3C",
-     "trims": "XRT·Inspiration",
-     "img": "img/tucson/int-black-soil-brown.jpg"
-    }
-   ],
-   "colorRules": "트림별 내장색 선택지 고정: H-Pick·Exclusive는 블랙/머드 그레이 투톤/샌드 베이지 투톤 3종, XRT는 블랙/소일 브라운 2종, Inspiration은 4종 모두. 현대닷컴 견적(H-Pick 2WD) 기준 외장 8색 모두 내장 3종과 자유 조합. 다른 트림의 외장-내장 조합 제한은 확인 필요. 외장 8색은 XRT 포함 전 트림 동일",
-   "gallery": [
-    {
-     "src": "img/tucson/gal-1.jpg",
-     "caption": "앞모습 — 각진 박스형 디자인(공식 이미지, 일부 가솔린 모델 사진 가능성)"
-    },
-    {
-     "src": "img/tucson/gal-2.jpg",
-     "caption": "옆모습 — 길이 4.7m, 이전 세대보다 6cm 길어짐"
-    },
-    {
-     "src": "img/tucson/gal-3.jpg",
-     "caption": "뒷모습 — 가로로 이어진 리어램프"
-    },
-    {
-     "src": "img/tucson/gal-4.jpg",
-     "caption": "운전석 — 큰 가운데 화면(12.9인치, 상위 트림 17인치)"
-    },
-    {
-     "src": "img/tucson/gal-5.jpg",
-     "caption": "트렁크 — 2열 6:4 폴딩으로 공간 확장"
-    }
-   ],
-   "sources": [
-    {
-     "title": "현대닷컴 디 올 뉴 투싼 Hybrid 가격표 (2026년 12월 1일 기준)",
-     "url": "https://www.hyundai.com/kr/ko/e/vehicles/the-all-new-tucson-hybrid/price"
-    },
-    {
-     "title": "현대닷컴 디 올 뉴 투싼 Hybrid 모델 소개 (컬러·트림·사양)",
-     "url": "https://www.hyundai.com/kr/ko/e/vehicles/the-all-new-tucson-hybrid/intro"
-    },
-    {
-     "title": "현대닷컴 디 올 뉴 투싼 Hybrid 제원표·연비·하이브리드 보증 (PDF)",
-     "url": "https://www.hyundai.com/contents/repn-car/catalog/spec/tucson-hybrid-27fc-spec.pdf"
-    },
-    {
-     "title": "현대닷컴 내 차 만들기(견적) — 4WD 가격·내장색 조합",
-     "url": "https://www.hyundai.com/kr/ko/e/vehicles/estimation/model?model=GX02&purposeCode=J&carM5LoadCode=&carM5InteriorSpaceCode="
-    },
-    {
-     "title": "아이뉴스24 — 신형 투싼 하이브리드, 연료비로 가격 차이 메우려면 10만㎞ (2026-10-25)",
-     "url": "https://inews24.com/view/2018533"
-    },
-    {
-     "title": "뉴스와 — 투싼 5세대 차체 확대와 가족 편의 사양 (트렁크 645L, 2026-11-02)",
-     "url": "https://news-wa.com/article/automobiles/new-car/2026/11/02/20261102500014"
-    },
-    {
-     "title": "다음뉴스 — 하이브리드 세금 혜택 12월 31일 종료 보도",
-     "url": "https://v.daum.net/v/FdD12bKpLv"
-    },
-    {
-     "title": "Hyundai Worldwide Newsroom — The all-new TUCSON 공개 (2026-10-01)",
-     "url": "https://hyundai.com/worldwide/en/newsroom/detail/0000001280"
-    }
-   ]
-  },
-  {
    "id": "santafe",
    "name": "싼타페 하이브리드",
    "brand": "현대",
@@ -538,27 +219,6 @@ window.DATA = {
      "img": "img/santafe/ext-creamy-white-pearl.png"
     },
     {
-     "name": "에코트로닉 그레이 펄",
-     "code": "PE2",
-     "hex": "#434745",
-     "extraCost": 0,
-     "img": "img/santafe/ext-ecotronic-gray-pearl.png"
-    },
-    {
-     "name": "사이버 세이지 펄",
-     "code": "RS2",
-     "hex": "#C9CDC6",
-     "extraCost": 0,
-     "img": "img/santafe/ext-cyber-sage-pearl.png"
-    },
-    {
-     "name": "얼씨 브래스 메탈릭 매트",
-     "code": "YBM",
-     "hex": "#6C503A",
-     "extraCost": 20,
-     "img": "img/santafe/ext-earthy-brass-matte.png"
-    },
-    {
      "name": "크리미 화이트 매트",
      "code": "WWM",
      "hex": "#E7E7E7",
@@ -598,7 +258,7 @@ window.DATA = {
      "img": "img/santafe/int-black-ink-onetone.jpg"
     }
    ],
-   "colorRules": "내장색 때문에 막히는 외장색 조합 없음(카탈로그 조합표 기준), 트림별로 고를 수 있는 색 다름. 익스클루시브·프레스티지·H-Pick·캘리그래피: 크리미 화이트 매트 제외 5색. H-Pick 블랙 익스테리어: 어비스 블랙 펄·크리미 화이트 펄만. 캘리그래피 블랙 잉크: 어비스 블랙 펄·크리미 화이트 펄·크리미 화이트 매트 중 선택, 내장은 블랙 원톤(전용)만. 크리미 화이트 매트는 블랙 잉크 전용. 익스클루시브·프레스티지 기본 내장은 블랙 원톤만(프레스티지는 디자인 플러스Ⅱ 선택 시 투톤 가능). 내장 가죽: 익스클루시브·프레스티지 인조가죽, H-Pick·블랙 익스테리어·프레스티지 디자인 플러스Ⅱ 천연가죽, 캘리그래피·블랙 잉크 나파가죽. 캘리그래피에서 블랙 내장 선택 시 투톤 스티어링 휠 제외.",
+   "colorRules": "내장색 때문에 막히는 외장색 조합 없음(카탈로그 조합표 기준), 트림별로 고를 수 있는 색 다름. 익스클루시브·프레스티지·H-Pick·캘리그래피: 어비스 블랙 펄·크리미 화이트 펄. H-Pick 블랙 익스테리어: 어비스 블랙 펄·크리미 화이트 펄만. 캘리그래피 블랙 잉크: 어비스 블랙 펄·크리미 화이트 펄·크리미 화이트 매트 중 선택, 내장은 블랙 원톤(전용)만. 크리미 화이트 매트는 블랙 잉크 전용. 익스클루시브·프레스티지 기본 내장은 블랙 원톤만(프레스티지는 디자인 플러스Ⅱ 선택 시 투톤 가능). 내장 가죽: 익스클루시브·프레스티지 인조가죽, H-Pick·블랙 익스테리어·프레스티지 디자인 플러스Ⅱ 천연가죽, 캘리그래피·블랙 잉크 나파가죽. 캘리그래피에서 블랙 내장 선택 시 투톤 스티어링 휠 제외.",
    "gallery": [
     {
      "src": "img/santafe/gal-1.jpg",
@@ -859,60 +519,11 @@ window.DATA = {
      "img": "img/gv70/ext-matterhorn-white-ft7.png"
     },
     {
-     "name": "세빌 실버 (유광)",
-     "code": "SSS",
-     "hex": "#8A8C8E",
-     "extraCost": 0,
-     "img": "img/gv70/ext-savile-silver-sss.png"
-    },
-    {
-     "name": "마칼루 그레이 (유광)",
-     "code": "NCM",
-     "hex": "#2E3236",
-     "extraCost": 0,
-     "img": "img/gv70/ext-makalu-gray-ncm.png"
-    },
-    {
-     "name": "마칼루 그레이 매트 (무광)",
-     "code": "MPE",
-     "hex": "#3A3D41",
-     "extraCost": 70,
-     "img": "img/gv70/ext-makalu-gray-matt-mpe.png"
-    },
-    {
      "name": "비크 블랙 (유광)",
      "code": "PH3",
      "hex": "#121619",
      "extraCost": 0,
      "img": "img/gv70/ext-vik-black-ph3.png"
-    },
-    {
-     "name": "트롬소 그린 (유광, 2027 신규)",
-     "code": "PBG",
-     "hex": "#1F3B46",
-     "extraCost": 0,
-     "img": "img/gv70/ext-tromso-green-pbg.png"
-    },
-    {
-     "name": "베링 블루 (유광)",
-     "code": "GBE",
-     "hex": "#5C666C",
-     "extraCost": 0,
-     "img": "img/gv70/ext-bering-blue-gbe.png"
-    },
-    {
-     "name": "세레스 블루 (유광)",
-     "code": "ASA",
-     "hex": "#2E3B4E",
-     "extraCost": 0,
-     "img": "img/gv70/ext-ceres-blue-asa.png"
-    },
-    {
-     "name": "세레스 블루 매트 (무광, 그래파이트 패키지 전용)",
-     "code": "MSA",
-     "hex": "#3A4556",
-     "extraCost": 70,
-     "img": null
     }
    ],
    "interiorColors": [
@@ -959,7 +570,7 @@ window.DATA = {
      "img": "img/gv70/int-obsidian-black-ultramarine-blue-two-tone.jpg"
     }
    ],
-   "colorRules": "기본(스탠다드 디자인) 내장은 블랙, 블랙/베이지 2종뿐. 브라운·블루·버건디 투톤은 시그니처 디자인 셀렉션(I 170만원·II 300만원) 필요. 레드·울트라마린 블루 내장은 스포츠 패키지 전용. 그래파이트 패키지는 외장 4색(우유니 화이트·마칼루 그레이·베링 블루 유광, 세레스 블루 매트)과 블랙/울트라마린 블루 내장만 가능. 매트(무광) 외장 +70만원",
+   "colorRules": "기본(스탠다드 디자인) 내장은 블랙, 블랙/베이지 2종뿐. 브라운·블루·버건디 투톤은 시그니처 디자인 셀렉션(I 170만원·II 300만원) 필요. 레드·울트라마린 블루 내장은 스포츠 패키지 전용. 그래파이트 패키지: 외장 우유니 화이트만, 내장 블랙/울트라마린 블루만. 매트(무광) 외장 +70만원",
    "gallery": [
     {
      "src": "img/gv70/gal-1.jpg",
@@ -1038,7 +649,7 @@ window.DATA = {
    ],
    "howTo": [
     "hyundai.com 지점/대리점 찾기 → '전시차량' 탭",
-    "차종: 투싼·싼타페 'Hybrid' 선택",
+    "차종: 싼타페 'Hybrid' 선택",
     "목록의 지점·대리점, 트림·색상 확인",
     "방문 전날 지점에 전화로 재확인",
     "시승: '시승신청'에서 드라이빙라운지 예약",
@@ -1076,22 +687,6 @@ window.DATA = {
     "kakaoMapUrl": "https://map.kakao.com/?q=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EB%A7%88%EA%B3%A1%EC%A7%80%EC%A0%90",
     "testDrive": "확인 필요, 공식 시승은 드라이빙라운지 예약",
     "display": {
-     "tucson": {
-      "status": "전시 없음",
-      "note": "전시차는 디 올 뉴 아반떼·더 뉴 그랜저 2대뿐",
-      "nearby": [
-       {
-        "name": "신정 대리점",
-        "address": "양천구 신정중앙로 77",
-        "phone": "02-2654-8204"
-       },
-       {
-        "name": "구로지점",
-        "address": "구로구 경인로 590",
-        "phone": "02-2676-4611"
-       }
-      ]
-     },
      "santafe": {
       "status": "전시 없음",
       "note": "싼타페 Hybrid 미전시",
@@ -1122,10 +717,6 @@ window.DATA = {
       "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/agency/X47"
      },
      {
-      "title": "hyundai.com 전시차 보유 지점 API (carCode=GX02, 2026-12-04 17:45 KST 조회)",
-      "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=GX02&pageNo=1&pageSize=1000"
-     },
-     {
       "title": "hyundai.com 전시차 보유 지점 API (carCode=MX08, 2026-12-04 17:45 KST 조회)",
       "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=MX08&pageNo=1&pageSize=1000"
      },
@@ -1146,17 +737,6 @@ window.DATA = {
     "kakaoMapUrl": "https://map.kakao.com/?q=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%98%81%EB%93%B1%ED%8F%AC%EC%A7%80%EC%A0%90",
     "testDrive": "확인 필요, 공식 시승은 드라이빙라운지 예약",
     "display": {
-     "tucson": {
-      "status": "전시 없음",
-      "note": "전시차는 디 올 뉴 아반떼·디 올 뉴 팰리세이드 Hybrid·더 뉴 그랜저",
-      "nearby": [
-       {
-        "name": "신풍역 대리점",
-        "address": "영등포구 신길로 59 1층",
-        "phone": "02-831-0003"
-       }
-      ]
-     },
      "santafe": {
       "status": "전시 없음",
       "note": "싼타페 Hybrid 미전시",
@@ -1187,10 +767,6 @@ window.DATA = {
       "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/agency/B55"
      },
      {
-      "title": "hyundai.com 전시차 보유 지점 API (carCode=GX02, 2026-12-04 17:45 KST 조회)",
-      "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=GX02&pageNo=1&pageSize=1000"
-     },
-     {
       "title": "hyundai.com 전시차 보유 지점 API (carCode=MX08, 2026-12-04 17:45 KST 조회)",
       "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=MX08&pageNo=1&pageSize=1000"
      },
@@ -1211,22 +787,6 @@ window.DATA = {
     "kakaoMapUrl": "https://map.kakao.com/?q=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%A2%85%EB%A1%9C%EC%A7%80%EC%A0%90",
     "testDrive": "확인 필요, 공식 시승은 드라이빙라운지 예약",
     "display": {
-     "tucson": {
-      "status": "전시 없음",
-      "note": "디 올 뉴 투싼 가솔린 1.6 터보만 전시, Hybrid 없음",
-      "nearby": [
-       {
-        "name": "사직 대리점",
-        "address": "종로구 사직로 101",
-        "phone": "02-739-8855"
-       },
-       {
-        "name": "동대문역 대리점",
-        "address": "종로구 종로 249-1",
-        "phone": "02-747-9400"
-       }
-      ]
-     },
      "santafe": {
       "status": "전시 없음",
       "note": "싼타페 가솔린 2.5T만 전시, Hybrid 없음",
@@ -1244,10 +804,6 @@ window.DATA = {
      {
       "title": "hyundai.com 지점 상세 API (agencyCode=B03, 2026-12-04 17:45 KST 조회)",
       "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/agency/B03"
-     },
-     {
-      "title": "hyundai.com 전시차 보유 지점 API (carCode=GX02, 2026-12-04 17:45 KST 조회)",
-      "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=GX02&pageNo=1&pageSize=1000"
      },
      {
       "title": "hyundai.com 전시차 보유 지점 API (carCode=MX08, 2026-12-04 17:45 KST 조회)",
@@ -1302,7 +858,7 @@ window.DATA = {
     ]
    }
   ],
-  "howToCheckDisplay": "1) hyundai.com '지점/대리점 찾기'(https://www.hyundai.com/kr/ko/e/customer/branch) 접속 → 2) 상단 '전시차량' 탭 → 3) 차종 '디 올 뉴 투싼 Hybrid' 또는 '싼타페 Hybrid' 선택(가솔린과 별도 차종, Hybrid 선택 필수) → 4) 지도/목록의 지점·대리점 이름과 트림·색상 확인 → 5) 방문 전날 해당 지점에 전화로 전시차 유무 재확인(전시차는 수시 교체·판매) → 6) 시승은 같은 사이트 '시승신청'에서 드라이빙라운지 예약. 7) GV70: genesis.com '전시장 찾기'(https://www.genesis.com/kr/ko/experience/find-a-showroom.html) → 빠른 검색에서 GV70 선택 → 서울 지역 전시장 확인 후 전화. 현대차 '제네시스 겸용' 지점(종로·독산중앙 등)에서도 상담 가능.",
+  "howToCheckDisplay": "1) hyundai.com '지점/대리점 찾기'(https://www.hyundai.com/kr/ko/e/customer/branch) 접속 → 2) 상단 '전시차량' 탭 → 3) 차종 '싼타페 Hybrid' 선택(가솔린과 별도 차종, Hybrid 선택 필수) → 4) 지도/목록의 지점·대리점 이름과 트림·색상 확인 → 5) 방문 전날 해당 지점에 전화로 전시차 유무 재확인(전시차는 수시 교체·판매) → 6) 시승은 같은 사이트 '시승신청'에서 드라이빙라운지 예약. 7) GV70: genesis.com '전시장 찾기'(https://www.genesis.com/kr/ko/experience/find-a-showroom.html) → 빠른 검색에서 GV70 선택 → 서울 지역 전시장 확인 후 전화. 현대차 '제네시스 겸용' 지점(종로·독산중앙 등)에서도 상담 가능.",
   "benefits": [
    {
     "title": "하이브리드 개소세 감면(최대 70만원)",
@@ -1322,10 +878,6 @@ window.DATA = {
      "url": "https://www.newsis.com/view/NISX20260803_0003733756"
     },
     "extraSources": [
-     {
-      "title": "한국정경신문 — 신형 투싼 해 넘기면 100만원 뛴다 (2026-12-02)",
-      "url": "https://kpenews.com/View.aspx?No=4339149"
-     },
      {
       "title": "에너지데일리 — 친환경차 개별소비세 감면 2027년 말까지 연장(법안 발의) (2026-07-09)",
       "url": "https://www.energydaily.co.kr/news/articleView.html?idxno=201254"
@@ -1371,14 +923,6 @@ window.DATA = {
   ],
   "waiting": [
    {
-    "model": "디 올 뉴 투싼 Hybrid",
-    "period": "약 3개월 (N Line 포함)",
-    "source": {
-     "title": "겟차 — 2026년 12월 출고기간 정리, 현대·기아·제네시스 (2026-12-01)",
-     "url": "https://web.getcha.kr/articles/auto-cashback-car-release-schedule"
-    }
-   },
-   {
     "model": "싼타페 Hybrid",
     "period": "26MY 재고 4,300대 우선",
     "source": {
@@ -1399,15 +943,8 @@ window.DATA = {
    {
     "text": "개소세 감면은 출고일 기준, 연내 출고 재고차인지 계약 전 확인 필요",
     "source": {
-     "title": "한국정경신문 — 신형 투싼 해 넘기면 100만원 뛴다 (2026-12-02)",
-     "url": "https://kpenews.com/View.aspx?No=4339149"
-    }
-   },
-   {
-    "text": "투싼 HEV 대기 약 3개월, 12월 계약 시 2027년 출고·약 100만원 추가",
-    "source": {
-     "title": "한국정경신문 — 신형 투싼 해 넘기면 100만원 뛴다 (2026-12-02)",
-     "url": "https://kpenews.com/View.aspx?No=4339149"
+     "title": "닥터케이 — 하이브리드 개별소비세 감면 종료(12/31) (2026-11-30)",
+     "url": "https://drkjaf.com/tax-finance/hybrid-car-tax-reduction-sunset-2026/"
     }
    },
    {

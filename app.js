@@ -1,10 +1,10 @@
 /* 렌더러 — 데이터: data.js(window.DATA). 재생성: python3 merge.py
-   페이지: #home(종합) · #tucson · #santafe · #gv70 · #branch (해시 라우팅) */
+   페이지: #home(종합) · #santafe · #gv70 · #branch (해시 라우팅) */
 (() => {
   const D = window.DATA;
-  const cars = ['tucson', 'santafe', 'gv70'].map(id => D.cars.find(c => c.id === id)).filter(Boolean);
+  const cars = ['santafe', 'gv70'].map(id => D.cars.find(c => c.id === id)).filter(Boolean);
   const C = D.common || {};
-  const SHORT = {tucson: '투싼 HEV', santafe: '싼타페 HEV', gv70: 'GV70'};
+  const SHORT = {santafe: '싼타페 HEV', gv70: 'GV70'};
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const won = n => n == null ? '–' : Math.round(n).toLocaleString('ko-KR') + '원';
@@ -67,7 +67,7 @@
   const C0 = C.brief || {};
   $('v-home').innerHTML = `
     ${C0.keyPoints?.length ? `<div class="box pad key"><h3>지금 알아둘 것</h3>${list(C0.keyPoints)}</div>` : ''}
-    <div class="g3">${cars.map(c => `<a class="box car" href="#${c.id}" style="${carVar(c)}">
+    <div class="g2">${cars.map(c => `<a class="box car" href="#${c.id}" style="${carVar(c)}">
       <div class="car-photo"><img src="${esc(heroImg(c))}" alt="${esc(c.name)}"></div>
       <div class="car-body">
         <div class="car-name"><i class="dot"></i>${esc(c.name)}</div>

@@ -87,9 +87,6 @@
   "exteriorColors": [
     {"name": "어비스 블랙 펄", "code": "A2B", "hex": "#2B2829", "extraCost": 0, "img": "img/santafe/ext-abyss-black-pearl.png"},
     {"name": "크리미 화이트 펄", "code": "WW2", "hex": "#EAEAEA", "extraCost": 8, "img": "img/santafe/ext-creamy-white-pearl.png"},
-    {"name": "에코트로닉 그레이 펄", "code": "PE2", "hex": "#434745", "extraCost": 0, "img": "img/santafe/ext-ecotronic-gray-pearl.png"},
-    {"name": "사이버 세이지 펄", "code": "RS2", "hex": "#C9CDC6", "extraCost": 0, "img": "img/santafe/ext-cyber-sage-pearl.png"},
-    {"name": "얼씨 브래스 메탈릭 매트", "code": "YBM", "hex": "#6C503A", "extraCost": 20, "img": "img/santafe/ext-earthy-brass-matte.png"},
     {"name": "크리미 화이트 매트", "code": "WWM", "hex": "#E7E7E7", "extraCost": 20, "img": "img/santafe/ext-creamy-white-matte.png"}
   ],
   "interiorColors": [
@@ -99,7 +96,7 @@
     {"name": "라이트 베이지 투톤", "hex": "#C7C3BA", "trims": "캘리그래피 전용 · 나파가죽", "img": "img/santafe/int-light-beige-twotone.jpg"},
     {"name": "블랙 원톤(블랙 잉크 전용)", "hex": "#393B3B", "trims": "블랙 잉크 전용 · 나파가죽", "img": "img/santafe/int-black-ink-onetone.jpg"}
   ],
-  "colorRules": "내장색 때문에 막히는 외장색 조합 없음(카탈로그 조합표 기준), 트림별로 고를 수 있는 색 다름. 익스클루시브·프레스티지·H-Pick·캘리그래피: 크리미 화이트 매트 제외 5색. H-Pick 블랙 익스테리어: 어비스 블랙 펄·크리미 화이트 펄만. 캘리그래피 블랙 잉크: 어비스 블랙 펄·크리미 화이트 펄·크리미 화이트 매트 중 선택, 내장은 블랙 원톤(전용)만. 크리미 화이트 매트는 블랙 잉크 전용. 익스클루시브·프레스티지 기본 내장은 블랙 원톤만(프레스티지는 디자인 플러스Ⅱ 선택 시 투톤 가능). 내장 가죽: 익스클루시브·프레스티지 인조가죽, H-Pick·블랙 익스테리어·프레스티지 디자인 플러스Ⅱ 천연가죽, 캘리그래피·블랙 잉크 나파가죽. 캘리그래피에서 블랙 내장 선택 시 투톤 스티어링 휠 제외.",
+  "colorRules": "내장색 때문에 막히는 외장색 조합 없음(카탈로그 조합표 기준), 트림별로 고를 수 있는 색 다름. 익스클루시브·프레스티지·H-Pick·캘리그래피: 어비스 블랙 펄·크리미 화이트 펄. H-Pick 블랙 익스테리어: 어비스 블랙 펄·크리미 화이트 펄만. 캘리그래피 블랙 잉크: 어비스 블랙 펄·크리미 화이트 펄·크리미 화이트 매트 중 선택, 내장은 블랙 원톤(전용)만. 크리미 화이트 매트는 블랙 잉크 전용. 익스클루시브·프레스티지 기본 내장은 블랙 원톤만(프레스티지는 디자인 플러스Ⅱ 선택 시 투톤 가능). 내장 가죽: 익스클루시브·프레스티지 인조가죽, H-Pick·블랙 익스테리어·프레스티지 디자인 플러스Ⅱ 천연가죽, 캘리그래피·블랙 잉크 나파가죽. 캘리그래피에서 블랙 내장 선택 시 투톤 스티어링 휠 제외.",
   "gallery": [
     {"src": "img/santafe/gal-1.jpg", "caption": "앞모습 — 각진 박스형 디자인(얼씨 브래스 메탈릭 매트)"},
     {"src": "img/santafe/gal-2.jpg", "caption": "옆모습 — 길이 약 4.8m 중형 SUV"},
