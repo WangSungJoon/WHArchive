@@ -1,0 +1,294 @@
+{
+ "asOf": "2026-12-04",
+ "fuelPrice": {
+  "date": "2026-12-04 13:00 기준(전국·서울), 고급휘발유는 2026-12-04 08:00 확인값",
+  "nationalGasoline": 1852.92,
+  "seoulGasoline": 1897.66,
+  "premiumGasoline": 2314.34,
+  "source": {
+   "title": "글로벌경제신문 — 전국 주유소 휘발유 1852원·경유 1840원 (오피넷 인용, 2026-12-04)",
+   "url": "https://www.getnews.co.kr/news/articleView.html?idxno=889568"
+  },
+  "premiumSource": {
+   "title": "코리안투데이 — [오늘의 유가] 12월 4일(금) (오피넷 인용, 고급휘발유 전국 평균)",
+   "url": "https://www.thekorean.today/62735"
+  },
+  "officialCheck": {
+   "title": "오피넷 지역별 평균판매가격 (직접 조회는 접속대기 시스템으로 자동 수집 불가)",
+   "url": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgAreaView.do"
+  },
+  "note": "오피넷 일일 평균값은 시간대별로 소수점 차이가 있음. 11월 넷째 주 주간 평균은 전국 1,854.1원·서울 1,898.8원."
+ },
+ "branches": [
+  {
+   "key": "magok",
+   "name": "현대자동차 마곡지점",
+   "type": "직영 지점",
+   "address": "서울특별시 강서구 공항대로 150 홈앤쇼핑 1층 전시장 (07807)",
+   "phone": "02-2661-9500",
+   "hours": null,
+   "mapUrl": "https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EB%A7%88%EA%B3%A1%EC%A7%80%EC%A0%90",
+   "kakaoMapUrl": "https://map.kakao.com/?q=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EB%A7%88%EA%B3%A1%EC%A7%80%EC%A0%90",
+   "testDrive": "확인 필요 — 지점 전화 문의. 현대차 공식 시승은 hyundai.com '시승신청'(드라이빙라운지 예약제)으로 진행되며, 이 지점 자체 시승차 운영 여부는 공식 페이지에 표기 없음.",
+   "display": {
+    "tucson": {
+     "status": "전시 없음",
+     "note": "2026-12-04 17:45 KST hyundai.com 전시차 API 조회 시 마곡지점 전시차는 디 올 뉴 아반떼·더 뉴 그랜저뿐. 근처 투싼 Hybrid 전시: 신정 대리점(양천구 신정중앙로 77, 02-2654-8204), 구로지점(구로구 경인로 590, 02-2676-4611)."
+    },
+    "santafe": {
+     "status": "전시 없음",
+     "note": "2026-12-04 17:45 KST 조회 기준 미전시. 근처 싼타페 Hybrid 전시: 강서지점(강서구 공항대로 575, 02-2659-5518), 가양 대리점(강서구 양천로51길 5-7, 02-3663-0606)."
+    },
+    "gv70": {
+     "status": "확인 불가 — 전화 문의",
+     "note": "현대차 전시차 API에는 제네시스 차종이 없어 GV70 전시 여부는 조회 불가. 제네시스 전시장 찾기(genesis.com)도 자동 조회 차단(Cloudflare)으로 미확인."
+    }
+   },
+   "howToCheck": "hyundai.com 지점/대리점 찾기 → '전시차량' 탭 → 차종(디 올 뉴 투싼 Hybrid / 싼타페 Hybrid) 선택 → 지도·목록에서 이 지점이 나오는지 확인. 전시차는 수시로 바뀌므로 방문 전 지점에 전화로 재확인.",
+   "extra": "전시장과 사무실이 다른 건물(사무실: 강서로 385 우성에스비타워 4층 411호). 5호선 발산역 2번 출구. 전시장 뒤 무료주차 약 10대(지점 안내 기준). 지점 소개상 '214평 초대형 전시장, 12대 전차종 전시'라 적혀 있으나 오늘 API상 전시차는 2대.",
+   "sources": [
+    {
+     "title": "hyundai.com 지점 상세 API (agencyCode=X47, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/agency/X47"
+    },
+    {
+     "title": "hyundai.com 전시차 보유 지점 API (carCode=GX02, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=GX02&pageNo=1&pageSize=1000"
+    },
+    {
+     "title": "hyundai.com 전시차 보유 지점 API (carCode=MX08, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=MX08&pageNo=1&pageSize=1000"
+    },
+    {
+     "title": "현대자동차 지점/대리점 찾기 (전시차량 탭)",
+     "url": "https://www.hyundai.com/kr/ko/e/customer/branch"
+    }
+   ]
+  },
+  {
+   "key": "yeongdeungpo",
+   "name": "현대자동차 영등포지점",
+   "type": "직영 지점",
+   "address": "서울특별시 영등포구 영중로 61 현대자동차 (07251)",
+   "phone": "02-2631-5713",
+   "hours": null,
+   "mapUrl": "https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%98%81%EB%93%B1%ED%8F%AC%EC%A7%80%EC%A0%90",
+   "kakaoMapUrl": "https://map.kakao.com/?q=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%98%81%EB%93%B1%ED%8F%AC%EC%A7%80%EC%A0%90",
+   "testDrive": "확인 필요 — 지점 전화 문의. 현대차 공식 시승은 hyundai.com '시승신청'(드라이빙라운지 예약제)으로 진행되며, 이 지점 자체 시승차 운영 여부는 공식 페이지에 표기 없음.",
+   "display": {
+    "tucson": {
+     "status": "전시 없음",
+     "note": "2026-12-04 17:45 KST 조회 시 영등포지점 전시차는 디 올 뉴 아반떼·디 올 뉴 팰리세이드 Hybrid·더 뉴 그랜저. 근처 투싼 Hybrid 전시: 신풍역 대리점(영등포구 신길로 59 1층, 02-831-0003)."
+    },
+    "santafe": {
+     "status": "전시 없음",
+     "note": "2026-12-04 17:45 KST 조회 기준 미전시. 근처 싼타페 Hybrid 전시: 문래중앙 대리점(영등포구 문래로20길 60, 02-2679-4633), 신대방 대리점(영등포구 신풍로22길 7, 02-817-3500)."
+    },
+    "gv70": {
+     "status": "확인 불가 — 전화 문의",
+     "note": "현대차 전시차 API에는 제네시스 차종이 없어 GV70 전시 여부는 조회 불가. 제네시스 전시장 찾기(genesis.com)도 자동 조회 차단(Cloudflare)으로 미확인."
+    }
+   },
+   "howToCheck": "hyundai.com 지점/대리점 찾기 → '전시차량' 탭 → 차종(디 올 뉴 투싼 Hybrid / 싼타페 Hybrid) 선택 → 지도·목록에서 이 지점이 나오는지 확인. 전시차는 수시로 바뀌므로 방문 전 지점에 전화로 재확인.",
+   "extra": "5호선 영등포시장역 4번 출구. 전시장 규모 중대형 4대 정도, 고객 전용주차 5대(지점 안내 기준). 같은 구의 '여의도지점'(국제금융로 20 7층, 02-780-4811)도 직영 지점.",
+   "sources": [
+    {
+     "title": "hyundai.com 지점 상세 API (agencyCode=B55, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/agency/B55"
+    },
+    {
+     "title": "hyundai.com 전시차 보유 지점 API (carCode=GX02, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=GX02&pageNo=1&pageSize=1000"
+    },
+    {
+     "title": "hyundai.com 전시차 보유 지점 API (carCode=MX08, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=MX08&pageNo=1&pageSize=1000"
+    },
+    {
+     "title": "현대자동차 지점/대리점 찾기 (전시차량 탭)",
+     "url": "https://www.hyundai.com/kr/ko/e/customer/branch"
+    }
+   ]
+  },
+  {
+   "key": "jongno",
+   "name": "현대자동차 종로지점",
+   "type": "직영 지점",
+   "address": "서울특별시 중구 청계천로 100 시그니쳐 타워 서관 14층 (04542) — 전시장은 같은 건물 서관 1층",
+   "phone": "02-6020-2020",
+   "hours": null,
+   "mapUrl": "https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%A2%85%EB%A1%9C%EC%A7%80%EC%A0%90",
+   "kakaoMapUrl": "https://map.kakao.com/?q=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%A2%85%EB%A1%9C%EC%A7%80%EC%A0%90",
+   "testDrive": "확인 필요 — 지점 전화 문의. 현대차 공식 시승은 hyundai.com '시승신청'(드라이빙라운지 예약제)으로 진행되며, 이 지점 자체 시승차 운영 여부는 공식 페이지에 표기 없음.",
+   "display": {
+    "tucson": {
+     "status": "전시 없음",
+     "note": "2026-12-04 17:45 KST 조회 시 '디 올 뉴 투싼 가솔린 1.6 터보'만 전시, Hybrid는 없음. 근처 투싼 Hybrid 전시: 사직 대리점(종로구 사직로 101, 02-739-8855), 동대문역 대리점(종로구 종로 249-1, 02-747-9400)."
+    },
+    "santafe": {
+     "status": "전시 없음",
+     "note": "2026-12-04 17:45 KST 조회 시 '싼타페 가솔린 2.5T'만 전시, Hybrid는 없음."
+    },
+    "gv70": {
+     "status": "확인 불가 — 전화 문의",
+     "note": "지점 공식 소개에 '8대 규모의 전시차량을 보유한 제네시스 전문 전시장'이라 적혀 있어 GV70 전시 가능성은 있으나 차종별 확인은 불가. 현대차 전시차 API에는 제네시스 차종이 없어 GV70 전시 여부는 조회 불가. 제네시스 전시장 찾기(genesis.com)도 자동 조회 차단(Cloudflare)으로 미확인."
+    }
+   },
+   "howToCheck": "hyundai.com 지점/대리점 찾기 → '전시차량' 탭 → 차종(디 올 뉴 투싼 Hybrid / 싼타페 Hybrid) 선택 → 지도·목록에서 이 지점이 나오는지 확인. 전시차는 수시로 바뀌므로 방문 전 지점에 전화로 재확인.",
+   "extra": "주소상 중구(청계천로)이며 종로구가 아님. 2호선 을지로3가역 1번 출구. 종로지점은 현대차 계동사옥 1층 전시장(3호선 안국역 3번 출구)도 관리(지점 안내 기준). 건물 지하주차 1시간 무료.",
+   "sources": [
+    {
+     "title": "hyundai.com 지점 상세 API (agencyCode=B03, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/agency/B03"
+    },
+    {
+     "title": "hyundai.com 전시차 보유 지점 API (carCode=GX02, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=GX02&pageNo=1&pageSize=1000"
+    },
+    {
+     "title": "hyundai.com 전시차 보유 지점 API (carCode=MX08, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/display-car/agencies?carCode=MX08&pageNo=1&pageSize=1000"
+    },
+    {
+     "title": "현대자동차 지점/대리점 찾기 (전시차량 탭)",
+     "url": "https://www.hyundai.com/kr/ko/e/customer/branch"
+    }
+   ]
+  }
+ ],
+ "genesisSalesNote": "현대차 지점 일부가 제네시스 전시·판매를 겸함(종로지점 '제네시스 전문 전시장', 독산중앙지점 '제네시스+현대브랜드', 대치지점 '현대 및 제네시스 전시장을 겸하여' — 각 지점 공식 소개 기준). GV70은 가솔린(및 전동화) 모델로 하이브리드 개소세 감면 대상이 아님.",
+ "genesisShowrooms": [
+  {
+   "name": "현대자동차 종로지점 (제네시스 전문 전시장)",
+   "address": "서울특별시 중구 청계천로 100 시그니쳐 타워 서관 1층 전시장(사무실 14층)",
+   "phone": "02-6020-2020",
+   "mapUrl": "https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%A2%85%EB%A1%9C%EC%A7%80%EC%A0%90",
+   "display": "GV70 전시 여부 확인 불가 — 전화 문의 (지점 소개: 제네시스 전문 전시장, 전시차 8대 규모)",
+   "sources": [
+    {
+     "title": "hyundai.com 지점 상세 API (agencyCode=B03, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/agency/B03"
+    }
+   ]
+  },
+  {
+   "name": "현대자동차 독산중앙지점 (제네시스+현대 겸용)",
+   "address": "서울특별시 금천구 시흥대로 435 1층",
+   "phone": "02-838-1884",
+   "mapUrl": "https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8%20%EB%8F%85%EC%82%B0%EC%A4%91%EC%95%99%EC%A7%80%EC%A0%90",
+   "display": "GV70 전시 여부 확인 불가 — 전화 문의 (지점 소개: '서울 서부권 최다 전시차 보유(13대 규모/제네시스+현대브랜드)')",
+   "sources": [
+    {
+     "title": "hyundai.com 지점 상세 API (agencyCode=X29, 2026-12-04 17:45 KST 조회)",
+     "url": "https://www.hyundai.com/kr/ko/gw/customer-support/v1/purchase-guide/agency/X29"
+    }
+   ]
+  },
+  {
+   "name": "제네시스 강남 (브랜드 전용 전시관)",
+   "address": "서울시 강남구 영동대로 410",
+   "phone": "02-556-9870",
+   "mapUrl": "https://map.naver.com/p/search/%EC%A0%9C%EB%84%A4%EC%8B%9C%EC%8A%A4%20%EA%B0%95%EB%82%A8",
+   "display": "GV70 전시 여부 공식 페이지에 표기 없음 — 전화 문의. 운영 매일 09:00~21:00(매월 첫째 월요일·명절 당일/다음날 휴무), 시승 약 35~60분·만 21세 이상·운전면허증 필요. 서부·도심권에서는 멀다.",
+   "sources": [
+    {
+     "title": "제네시스 강남 공식 페이지",
+     "url": "https://www.genesis.com/kr/ko/experience/space/genesis-gangnam.html"
+    }
+   ]
+  }
+ ],
+ "howToCheckDisplay": "1) 현대차: hyundai.com '지점/대리점 찾기'(https://www.hyundai.com/kr/ko/e/customer/branch) 접속 → 2) 상단 탭에서 '전시차량' 선택 → 3) 차종에서 '디 올 뉴 투싼 Hybrid' 또는 '싼타페 Hybrid' 선택(가솔린과 별도 차종이니 꼭 Hybrid 선택) → 4) 지도/목록에 나온 지점·대리점 이름과 트림·색상 확인 → 5) 방문 전날 해당 지점에 전화해 '그 전시차가 아직 있는지' 확인(전시차는 수시 교체·판매됨) → 6) 시승은 같은 사이트 '시승신청'에서 드라이빙라운지 예약. 7) GV70: genesis.com '전시장 찾기'(https://www.genesis.com/kr/ko/experience/find-a-showroom.html) → 빠른 검색에서 GV70 선택 → 서울 지역 전시장 확인 후 전화. 제네시스는 현대차 지점 중 '제네시스 겸용' 지점(종로·독산중앙 등)에서도 상담 가능.",
+ "benefits": [
+  {
+   "title": "하이브리드 개별소비세 감면 — 2026-12-31 출고분까지 (최대 70만원)",
+   "body": "하이브리드차 개소세 감면 한도는 최대 70만원이고 교육세·부가세까지 합치면 최대 약 100만1천원이 줄어든다. 기준은 계약일이 아니라 공장 출고(제조장 반출)일이라, 12월에 계약해도 출고가 2027년으로 넘어가면 혜택을 못 받는다.",
+   "source": {
+    "title": "닥터케이 — 하이브리드 개별소비세 감면 종료(12/31) (2026-11-30)",
+    "url": "https://drkjaf.com/tax-finance/hybrid-car-tax-reduction-sunset-2026/"
+   }
+  },
+  {
+   "title": "2027년: 하이브리드 개소세 감면 종료 예정 (정부안), 국회 연장은 미확정",
+   "body": "정부는 2026년 세제개편안에서 하이브리드 개소세 감면을 올해 말로 끝내기로 했다(전기·수소차는 연장·단계 축소). 국회에는 2027년 말까지 1년 연장하는 법안이 발의돼 있지만, 12월 2일 기준 별도 연장안이 통과되지 않으면 12월 31일 종료된다고 보도됐다. 최종 결과는 확인 필요.",
+   "source": {
+    "title": "뉴시스 — 세금감면 절반 손본다…하이브리드차 개소세 감면 종료 등[세제개편] (2026-08-03)",
+    "url": "https://www.newsis.com/view/NISX20260803_0003733756"
+   },
+   "extraSources": [
+    {
+     "title": "한국정경신문 — 신형 투싼 해 넘기면 100만원 뛴다 (2026-12-02)",
+     "url": "https://kpenews.com/View.aspx?No=4339149"
+    },
+    {
+     "title": "에너지데일리 — 친환경차 개별소비세 감면 2027년 말까지 연장(법안 발의) (2026-07-09)",
+     "url": "https://www.energydaily.co.kr/news/articleView.html?idxno=201254"
+    }
+   ]
+  },
+  {
+   "title": "하이브리드 취득세 감면 — 이미 종료(2024-12-31)",
+   "body": "하이브리드차 취득세 감면(40만원 한도)은 2024년 12월 31일로 끝났다. 지금 사면 취득세(승용 7%)는 감면 없이 낸다.",
+   "source": {
+    "title": "수원시 — 친환경자동차 취득세 감면 안내(지방세특례제한법 제66조)",
+    "url": "https://www.suwon.go.kr/sw-www/deptHome/dep_traffic/traffic05/traffic05-04/traffic05-04-04/traffic05-04-04-03.jsp"
+   }
+  },
+  {
+   "title": "일반 승용차 개소세 인하(3.5%) — 2026-06-30 종료, 현재 5%",
+   "body": "승용차 개소세 30% 인하(5%→3.5%)는 2026년 6월 30일 출고분으로 끝나고 7월부터 기본세율 5%가 적용 중이다. GV70(가솔린)은 하이브리드 감면도 없으므로 5% 그대로 낸다.",
+   "source": {
+    "title": "파이낸셜뉴스(네이트) — 車 개소세 인하 종료…稅부담 최대 143만원 (2026-06-19)",
+    "url": "https://news.nate.com/view/20260619n27644"
+   }
+  },
+  {
+   "title": "서울 공영주차장 저공해차 50% 감면 — 현재 유지",
+   "body": "서울시설공단 공영주차장은 경차·저공해자동차에 주차요금 50% 감면(환승주차 80%)을 적용한다. 하이브리드가 대상인지는 차량이 '저공해자동차(제2종)' 인정을 받았는지에 달려 있으니 차량별로 확인 필요(문의 02-2290-6449).",
+   "source": {
+    "title": "서울시설공단 공영주차장 이용요금",
+    "url": "https://www.sisul.or.kr/open_content/parking/guidance/fee_dust.jsp"
+   }
+  },
+  {
+   "title": "남산 1·3호터널 혼잡통행료 2,000원 — 제2종 저공해차(하이브리드) 면제",
+   "body": "평일 07~21시 도심 진입 방향에 2,000원을 걷는데, 저공해자동차 제1종(전기·수소)·제2종(하이브리드)은 면제다. 3종 감면은 2021-04-07 종료.",
+   "source": {
+    "title": "서울시설공단 혼잡통행료 안내",
+    "url": "https://www.sisul.or.kr/open_content/traffic/toll/guide.jsp"
+   }
+  }
+ ],
+ "waiting": [
+  {
+   "model": "디 올 뉴 투싼 Hybrid",
+   "period": "약 3개월 (12월 공지 기준, N Line 포함)",
+   "source": {
+    "title": "겟차 — 2026년 12월 출고기간 정리, 현대·기아·제네시스 (2026-12-01)",
+    "url": "https://web.getcha.kr/articles/auto-cashback-car-release-schedule"
+   }
+  },
+  {
+   "model": "싼타페 Hybrid",
+   "period": "별도 공지 — 현행 26MY 생산 종료 예정, 26MY 재고(11월 마감 기준 4,300대) 우선 판매",
+   "source": {
+    "title": "겟차 — 2026년 12월 출고기간 정리 (2026-12-01)",
+    "url": "https://web.getcha.kr/articles/auto-cashback-car-release-schedule"
+   }
+  },
+  {
+   "model": "제네시스 GV70 (가솔린)",
+   "period": "약 3주, 재고(11월 기준 2,200대) 활용 시 즉시 출고 가능. 2WD·스포츠·무광 외장색은 +0.5개월",
+   "source": {
+    "title": "겟차 — 2026년 12월 출고기간 정리 (2026-12-01)",
+    "url": "https://web.getcha.kr/articles/auto-cashback-car-release-schedule"
+   }
+  }
+ ],
+ "tips": [
+  "하이브리드 개소세 감면은 '계약일'이 아니라 '출고일' 기준이다. 12월에 사려면 연내 출고되는 재고차인지 계약 전에 꼭 확인한다. (출처: 한국정경신문 2026-12-02 https://kpenews.com/View.aspx?No=4339149)",
+  "신형 투싼 하이브리드는 대기 약 3개월이라 12월 신규 계약분은 2027년에 출고된다. 감면이 종료되면 약 100만원(개소세 70만원+교육세·부가세)을 더 낸다. (출처: 한국정경신문 2026-12-02 https://kpenews.com/View.aspx?No=4339149)",
+  "싼타페는 현행 모델 생산 종료를 앞두고 재고 중심으로 판매 중이다. 재고차는 빨리 출고돼 연내 감면을 노릴 수 있지만, 곧 바뀔 모델인지 계약 전 지점에 물어본다. (출처: 겟차 2026-12-01 https://web.getcha.kr/articles/auto-cashback-car-release-schedule)",
+  "(일반론) 12월에 등록하면 몇 주 뒤 해가 바뀌면서 중고 시장에서 '1년 된 연식'으로 잡혀 되팔 때 불리할 수 있다. 오래 탈 계획이면 영향이 작고, 연초에는 연식 변경으로 가격·사양이 바뀌기도 하니 견적서의 연식(MY)과 가격을 비교한다."
+ ]
+}
