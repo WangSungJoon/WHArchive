@@ -171,14 +171,13 @@
   $('cross').onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;
     const c = cars.find(x => x.id === b.dataset.car);
-    state[c.id][mode] = +b.dataset.i;
-    paint(c);
+    if (mode === 'ext') { state[c.id] = +b.dataset.i; paint(c); }
     location.hash = c.id;
   };
   cross();
 
   /* ── 차종 페이지 ── */
-  const state = Object.fromEntries(cars.map(c => [c.id, {ext: 0, int: 0}]));
+  const state = Object.fromEntries(cars.map(c => [c.id, 0])); // 선택한 외장 색 index
   const displayRows = c => (C.branches || []).map(b => {
     const d = b.display?.[c.id] || {};
     return `<li><span>${esc((b.name || '').replace('현대자동차 ', ''))}</span><span class="st ${stClass(d.status)}">${esc(d.status || '전화 확인')}</span></li>`;
@@ -211,17 +210,17 @@
         </div>
       </div>
 
+      ${c.interiorColors?.length ? `<div>
+        <h2>내장 색상</h2>
+        <div class="ints">${c.interiorColors.map(x => `<figure class="int">
+          ${x.img ? `<button type="button" data-src="${esc(x.img)}" data-cap="${esc(c.name + ' · 내장 ' + x.name)}"><img src="${esc(x.img)}" alt="${esc(c.name + ' 내장 ' + x.name)}" loading="lazy"></button>` : `<div class="ph" style="background:${esc(x.hex || 'var(--surface)')}"></div>`}
+          <figcaption><b>${esc(x.name)}</b>${x.trims ? `<span class="meta">${esc(x.trims)}</span>` : ''}</figcaption>
+        </figure>`).join('')}</div>
+      </div>` : ''}
+
       <div class="g2">
-        <div>
-          <h2>내장 색상</h2>
-          <div class="stage photo" data-stage="int"></div>
-          <div class="swatches" data-sw="int" role="group" aria-label="내장 색상"></div>
-          <div class="picked" data-name="int"></div>
-        </div>
-        <div class="stack">
-          <div class="box pad"><h3>좋은 점</h3>${list(b.pros || c.pros, 'bul pros')}</div>
-          <div class="box pad"><h3>아쉬운 점</h3>${list(b.cons || c.cons, 'bul cons')}</div>
-        </div>
+        <div class="box pad"><h3>좋은 점</h3>${list(b.pros || c.pros, 'bul pros')}</div>
+        <div class="box pad"><h3>아쉬운 점</h3>${list(b.cons || c.cons, 'bul cons')}</div>
       </div>
 
       <div>
@@ -262,30 +261,26 @@
     const v = $('v-' + c.id);
     v.addEventListener('click', e => {
       const sw = e.target.closest('.sw');
-      if (sw) { state[c.id][sw.parentElement.dataset.sw] = +sw.dataset.i; paint(c); return; }
-      const st = e.target.closest('[data-stage]');
-      if (st) { const k = st.dataset.stage, x = item(c, k); if (x?.img) open(x.img, `${c.name} · ${k === 'ext' ? '외장' : '내장'} ${x.name}`); return; }
+      if (sw) { state[c.id] = +sw.dataset.i; paint(c); return; }
+      if (e.target.closest('[data-stage]')) { const x = item(c); if (x?.img) open(x.img, `${c.name} · 외장 ${x.name}`); return; }
       const g = e.target.closest('[data-src]');
       if (g) open(g.dataset.src, g.dataset.cap);
     });
     paint(c);
   });
 
-  function item(c, k) { return (k === 'ext' ? c.exteriorColors : c.interiorColors)?.[state[c.id][k]]; }
+  function item(c) { return c.exteriorColors?.[state[c.id]]; }
   function paint(c) {
-    const v = $('v-' + c.id);
-    ['ext', 'int'].forEach(k => {
-      const lst = k === 'ext' ? c.exteriorColors : c.interiorColors, x = item(c, k), label = k === 'ext' ? '외장' : '내장';
-      v.querySelector(`[data-stage="${k}"]`).innerHTML = (x?.img
-        ? `<img src="${esc(x.img)}" alt="${esc(c.name + ' ' + label + ' ' + x.name)}">`
-        : `<div class="ph" style="background:${esc(x?.hex || 'var(--surface)')}"></div>`) +
-        `<span class="cap">${label}${x && !x.img ? ' · 색 견본' : ''}</span>`;
-      v.querySelector(`[data-sw="${k}"]`).innerHTML = (lst || []).map((y, i) =>
-        `<button type="button" class="sw" style="--c:${esc(y.hex || '#999')}" aria-pressed="${i === state[c.id][k]}" data-i="${i}" title="${esc(y.name)}" aria-label="${esc(y.name)}">${y.img ? '' : '<span class="np"></span>'}</button>`).join('');
-      v.querySelector(`[data-name="${k}"]`).innerHTML = x
-        ? `${esc(x.name)}${x.code ? ` <span class="meta">${esc(x.code)}</span>` : ''}${x.extraCost ? ` <span class="tag">+${man(x.extraCost)}</span>` : ''}${k === 'int' && x.trims ? ` <span class="meta">${esc(x.trims)}</span>` : ''}`
-        : '–';
-    });
+    const v = $('v-' + c.id), x = item(c);
+    v.querySelector('[data-stage]').innerHTML = (x?.img
+      ? `<img src="${esc(x.img)}" alt="${esc(c.name + ' 외장 ' + x.name)}">`
+      : `<div class="ph" style="background:${esc(x?.hex || 'var(--surface)')}"></div>`) +
+      `<span class="cap">외장${x && !x.img ? ' · 색 견본' : ''}</span>`;
+    v.querySelector('[data-sw]').innerHTML = (c.exteriorColors || []).map((y, i) =>
+      `<button type="button" class="sw" style="--c:${esc(y.hex || '#999')}" aria-pressed="${i === state[c.id]}" data-i="${i}" title="${esc(y.name)}" aria-label="${esc(y.name)}">${y.img ? '' : '<span class="np"></span>'}</button>`).join('');
+    v.querySelector('[data-name]').innerHTML = x
+      ? `${esc(x.name)}${x.code ? ` <span class="meta">${esc(x.code)}</span>` : ''}${x.extraCost ? ` <span class="tag">+${man(x.extraCost)}</span>` : ''}`
+      : '–';
   }
 
   /* ── 지점 ── */
