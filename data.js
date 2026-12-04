@@ -234,12 +234,6 @@ window.DATA = {
      "img": "img/santafe/int-black-onetone.jpg"
     },
     {
-     "name": "그레이 투톤",
-     "hex": "#B3B3B3",
-     "trims": "H-Pick 2종·프레스티지 옵션",
-     "img": "img/santafe/int-gray-twotone.jpg"
-    },
-    {
      "name": "피칸 브라운 투톤",
      "hex": "#94785F",
      "trims": "H-Pick 2종·프레스티지 옵션·캘리",
@@ -429,7 +423,7 @@ window.DATA = {
     {
      "name": "시그니처 디자인 셀렉션 I",
      "price": 170,
-     "note": "천연 가죽, 브라운/그레이 투톤 조건"
+     "note": "천연 가죽"
     },
     {
      "name": "시그니처 디자인 셀렉션 II",
@@ -538,15 +532,9 @@ window.DATA = {
      "hex": "#D8CBB4",
      "trims": "스탠다드·시그니처·스포츠 II",
      "img": "img/gv70/int-obsidian-black-vanilla-beige-two-tone.jpg"
-    },
-    {
-     "name": "어반 브라운/프로즌 그레이 투톤 (밝은 회색 시트)",
-     "hex": "#C9CBCC",
-     "trims": "시그니처 디자인 셀렉션 I·II 전용",
-     "img": "img/gv70/int-urban-brown-frozen-gray-two-tone.jpg"
     }
    ],
-   "colorRules": "기본(스탠다드 디자인) 내장은 블랙, 블랙/베이지 2종뿐. 브라운/그레이 투톤은 시그니처 디자인 셀렉션(I 170만원·II 300만원) 필요. 그래파이트 패키지는 내장이 블랙/울트라마린 블루 전용이라 해당 없음. 매트(무광) 외장 +70만원",
+   "colorRules": "기본(스탠다드 디자인) 내장은 블랙, 블랙/베이지 2종뿐. 시그니처 디자인 셀렉션(I 170만원·II 300만원) 전용 투톤은 모두 제외 색. 그래파이트 패키지는 내장이 블랙/울트라마린 블루 전용이라 해당 없음. 매트(무광) 외장 +70만원",
    "gallery": [
     {
      "src": "img/gv70/gal-1.jpg",

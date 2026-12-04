@@ -91,7 +91,6 @@
   ],
   "interiorColors": [
     {"name": "블랙 원톤", "hex": "#2F2F2F", "trims": "전 트림 · 익스·프레 인조가죽", "img": "img/santafe/int-black-onetone.jpg"},
-    {"name": "그레이 투톤", "hex": "#B3B3B3", "trims": "H-Pick 2종·프레스티지 옵션", "img": "img/santafe/int-gray-twotone.jpg"},
     {"name": "피칸 브라운 투톤", "hex": "#94785F", "trims": "H-Pick 2종·프레스티지 옵션·캘리", "img": "img/santafe/int-pecan-brown-twotone.jpg"},
     {"name": "라이트 베이지 투톤", "hex": "#C7C3BA", "trims": "캘리그래피 전용 · 나파가죽", "img": "img/santafe/int-light-beige-twotone.jpg"},
     {"name": "블랙 원톤(블랙 잉크 전용)", "hex": "#393B3B", "trims": "블랙 잉크 전용 · 나파가죽", "img": "img/santafe/int-black-ink-onetone.jpg"}
