@@ -429,7 +429,7 @@ window.DATA = {
     {
      "name": "시그니처 디자인 셀렉션 I",
      "price": 170,
-     "note": "천연 가죽, 브라운·블루·버건디 투톤 조건"
+     "note": "천연 가죽, 브라운/그레이 투톤 조건"
     },
     {
      "name": "시그니처 디자인 셀렉션 II",
@@ -459,7 +459,7 @@ window.DATA = {
     {
      "name": "매트(무광) 외장 컬러",
      "price": 70,
-     "note": "화이트·그레이 매트(그래파이트는 세레스 블루)"
+     "note": "마테호른 화이트 매트"
     }
    ],
    "efficiency": {
@@ -544,33 +544,9 @@ window.DATA = {
      "hex": "#C9CBCC",
      "trims": "시그니처 디자인 셀렉션 I·II 전용",
      "img": "img/gv70/int-urban-brown-frozen-gray-two-tone.jpg"
-    },
-    {
-     "name": "오션 웨이브 블루/하바나 브라운 투톤 (갈색 시트)",
-     "hex": "#7A4A2E",
-     "trims": "시그니처 디자인 셀렉션 I·II 전용",
-     "img": "img/gv70/int-ocean-wave-blue-havana-brown-two-tone.jpg"
-    },
-    {
-     "name": "슬레이트 그레이/벨벳 버건디 투톤 (버건디 시트)",
-     "hex": "#5A2A33",
-     "trims": "시그니처 디자인 셀렉션 I·II 전용",
-     "img": "img/gv70/int-slate-gray-velvet-burgundy-two-tone.jpg"
-    },
-    {
-     "name": "옵시디언 블랙/세비야 레드 투톤 (빨간 시트)",
-     "hex": "#8A1E26",
-     "trims": "스포츠 전용(I은 검정+레드 스티치)",
-     "img": "img/gv70/int-obsidian-black-sevilla-red-two-tone.jpg"
-    },
-    {
-     "name": "옵시디언 블랙/울트라마린 블루 투톤 (남색 시트)",
-     "hex": "#28324A",
-     "trims": "스포츠 전 단계·그래파이트 단일색",
-     "img": "img/gv70/int-obsidian-black-ultramarine-blue-two-tone.jpg"
     }
    ],
-   "colorRules": "기본(스탠다드 디자인) 내장은 블랙, 블랙/베이지 2종뿐. 브라운·블루·버건디 투톤은 시그니처 디자인 셀렉션(I 170만원·II 300만원) 필요. 레드·울트라마린 블루 내장은 스포츠 패키지 전용. 그래파이트 패키지: 외장 우유니 화이트만, 내장 블랙/울트라마린 블루만. 매트(무광) 외장 +70만원",
+   "colorRules": "기본(스탠다드 디자인) 내장은 블랙, 블랙/베이지 2종뿐. 브라운/그레이 투톤은 시그니처 디자인 셀렉션(I 170만원·II 300만원) 필요. 그래파이트 패키지는 내장이 블랙/울트라마린 블루 전용이라 해당 없음. 매트(무광) 외장 +70만원",
    "gallery": [
     {
      "src": "img/gv70/gal-1.jpg",
