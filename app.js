@@ -318,14 +318,20 @@
 
   /* ── 라우팅 ── */
   const VIEWS = ['home', ...cars.map(c => c.id), 'branch'];
+  history.scrollRestoration = 'manual';
+  let pos = {}, cur;
+  try { pos = JSON.parse(sessionStorage.getItem('scroll')) || {}; } catch {}
+  addEventListener('pagehide', () => { pos[cur] = scrollY; try { sessionStorage.setItem('scroll', JSON.stringify(pos)); } catch {} });
   function route() {
+    if (cur) pos[cur] = scrollY;
     const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
     document.querySelectorAll('.view').forEach(s => s.hidden = s.dataset.v !== v);
     document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     document.querySelector('.tabs a[aria-current]')?.scrollIntoView({inline: 'nearest', block: 'nearest'});
     const car = cars.find(c => c.id === v);
     document.title = car ? `${SHORT[v]} · 차량 선택 브리핑` : v === 'branch' ? '지점·전시 · 차량 선택 브리핑' : '차량 선택 브리핑';
-    window.scrollTo(0, 0);
+    cur = v;
+    window.scrollTo(0, pos[v] || 0);
   }
   addEventListener('hashchange', route);
   route();
