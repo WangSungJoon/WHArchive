@@ -219,3 +219,8 @@ dialog.lb{border:1.5px solid var(--line);padding:0;background:var(--bg);color:va
 dialog.lb::backdrop{background:rgb(20 20 18 / .75)}
 dialog.lb img{width:100%;max-height:80vh;object-fit:contain;background:var(--surface)}
 dialog.lb .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:8px;font-weight:800;font-size:var(--t-label)}
+.gloss{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0;font-size:var(--t-label)}
+.gloss dt{font-weight:700}
+.gloss dd{margin:0;color:var(--muted-fg)}
+@media (max-width:560px){.gloss{grid-template-columns:1fr;gap:2px}.gloss dd{margin-bottom:8px}}
+.tdesc{display:block;margin-top:3px;font-weight:400;color:var(--muted-fg);line-height:1.5}

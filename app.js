@@ -68,6 +68,7 @@
   const C0 = C.brief || {};
   $('v-home').innerHTML = `
     ${C0.keyPoints?.length ? `<div class="box pad key"><h3>지금 알아둘 것${mi('doori_surprised')}</h3>${list(C0.keyPoints)}</div>` : ''}
+    ${C.glossary?.length ? `<div class="box pad"><h3>처음 보는 용어${mi('woori_neutral')}</h3><dl class="gloss">${C.glossary.map(g => `<dt>${esc(g.term)}</dt><dd>${esc(g.body)}</dd>`).join('')}</dl></div>` : ''}
     <div class="g2">${cars.map(c => `<a class="box car" href="#${c.id}" style="${carVar(c)}">
       <div class="car-photo"><img src="${esc(heroImg(c))}" alt="${esc(c.name)}"></div>
       <div class="car-body">
@@ -228,7 +229,7 @@
         <h2>트림별 가격 <small>${esc(b.priceBasis || '')}</small>${mi('doori_thinking')}</h2>
         <table class="trims num">
           <thead><tr><th>트림</th><th>가격</th><th>연비</th></tr></thead>
-          <tbody>${(c.trims || []).map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${man(t.price)}</td><td>${t.efficiency ? t.efficiency.toFixed(1) : '–'}</td></tr>`).join('')}</tbody>
+          <tbody>${(c.trims || []).map(t => `<tr><td><b>${esc(t.name)}</b>${t.desc ? `<span class="tdesc">${esc(t.desc)}</span>` : ''}</td><td>${man(t.price)}</td><td>${t.efficiency ? t.efficiency.toFixed(1) : '–'}</td></tr>`).join('')}</tbody>
         </table>
       </div>
 
