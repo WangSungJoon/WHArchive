@@ -505,42 +505,91 @@ window.DATA = {
    "electrified": "Electrified GV70(전기차, 듀얼모터 AWD 단일 트림): 세제혜택 후 7,580만원(세제혜택 전 7,974만원, 보조금 별도)부터 판매 중",
    "exteriorColors": [
     {
-     "name": "우유니 화이트 (유광)",
-     "code": "UYH",
-     "hex": "#F3F3F1",
-     "extraCost": 0,
-     "img": "img/gv70/ext-uyuni-white-uyh.png"
-    },
-    {
-     "name": "마테호른 화이트 (무광·매트)",
-     "code": "FT7",
-     "hex": "#ECECE9",
-     "extraCost": 70,
-     "img": "img/gv70/ext-matterhorn-white-ft7.png"
-    },
-    {
      "name": "비크 블랙 (유광)",
      "code": "PH3",
      "hex": "#121619",
      "extraCost": 0,
-     "img": "img/gv70/ext-vik-black-ph3.png"
+     "img": "img/gv70/ext-vik-black-ph3.png",
+     "adopted": true
+    },
+    {
+     "name": "스토르 그린 (유광)",
+     "code": "KGN",
+     "hex": "#2F3A33",
+     "extraCost": 0,
+     "img": "img/gv70/ext-storr-green-kgn.png",
+     "note": "현행 국내 2027 공식 색상 목록에 없음(해외 GV70 판매 색) — 주문 가능 여부 지점 확인 필요"
+    },
+    {
+     "name": "세레스 블루 (유광)",
+     "code": "ASA",
+     "hex": "#2E3B4E",
+     "extraCost": 0,
+     "img": "img/gv70/ext-ceres-blue-asa.png"
+    },
+    {
+     "name": "카프리 블루 (유광)",
+     "code": "NRB",
+     "hex": "#1F4E8C",
+     "extraCost": 0,
+     "img": "img/gv70/ext-capri-blue-nrb.png",
+     "note": "현행 국내 2027 공식 색상 목록에 없음(해외 GV70 판매 색) — 주문 가능 여부 지점 확인 필요"
+    },
+    {
+     "name": "마우나 레드 (유광)",
+     "code": "RJK",
+     "hex": "#8E1B22",
+     "extraCost": 0,
+     "img": "img/gv70/ext-mauna-red-rjk.png",
+     "note": "현행 국내 2027 공식 색상 목록에 없음(해외 GV70 판매 색) — 주문 가능 여부 지점 확인 필요"
     }
    ],
    "interiorColors": [
     {
      "name": "옵시디언 블랙 모노톤",
      "hex": "#1E1E20",
-     "trims": "전 단계(스포츠: 오렌지 레드 스티치)",
+     "trims": "모든 내장 디자인(스탠다드·시그니처 I/II·스포츠)",
      "img": "img/gv70/int-obsidian-black-mono-tone.jpg"
     },
     {
-     "name": "옵시디언 블랙/바닐라 베이지 투톤 (베이지 시트)",
+     "name": "옵시디언 블랙 / 바닐라 베이지 투톤",
      "hex": "#D8CBB4",
-     "trims": "스탠다드·시그니처·스포츠 II",
+     "trims": "스탠다드(기본)·시그니처 I·II·스포츠 II",
      "img": "img/gv70/int-obsidian-black-vanilla-beige-two-tone.jpg"
+    },
+    {
+     "name": "어반 브라운 / 프로즌 그레이 투톤",
+     "hex": "#C9CBCC",
+     "trims": "시그니처 디자인 셀렉션 I·II 전용(II는 나파가죽)",
+     "img": "img/gv70/int-urban-brown-frozen-gray-two-tone.jpg"
+    },
+    {
+     "name": "오션 웨이브 블루 / 하바나 브라운 투톤",
+     "hex": "#7A4A2E",
+     "trims": "시그니처 디자인 셀렉션 I·II 전용(II는 나파가죽)",
+     "img": "img/gv70/int-ocean-wave-blue-havana-brown-two-tone.jpg",
+     "adopted": true
+    },
+    {
+     "name": "슬레이트 그레이 / 벨벳 버건디 투톤",
+     "hex": "#5A2A33",
+     "trims": "시그니처 디자인 셀렉션 I·II 전용(II는 나파가죽)",
+     "img": "img/gv70/int-slate-gray-velvet-burgundy-two-tone.jpg"
+    },
+    {
+     "name": "옵시디언 블랙 / 세비야 레드 투톤",
+     "hex": "#8A1E26",
+     "trims": "스포츠 패키지 전용",
+     "img": "img/gv70/int-obsidian-black-sevilla-red-two-tone.jpg"
+    },
+    {
+     "name": "옵시디언 블랙 / 울트라마린 블루 투톤",
+     "hex": "#28324A",
+     "trims": "스포츠 패키지·그래파이트 패키지(단일)",
+     "img": "img/gv70/int-obsidian-black-ultramarine-blue-two-tone.jpg"
     }
    ],
-   "colorRules": "기본(스탠다드 디자인) 내장은 블랙, 블랙/베이지 2종뿐. 시그니처 디자인 셀렉션(I 170만원·II 300만원) 전용 투톤은 모두 제외 색. 그래파이트 패키지는 내장이 블랙/울트라마린 블루 전용이라 해당 없음. 매트(무광) 외장 +70만원",
+   "colorRules": "내장은 두 가지 색을 묶은 투톤 조합(모노톤 1종 포함 7종)으로 선택. 기본(스탠다드 디자인)은 블랙, 블랙/베이지 2종. 브라운·그레이·블루·버건디 투톤은 시그니처 디자인 셀렉션(I 170만원 천연가죽·II 300만원 나파가죽) 선택 시. 세비야 레드·울트라마린 블루 투톤은 스포츠 패키지, 그래파이트 패키지는 블랙/울트라마린 블루만. 외장 스토르 그린·카프리 블루·마우나 레드는 현행 국내 2027 공식 색상 목록에 없음(해외 GV70 판매 색) — 주문 가능 여부 지점 확인 필요. 최종 채택: 비크 블랙 외장 + 오션 웨이브 블루/하바나 브라운 투톤 내장(시그니처 디자인 셀렉션 필요)",
    "gallery": [
     {
      "src": "img/gv70/gal-1.jpg",
@@ -603,6 +652,10 @@ window.DATA = {
     {
      "title": "Genesis Australia GV70 Design — 트렁크 542L",
      "url": "https://www.genesis.com/au/en/models/luxury-suv-genesis/gv70/design.html"
+    },
+    {
+     "title": "Genesis Indonesia GV70 Colors — 스토르 그린·카프리 블루·마우나 레드 등 외장 사진 출처",
+     "url": "https://www.genesis.com/id/en/models/luxury-suv-genesis/gv70/colors.html"
     }
    ]
   }

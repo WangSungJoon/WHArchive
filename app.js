@@ -17,7 +17,9 @@
   const B = c => c.brief || {};
   const list = (arr, cls = 'bul') => arr?.length ? `<ul class="${cls}">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const srcList = arr => arr?.length ? `<ul class="src">${arr.filter(s => s?.url).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join('')}</ul>` : '';
-  const heroImg = c => c.exteriorColors?.find(x => x.img)?.img || c.gallery?.[0]?.src;
+  const pickOf = c => ({ext: c.exteriorColors?.find(x => x.adopted), int: c.interiorColors?.find(x => x.adopted)});
+  const heroImg = c => pickOf(c).ext?.img || c.exteriorColors?.find(x => x.img)?.img || c.gallery?.[0]?.src;
+  const ADOPT = '<span class="tag adopt">채택</span>';
   const stClass = s => /있음|확인됨/.test(s || '') ? 'yes' : /없음/.test(s || '') ? 'no' : 'ask';
   const tel = p => p ? `<a class="btn" href="tel:${esc(String(p).replace(/[^\d+]/g, ''))}">전화 ${esc(p)}</a>` : '';
   const mapBtn = u => u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">지도</a>` : '';
@@ -79,6 +81,7 @@
           <dt>연비</dt><dd>${kml(c.efficiency?.min, c.efficiency?.max)}</dd>
           <dt>가득 주유</dt><dd data-full="${c.id}"></dd>
           <dt>좌석</dt><dd>${esc(c.body?.seats)}인승</dd>
+          ${pickOf(c).ext ? `<dt>채택 색상</dt><dd>${esc([pickOf(c).ext, pickOf(c).int].filter(Boolean).map(x => x.name.replace(/\s*\(.*\)$/, '')).join(' + '))}</dd>` : ''}
         </dl>
         <div class="fit meta">${esc((B(c).fit || []).join(' · '))}</div>
         <span class="more">상세 보기 →</span>
@@ -179,7 +182,7 @@
   cross();
 
   /* ── 차종 페이지 ── */
-  const state = Object.fromEntries(cars.map(c => [c.id, 0])); // 선택한 외장 색 index
+  const state = Object.fromEntries(cars.map(c => [c.id, Math.max(0, c.exteriorColors?.findIndex(x => x.adopted) ?? 0)])); // 선택한 외장 색 index(채택 색 우선)
   const displayRows = c => (C.branches || []).map(b => {
     const d = b.display?.[c.id] || {};
     return `<li><span>${esc((b.name || '').replace('현대자동차 ', ''))}</span><span class="st ${stClass(d.status)}">${esc(d.status || '전화 확인')}</span></li>`;
@@ -212,11 +215,15 @@
         </div>
       </div>
 
+      ${(({ext, int}) => ext || int ? `<div class="box pad pick"><h3>최종 채택${mi('woori_happy')}</h3><div class="pick-row">${[['외장', ext], ['내장', int]].filter(([, x]) => x).map(([k, x]) => `<figure>
+        <button type="button" data-src="${esc(x.img)}" data-cap="${esc(`${c.name} · ${k} ${x.name}`)}"><img src="${esc(x.img)}" alt="${esc(`${c.name} ${k} ${x.name}`)}"></button>
+        <figcaption><span class="meta">${k}</span><b>${esc(x.name)}</b></figcaption></figure>`).join('')}</div></div>` : '')(pickOf(c))}
+
       ${c.interiorColors?.length ? `<div>
-        <h2>내장 색상${mi('woori_happy')}</h2>
-        <div class="ints">${c.interiorColors.map(x => `<figure class="int">
+        <h2>내장 색상${mi('woori_thinking')}</h2>
+        <div class="ints">${c.interiorColors.map(x => `<figure class="int${x.adopted ? ' adopted' : ''}">
           ${x.img ? `<button type="button" data-src="${esc(x.img)}" data-cap="${esc(c.name + ' · 내장 ' + x.name)}"><img src="${esc(x.img)}" alt="${esc(c.name + ' 내장 ' + x.name)}" loading="lazy"></button>` : `<div class="ph" style="background:${esc(x.hex || 'var(--surface)')}"></div>`}
-          <figcaption><b>${esc(x.name)}</b>${x.trims ? `<span class="meta">${esc(x.trims)}</span>` : ''}</figcaption>
+          <figcaption><b>${esc(x.name)}${x.adopted ? ' ' + ADOPT : ''}</b>${x.trims ? `<span class="meta">${esc(x.trims)}</span>` : ''}</figcaption>
         </figure>`).join('')}</div>
       </div>` : ''}
 
@@ -279,9 +286,9 @@
       : `<div class="ph" style="background:${esc(x?.hex || 'var(--surface)')}"></div>`) +
       `<span class="cap">외장${x && !x.img ? ' · 색 견본' : ''}</span>`;
     v.querySelector('[data-sw]').innerHTML = (c.exteriorColors || []).map((y, i) =>
-      `<button type="button" class="sw" style="--c:${esc(y.hex || '#999')}" aria-pressed="${i === state[c.id]}" data-i="${i}" title="${esc(y.name)}" aria-label="${esc(y.name)}">${y.img ? '' : '<span class="np"></span>'}</button>`).join('');
+      `<button type="button" class="sw${y.adopted ? ' adopted' : ''}" style="--c:${esc(y.hex || '#999')}" aria-pressed="${i === state[c.id]}" data-i="${i}" title="${esc(y.name)}" aria-label="${esc(y.name + (y.adopted ? ' (채택)' : ''))}">${y.img ? '' : '<span class="np"></span>'}</button>`).join('');
     v.querySelector('[data-name]').innerHTML = x
-      ? `${esc(x.name)}${x.code ? ` <span class="meta">${esc(x.code)}</span>` : ''}${x.extraCost ? ` <span class="tag">+${man(x.extraCost)}</span>` : ''}`
+      ? `${esc(x.name)}${x.code ? ` <span class="meta">${esc(x.code)}</span>` : ''}${x.extraCost ? ` <span class="tag">+${man(x.extraCost)}</span>` : ''}${x.adopted ? ADOPT : ''}${x.note ? `<span class="meta note">${esc(x.note)}</span>` : ''}`
       : '–';
   }
 
