@@ -15,7 +15,7 @@ const WH = (() => {
     {cat:'trip', label:'우리들의 첫 여행지',     title:'홍콩',   country:'중국',   date:'2026.11.06 – 11.09', path:'trip/2026-11-hongkong/'},
     {cat:'trip', label:'오빠의 첫 방문',         title:'호짬',   country:'베트남', date:'2026.08.07 – 08.11', path:'trip/2026-08-hochiminh/'},
     {cat:'coop', label:'왕효 하우스',            title:'집',                         date:'2027'},
-    {cat:'coop', label:'리모델링',               title:'왕효룸',                     date:'2026.11.23 – 12.11', path:'coop/2026-11-room/'},
+    {cat:'coop', label:'왕효룸',                 title:'집',                         date:'2026.11.23 – 12.11', path:'coop/2026-11-room/'},
     {cat:'coop', label:'싼타페 HEV · GV70 비교', title:'차',                       date:'2026.12',            path:'coop/2026-12-car/'}
   ];
 

@@ -99,22 +99,25 @@ const $ = id => document.getElementById(id);
 /* ═════════ 데이터 — 2026-12-11 효진·성준 정리 ═════════ */
 const START = '11/23', END = '12/11', DAYS = 19;
 
-/* 구매 — [이름, 공간, 수량, 사진, 사진 속 상품]. 사진은 이케아 공식 상품 사진(같은 이름의 대표 상품) · 없으면 이름만 */
+/* 구매 — [이름, 공간, 수량, 사진, 사진 속 상품]. 사진: 이케아는 같은 이름의 공식 상품 사진(img/buy/),
+   오늘의집은 2026-12-11 검색 상위 인기 상품 사진 주소(같은 종류 예시) — 못 불러오면 '사진 준비 중'. plain = 사진 없이 이름만 */
 const BUY = [
-  {h:'오늘의집', list:[
-    ['수건','욕실','20개'], ['겨울 이불 세트','침실'], ['선반형 수건 행거','욕실'], ['화장실 수납 선반','욕실'],
-    ['양방향 슬리퍼','욕실'], ['신발걸이대','현관'], ['우산걸이대','현관']]},
-  {h:'이케아', list:[
+  {h:'오늘의집', note:'사진은 같은 종류 인기 상품 예시', list:[
+    ['수건','욕실','20개','https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-419946067480704.jpg?w=480','클라우망스탠다드'], ['겨울 이불 세트','침실','','https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-556549989908544.jpg?w=480','헬로우슬립'],
+    ['선반형 수건 행거','욕실','','https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-563964182646784.jpg?w=480','무타공마켓'], ['화장실 수납 선반','욕실','','https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/169329129771858535.jpg?w=480','팍스리빙'],
+    ['양방향 슬리퍼','욕실','','https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-321186948673664.jpg?w=480','지와이리빙'], ['신발걸이대','현관','','https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-348115561725952.jpg?w=480','디얼리빙'],
+    ['우산걸이대','현관','','https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/159290148340317612.jpg?w=480','가담다']]},
+  {h:'이케아', note:'사진은 같은 이름의 이케아 상품', list:[
     ['예테보 소파','거실','','jaettebo','JÄTTEBO'], ['피에스 레드 카페트','거실','','ps-rug','IKEA PS 2026'],
     ['홀메루드 다크브라운 선반','거실','','holmerud','HOLMERUD'], ['걸이식 바구니','벽·수납','','palycke','PÅLYCKE'],
     ['걸이식 와인 진열대','주방','','wine','VARIERA'], ['책상 독서등','조명','','reading','FORSÅ'],
     ['액자','벽·수납','','frame','RÖDALM'], ['바름브릭스 조명','조명','','varmblixt','VARMBLIXT'],
     ['라인 조명','조명','','line','KABBLEKA'], ['파도 조명','조명','','fado','FADO'],
     ['팔걸이 트레이','거실','','armtray','KRAMPHULT · SKÅDIS'], ['접시 정리대','주방','','plate','RINNIG']]},
-  {h:'다이소', list:[
+  {h:'다이소', plain:true, list:[
     ['칫솔 거치대','욕실'], ['신발 정리대','현관'], ['전구','조명'], ['냄비 정리대','주방','2개'], ['뚜껑 정리대','주방'],
     ['팬 정리대','주방'], ['그릇 정리대','주방'], ['꼬꼬핀','벽·수납'], ['행거 고리','벽·수납']]},
-  {h:'당근 (구입)', list:[['스마트 콘센트','조명']]}
+  {h:'당근 (구입)', plain:true, list:[['스마트 콘센트','조명']]}
 ];
 const ZONES = ['거실','조명','주방','욕실','현관','벽·수납','침실'];
 
@@ -153,9 +156,11 @@ const shot = (p, lazy) => '<button class="shot" type="button" data-img="' + p.id
 $('plans').innerHTML = PLANS.map(p => '<figure>' + shot(p, true) +
   '<figcaption><h3><span class="tag">' + p.h + '</span>' + p.t + '</h3><ul class="bul">' + p.p.map(x => '<li>' + x + '</li>').join('') + '</ul></figcaption></figure>').join('');
 
-$('buyList').innerHTML = BUY.map(s => '<section><h3>' + s.h + '</h3><ul class="pgrid">' +
-  s.list.map(([n, z, q, img, src]) => '<li class="box"><div class="pimg">' + (img ? '<img src="img/buy/' + img + '.webp" alt="" loading="lazy">' : '<span>사진 준비 중</span>') + '</div>' +
-    '<div class="pb"><b>' + n + (q ? ' <span class="num">' + q + '</span>' : '') + '</b><span class="meta">' + z + (src ? ' · ' + src : '') + '</span></div></li>').join('') + '</ul></section>').join('');
+const pimg = img => img ? '<img src="' + (/^https?:/.test(img) ? img : 'img/buy/' + img + '.webp') + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span>사진 준비 중</span>\'">' : '<span>사진 준비 중</span>';
+$('buyList').innerHTML = BUY.map(s => '<section><h3>' + s.h + (s.note ? '<span class="meta">' + s.note + '</span>' : '') + '</h3>' + (s.plain
+  ? '<ul class="box labels">' + s.list.map(([n, z, q]) => '<li><b>' + n + (q ? ' <span class="num">' + q + '</span>' : '') + '</b><span class="meta">' + z + '</span></li>').join('') + '</ul>'
+  : '<ul class="pgrid">' + s.list.map(([n, z, q, img, src]) => '<li class="box"><div class="pimg">' + pimg(img) + '</div>' +
+    '<div class="pb"><b>' + n + (q ? ' <span class="num">' + q + '</span>' : '') + '</b><span class="meta">' + z + (src ? ' · ' + src : '') + '</span></div></li>').join('') + '</ul>') + '</section>').join('');
 
 $('sellList').innerHTML = SELL.map(([a, b]) => '<li><s>' + a + '</s><span class="ar" aria-hidden="true">→</span><span class="' + (b ? 'to' : 'meta') + '">' + (b || '자리 비움') + '</span></li>').join('');
 
