@@ -1,6 +1,6 @@
 /* 여행 플래너 공통 스타일 — 모든 여행 페이지가 공유 (shell.css 다음에 <link rel="stylesheet" href="(상대경로)/common.css">)
    솟는 상자(.raise)·하단 탭(.nav)·상단 바는 shell.css */
-  /* ── web.marry SHIUI 토큰 (paper·sumi·shu) — 라이트 전용, 모서리 0, 그림자 0, 1.5px 먹 선 ── */
+  /* ── 디자인 토큰 — 라이트 전용, 모서리 0, 그림자 0, 1.5px 먹 선 ── */
   :root{
     color-scheme:light;
     --bg:#e5e3dc; --fg:#2a2926; --surface:#d9d6cc; --muted-fg:#4a4843;

@@ -12,7 +12,7 @@
 }
 html.wh-lock{overflow:hidden}
 
-/* ── 솟는 상자 (web.marry raise) — --d 하나가 솟는 높이이자 기둥 두께 ── */
+/* ── 솟는 상자 (.raise) — --d 하나가 솟는 높이이자 기둥 두께 ── */
 @property --d{syntax:'<length>';inherits:true;initial-value:0px}
 .raise{--d:5px;transform:translate(calc(var(--d) * -1),calc(var(--d) * -1));
   transition:--d 120ms var(--curve-out),background-color 160ms ease,color 160ms ease}

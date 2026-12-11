@@ -1,4 +1,4 @@
-/* 차량 선택 브리핑 — SHIUI 토큰(paper·sumi·shu), 모서리 0, 1.5px 먹 선 */
+/* 차량 선택 브리핑 — 디자인 토큰, 모서리 0, 1.5px 먹 선 */
 :root{
   color-scheme:light dark;
   --bg:#e5e3dc; --fg:#2a2926; --surface:#d9d6cc; --card:#efede7; --muted-fg:#57554f;
