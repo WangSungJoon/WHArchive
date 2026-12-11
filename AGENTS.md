@@ -9,7 +9,8 @@
 - 성준·효진이 함께 다녀온 곳과 함께 고른 것을 기록하는 정적 아카이브다.
 - 빌드 과정과 프레임워크 없이 HTML, CSS, 바닐라 JS만 쓴다. npm, React, 번들러는 추가하지 않는다.
 - 배포: GitHub `WangSungJoon/WHArchive`의 main 브랜치를 그대로 GitHub Pages로 서비스한다.
-  - 주소: https://wangsungjoon.github.io/WHArchive/
+  - 주소: https://wanghyo.wasement.com/ (커스텀 도메인, HTTPS 강제). 예전 `wangsungjoon.github.io/WHArchive/`는 이 주소로 넘어간다.
+  - 루트의 `CNAME` 파일이 도메인 설정이다. 지우거나 바꾸지 않는다.
   - main에 push하면 바로 배포된다.
 - 외부 의존은 CDN 두 개뿐이다.
   - Pretendard 폰트
