@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>차량 선택 브리핑</title>
+<meta name="description" content="싼타페 하이브리드 · 제네시스 GV70 비교 — 가격·연비·주유비·색상·전시 지점">
+<meta name="theme-color" content="#e5e3dc">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home"><span class="duo" aria-hidden="true"><img src="img/m/woori_greeting.webp" alt=""><img src="img/m/doori_greeting.webp" alt=""></span>차량 선택 브리핑<span class="beta">BETA</span></a>
+    <nav class="tabs" aria-label="페이지">
+      <a href="#home" data-v="home">종합</a>
+      <a href="#santafe" data-v="santafe"><i class="dot" style="--car:var(--c-santafe)"></i>싼타페 HEV</a>
+      <a href="#gv70" data-v="gv70"><i class="dot" style="--car:var(--c-gv70)"></i>GV70</a>
+      <a href="#branch" data-v="branch">지점·전시</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="v-home" data-v="home" aria-label="종합 브리핑"></section>
+  <section class="view" id="v-santafe" data-v="santafe" hidden></section>
+  <section class="view" id="v-gv70" data-v="gv70" hidden></section>
+  <section class="view" id="v-branch" data-v="branch" aria-label="지점·전시" hidden></section>
+</main>
+
+<dialog class="lb" id="lb">
+  <div class="bar"><span id="lbCap"></span><button class="btn" type="button" id="lbClose">닫기</button></div>
+  <img id="lbImg" alt="">
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
