@@ -6,7 +6,7 @@
   const C = D.common || {};
   const SHORT = {santafe: '싼타페 HEV', gv70: 'GV70'};
   const $ = id => document.getElementById(id);
-  const mi = n => `<img class="mi" src="img/m/${n}.webp" alt="" aria-hidden="true">`; // 우리·두리 감정 이미지
+  const mi = n => `<img class="mi" src="../../img/m/${n}.webp" alt="" aria-hidden="true">`; // 우리·두리 감정 이미지
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const won = n => n == null ? '–' : Math.round(n).toLocaleString('ko-KR') + '원';
   const man = n => n == null ? '–' : n.toLocaleString('ko-KR') + '만원';
@@ -327,14 +327,13 @@
   const VIEWS = ['home', ...cars.map(c => c.id), 'branch'];
   history.scrollRestoration = 'manual';
   let pos = {}, cur;
-  try { pos = JSON.parse(sessionStorage.getItem('scroll')) || {}; } catch {}
-  addEventListener('pagehide', () => { pos[cur] = scrollY; try { sessionStorage.setItem('scroll', JSON.stringify(pos)); } catch {} });
+  try { pos = JSON.parse(sessionStorage.getItem('car_scroll')) || {}; } catch {}
+  addEventListener('pagehide', () => { pos[cur] = scrollY; try { sessionStorage.setItem('car_scroll', JSON.stringify(pos)); } catch {} });
   function route() {
     if (cur) pos[cur] = scrollY;
     const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
     document.querySelectorAll('.view').forEach(s => s.hidden = s.dataset.v !== v);
     document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    document.querySelector('.tabs a[aria-current]')?.scrollIntoView({inline: 'nearest', block: 'nearest'});
     const car = cars.find(c => c.id === v);
     document.title = car ? `${SHORT[v]} · 차량 선택 브리핑` : v === 'branch' ? '지점·전시 · 차량 선택 브리핑' : '차량 선택 브리핑';
     cur = v;

@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>차량 선택 브리핑</title>
+<title>차량 선택 브리핑 · 왕효아카이브</title>
 <meta name="description" content="싼타페 하이브리드 · 제네시스 GV70 비교 — 가격·연비·주유비·색상·전시 지점">
 <meta name="theme-color" content="#e5e3dc">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="apple-touch-icon" href="../../img/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../shell.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script src="../../shell.js"></script>
 
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="#home"><span class="duo" aria-hidden="true"><img src="img/m/woori_greeting.webp" alt=""><img src="img/m/doori_greeting.webp" alt=""></span>차량 선택 브리핑<span class="beta">BETA</span></a>
-    <nav class="tabs" aria-label="페이지">
-      <a href="#home" data-v="home">종합</a>
-      <a href="#santafe" data-v="santafe"><i class="dot" style="--car:var(--c-santafe)"></i>싼타페 HEV</a>
-      <a href="#gv70" data-v="gv70"><i class="dot" style="--car:var(--c-gv70)"></i>GV70</a>
-      <a href="#branch" data-v="branch">지점·전시</a>
-    </nav>
-  </div>
-</header>
 
 <main>
+  <div class="brand"><span class="duo" aria-hidden="true"><img src="../../img/m/woori_greeting.webp" alt=""><img src="../../img/m/doori_greeting.webp" alt=""></span>차량 선택 브리핑<span class="beta">BETA</span></div>
   <section class="view" id="v-home" data-v="home" aria-label="종합 브리핑"></section>
   <section class="view" id="v-santafe" data-v="santafe" hidden></section>
   <section class="view" id="v-gv70" data-v="gv70" hidden></section>
   <section class="view" id="v-branch" data-v="branch" aria-label="지점·전시" hidden></section>
 </main>
+
+<nav class="nav" aria-label="페이지">
+  <div class="nav-in tabs">
+    <a class="btn raise" href="#home" data-v="home"><b>1</b>종합</a>
+    <a class="btn raise" href="#santafe" data-v="santafe"><b>2</b>싼타페</a>
+    <a class="btn raise" href="#gv70" data-v="gv70"><b>3</b>GV70</a>
+    <a class="btn raise" href="#branch" data-v="branch"><b>4</b>지점·전시</a>
+  </div>
+</nav>
 
 <dialog class="lb" id="lb">
   <div class="bar"><span id="lbCap"></span><button class="btn" type="button" id="lbClose">닫기</button></div>
