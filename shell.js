@@ -7,8 +7,8 @@ const WH = (() => {
     {id:'trip',   label:'여행', desc:'같이 다녀온 곳, 다녀올 곳',              hover:'var(--mark)'},
     {id:'decide', label:'결정', desc:'차·집처럼 함께 고르고 회의해서 정한 것', hover:'var(--positive)'}
   ];
-  const ITEMS = [  // 정렬은 자동: 날짜 최신 위, 날짜 없는 '준비 중'은 맨 위
-    {cat:'trip',   label:'복귀 전 마지막',      title:'호치민',        date:''},
+  const ITEMS = [  // 정렬은 자동: 날짜 최신 위(날짜 없으면 맨 위) · path 없으면 '준비 중' 카드
+    {cat:'trip',   label:'복귀 전 마지막',      title:'호치민',        date:'2027.01.08 – 01.11'},
     {cat:'trip',   label:'우리들의 첫 여행지',  title:'홍콩',          date:'2026.11.06 – 11.09', path:'trip/2026-11-hongkong/'},
     {cat:'trip',   label:'오빠의 첫 방문',      title:'호찌민 · 호짬', date:'2026.08.07 – 08.11', path:'trip/2026-08-hochiminh/'},
     {cat:'decide', label:'싼타페 HEV · GV70 비교', title:'차',         date:'2026.12',            path:'decide/2026-12-car/'}
@@ -25,7 +25,7 @@ const WH = (() => {
   const list = cat => ITEMS.filter(t => t.cat === cat)
     .sort((a, b) => (b.date || '9').localeCompare(a.date || '9'))
     .map(t => {
-      const body = '<span class="wh-l"><b>' + esc(t.label) + '</b><small>' + esc(t.date || '준비 중') + '</small></span>' +
+      const body = '<span class="wh-l"><b>' + esc(t.label) + '</b><small>' + esc([t.date, t.url ? '' : '준비 중'].filter(Boolean).join(' · ')) + '</small></span>' +
                    '<strong class="wh-t">' + esc(t.title) + '</strong>';
       return t.url ? '<a class="wh-item raise" href="' + t.url + '"' + (t.cur ? ' aria-current="page"' : '') + '>' + body + '</a>'
                    : '<div class="wh-item soon">' + body + '</div>';
