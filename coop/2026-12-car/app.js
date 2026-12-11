@@ -69,7 +69,6 @@
   const row = (label, cell) => `<tr><th scope="row">${label}</th>${cars.map(cell).join('')}</tr>`;
   const C0 = C.brief || {};
   $('v-home').innerHTML = `
-    ${C.glossary?.length ? `<div class="box pad"><h3>처음 보는 용어${mi('woori_neutral')}</h3><dl class="gloss">${C.glossary.map(g => `<dt>${esc(g.term)}</dt><dd>${esc(g.body)}</dd>`).join('')}</dl></div>` : ''}
     <div class="g2">${cars.map(c => `<a class="box car" href="#${c.id}" style="${carVar(c)}">
       <div class="car-photo"><img src="${esc(heroImg(c))}" alt="${esc(c.name)}"></div>
       <div class="car-body">
@@ -122,6 +121,7 @@
         ${C.waiting?.length ? `<div><h4>출고 대기</h4><ul class="bul">${C.waiting.map(w => `<li><b>${esc(w.model)}</b> ${esc(w.period)}</li>`).join('')}</ul></div>` : ''}
       </div></details>` : ''}
       ${C.tips?.length ? `<details class="box"><summary>구매 팁</summary><div class="inner"><ul class="bul">${C.tips.map(t => typeof t === 'string' ? `<li>${esc(t)}</li>` : `<li>${esc(t.text)}${t.source?.url ? ` <a class="meta" href="${esc(t.source.url)}" target="_blank" rel="noopener">출처</a>` : ''}</li>`).join('')}</ul></div></details>` : ''}
+      ${C.glossary?.length ? `<details class="box"><summary>용어 사전</summary><div class="inner"><dl class="gloss">${C.glossary.map(g => `<dt>${esc(g.term)}</dt><dd>${esc(g.body)}</dd>`).join('')}</dl></div></details>` : ''}
     </div>
     <p class="foot">가격: 제조사 가격표 2026-12-01 · 유가: 오피넷 ${esc(fpDay)} · 계약 전 공식 견적 확인 필요</p>`;
 
