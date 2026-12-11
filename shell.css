@@ -1,16 +1,15 @@
 /* Wang & Hyo Archive 공통 셸 — 모든 페이지가 공유, 페이지 CSS보다 먼저 로드
-   상단 바(로고 · 메뉴) · Bubble 메뉴 · 기록 카드 · 하단 탭 · 솟는 상자
-   쌓임 순서: 본문 ≤10 < 하단 탭 1100 < 메뉴 1150 < 상단 바 1200 < dialog(top layer) */
+   상단 바(로고 · 현재 위치) · 기록 카드 · 하단 탭 · 솟는 상자
+   쌓임 순서: 본문 ≤10 < 하단 탭 1100 < 상단 바 1200 < dialog(top layer) */
 :root{
   color-scheme:light;
   --bg:#e5e3dc; --fg:#2a2926; --surface:#d9d6cc; --muted-fg:#4a4843;
   --line:#2a2926; --line-soft:rgb(42 41 38 / .25);
   --accent:#a93a20; --mark:#e14d2a; --positive:#2e6a3e; --warning:#7a5200;
-  --curve-out:cubic-bezier(.23,1,.32,1); --curve-pop:cubic-bezier(.34,1.56,.64,1);
+  --curve-out:cubic-bezier(.23,1,.32,1);
   --t-display:28px; --t-title:20px; --t-section:16px; --t-body:15px; --t-label:13px; --t-meta:12px;
   --gut:16px; --bar-h:56px;
 }
-html.wh-lock{overflow:hidden}
 
 /* ── 솟는 상자 (.raise) — --d 하나가 솟는 높이이자 기둥 두께 ── */
 @property --d{syntax:'<length>';inherits:true;initial-value:0px}
@@ -26,53 +25,21 @@ html.wh-lock{overflow:hidden}
 .wh-bar{position:sticky;top:0;z-index:1200;flex:none;display:flex;align-items:center;gap:12px;
   height:calc(var(--bar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--gut) 0;
   background:var(--bg);border-bottom:1.5px solid var(--line)}
-.wh-logo,.wh-toggle{border:0;background:none;color:var(--fg);-webkit-tap-highlight-color:transparent;transition:background-color 160ms ease,color 160ms ease}
+.wh-logo{border:0;background:none;color:var(--fg);-webkit-tap-highlight-color:transparent;transition:color 160ms ease}
 .wh-logo{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0;flex:none;
   text-decoration:none;font-weight:800;font-size:var(--t-section);letter-spacing:-.01em;white-space:nowrap}
 .wh-logo img{width:32px;height:32px;object-fit:contain;display:block}
-.wh-crumb{min-width:0;font-size:var(--t-label);font-weight:600;color:var(--muted-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wh-crumb{margin-left:auto;min-width:0;font-size:var(--t-label);font-weight:600;color:var(--muted-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wh-crumb b{color:var(--fg)}
-@media (max-width:639px){.wh-crumb{display:none}}
-.wh-toggle{margin-left:auto;margin-right:-10px;flex:none;width:44px;height:44px;padding:0;cursor:pointer;
-  display:grid;place-content:center;gap:5px}  /* 테두리 없이 선 두 개 · 선이 바 오른쪽 여백에 맞게 -10px */
-.wh-toggle i{display:block;width:20px;height:1.5px;background:var(--fg);transition:transform 250ms var(--curve-out)}
-.wh-toggle[aria-expanded="true"] i:first-child{transform:translateY(3.25px) rotate(45deg)}
-.wh-toggle[aria-expanded="true"] i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
-@media (hover:hover) and (pointer:fine){.wh-logo:hover{color:var(--accent)}.wh-toggle:hover{background:var(--surface)}}
-.wh-logo:focus-visible,.wh-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-/* ── Bubble 메뉴 (React Bits BubbleMenu를 CSS로 이식: scale 0→1 back.out, 차례로 등장, 글자 아래→위) ── */
-.wh-menu{position:fixed;inset:0;z-index:1150;display:flex;overflow-y:auto;overscroll-behavior:contain;
-  padding:calc(var(--bar-h) + env(safe-area-inset-top) + 24px) var(--gut) calc(24px + env(safe-area-inset-bottom));
-  background:color-mix(in oklab,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  visibility:hidden;opacity:0;transition:opacity 200ms ease,visibility 0s 250ms}
-.wh-menu.open{visibility:visible;opacity:1;transition:opacity 200ms ease}
-.wh-in{margin:auto;width:100%;max-width:1040px;display:flex;flex-direction:column;gap:36px}
-.wh-pills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.wh-pills li{scale:0;transition:scale 150ms ease}
-.open .wh-pills li{scale:1;transition:scale 500ms var(--curve-pop) calc(var(--i) * 90ms)}
-.wh-pill{display:flex;align-items:center;justify-content:center;min-height:72px;padding:12px 28px;
-  border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg);text-decoration:none;
-  font-weight:800;font-size:clamp(26px,6vw,48px);letter-spacing:-.02em;line-height:1.1;
-  -webkit-tap-highlight-color:transparent;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease}
-.wh-pill span{display:inline-flex;align-items:baseline;gap:8px;translate:0 24px;opacity:0}
-.open .wh-pill span{translate:0 0;opacity:1;
-  transition:translate 500ms var(--curve-out) calc(var(--i) * 90ms + 80ms),opacity 300ms ease calc(var(--i) * 90ms + 80ms)}
-.wh-pill small{font-size:var(--t-label);font-weight:700;opacity:.65}
-.wh-pill[aria-current]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-@media (hover:hover) and (pointer:fine){.wh-pill:hover{background:var(--h);color:var(--bg);border-color:var(--h)}}
-.wh-pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (min-width:900px){
-  .wh-pills{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:24px}
-  .wh-pills li{flex:0 1 300px;rotate:var(--r)}
-  .wh-pill{min-height:140px}
-}
-.wh-sib{width:100%;max-width:560px;margin:0 auto;opacity:0}
-.open .wh-sib{opacity:1;transition:opacity 300ms ease 300ms}
-.wh-sib-h{font-size:var(--t-label);font-weight:800;color:var(--muted-fg);margin:0 0 6px}
-@media (prefers-reduced-motion:reduce){
-  .wh-pills li,.wh-pill span,.wh-sib{scale:1;translate:none;opacity:1;transition:none!important}
-}
+@media (hover:hover) and (pointer:fine){.wh-logo:hover{color:var(--accent)}}
+.wh-logo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 로고 첫 등장 — React Bits SplitText 'rise': 글자마다 아래 40px·투명 → 제자리, 50ms 간격, 1.25s power3.out, 바 밖으로 안 넘치게 가림 */
+.wh-name{display:inline-block;overflow:hidden;white-space:pre;line-height:1.3}
+.wh-name i{display:inline-block;font-style:normal}
+.wh-pre .wh-name i{opacity:0}
+.wh-intro .wh-name i{animation:wh-rise 1.25s cubic-bezier(.215,.61,.355,1) calc(var(--i) * 50ms) both}
+@keyframes wh-rise{from{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:reduce){.wh-name i{animation:none!important;opacity:1!important}}
 
 /* ── 기록 카드 — 왼쪽 이름·날짜, 오른쪽 칸에 여행지·대상 크게. 보고 있는 기록은 주홍 테두리로만 ── */
 .wh-list{display:flex;flex-direction:column;gap:12px;padding:5px 0 0 5px}
