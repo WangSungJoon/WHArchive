@@ -8,10 +8,13 @@ const WH = (() => {
     {id:'trip', label:'여행'},
     {id:'coop', label:'협력'}   // Cooperation — 차·집처럼 함께 고르고 회의해서 정한 것
   ];
-  const ITEMS = [  // 정렬은 자동: 날짜 최신 위(날짜 없으면 맨 위) · path 없으면 '준비 중' 카드
+  const ITEMS = [  // 정렬은 자동: 날짜 최신 위(날짜 없으면 맨 위, 연도만 있으면 그해 맨 위) · path 없으면 '준비 중' 카드
+    {cat:'trip', label:'마 싸우나도 하고!',      title:'오키나와', country:'일본',   date:'2027'},
+    {cat:'trip', label:'신혼여행',               title:'이탈리아',                   date:'2027'},
     {cat:'trip', label:'복귀 전 마지막',         title:'호치민', country:'베트남', date:'2027.01.08 – 01.11', path:'trip/2027-01-hochiminh/'},
     {cat:'trip', label:'우리들의 첫 여행지',     title:'홍콩',   country:'중국',   date:'2026.11.06 – 11.09', path:'trip/2026-11-hongkong/'},
     {cat:'trip', label:'오빠의 첫 방문',         title:'호짬',   country:'베트남', date:'2026.08.07 – 08.11', path:'trip/2026-08-hochiminh/'},
+    {cat:'coop', label:'왕효 하우스',            title:'집',                         date:'2027'},
     {cat:'coop', label:'싼타페 HEV · GV70 비교', title:'차',                       date:'2026.12',            path:'coop/2026-12-car/'}
   ];
 
@@ -24,7 +27,7 @@ const WH = (() => {
   const catOf = id => CATS.find(c => c.id === id);
 
   const list = cat => ITEMS.filter(t => t.cat === cat)
-    .sort((a, b) => (b.date || '9').localeCompare(a.date || '9'))
+    .sort((a, b) => { const k = t => (t.date || '9') + '~'; return (k(a) < k(b)) - (k(a) > k(b)); })  // '~'가 '.'보다 커서 '2027'이 '2027.01…'보다 위
     .map(t => {
       const body = '<span class="wh-l"><b>' + esc(t.label) + '</b><small>' + esc([t.date, t.url ? '' : '준비 중'].filter(Boolean).join(' · ')) + '</small></span>' +
                    '<strong class="wh-t">' + esc(t.title) + (t.country ? '<small>' + esc(t.country) + '</small>' : '') + '</strong>';
