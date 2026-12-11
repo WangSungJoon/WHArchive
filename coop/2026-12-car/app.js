@@ -69,7 +69,6 @@
   const row = (label, cell) => `<tr><th scope="row">${label}</th>${cars.map(cell).join('')}</tr>`;
   const C0 = C.brief || {};
   $('v-home').innerHTML = `
-    ${C0.keyPoints?.length ? `<div class="box pad key"><h3>지금 알아둘 것${mi('doori_surprised')}</h3>${list(C0.keyPoints)}</div>` : ''}
     ${C.glossary?.length ? `<div class="box pad"><h3>처음 보는 용어${mi('woori_neutral')}</h3><dl class="gloss">${C.glossary.map(g => `<dt>${esc(g.term)}</dt><dd>${esc(g.body)}</dd>`).join('')}</dl></div>` : ''}
     <div class="g2">${cars.map(c => `<a class="box car" href="#${c.id}" style="${carVar(c)}">
       <div class="car-photo"><img src="${esc(heroImg(c))}" alt="${esc(c.name)}"></div>

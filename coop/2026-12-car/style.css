@@ -60,9 +60,6 @@ h3>.mi{width:36px;height:36px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips li{font-size:var(--t-label);font-weight:600;border:1.5px solid var(--line-soft);padding:3px 8px;background:var(--bg)}
 
-/* 핵심 포인트 */
-.key{border-left:6px solid var(--mark)}
-.key .bul li{font-weight:600}
 
 /* ── 종합: 차 카드 ── */
 .car{display:flex;flex-direction:column;text-decoration:none;--d:0px}
