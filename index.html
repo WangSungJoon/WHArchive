@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>왕효아카이브</title>
-<meta name="description" content="왕효아카이브 — 함께 다녀오고, 함께 고른 기록">
+<title>Wang &amp; Hyo Archive</title>
+<meta name="description" content="Wang &amp; Hyo Archive — 함께 다녀오고, 함께 고른 기록">
 <meta name="theme-color" content="#e5e3dc">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="img/icon.png">
@@ -16,28 +16,22 @@
   html{background:var(--bg);scroll-padding-top:calc(var(--bar-h) + env(safe-area-inset-top) + 16px)}
   body{margin:0;color:var(--fg);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     font-size:var(--t-body);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
-  main{max-width:640px;margin:0 auto;padding:32px var(--gut) calc(48px + env(safe-area-inset-bottom))}
-  h1{font-size:var(--t-display);line-height:1.15;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:8px}
-  .duo{display:flex;margin-left:auto}
-  .duo img{width:64px;height:64px}
-  .duo img + img{margin-left:-14px}
-  .lead{font-size:var(--t-label);color:var(--muted-fg);margin:4px 0 0}
-  section{margin-top:40px}
-  h2{font-size:var(--t-title);line-height:1.3;margin:0;display:flex;align-items:center;gap:10px}
+  main{max-width:640px;margin:0 auto;padding:8px var(--gut) calc(48px + env(safe-area-inset-bottom))}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  section{margin-top:32px}
+  h2{font-size:var(--t-title);line-height:1.3;margin:0 0 10px;display:flex;align-items:center;gap:10px}
   h2::before{content:'';width:12px;height:12px;background:var(--mark);flex:none}
-  h2 + .lead{margin:2px 0 10px}
 </style>
 </head>
 <body>
 <script src="shell.js"></script>
 <main>
-  <h1>왕효아카이브<span class="duo" aria-hidden="true"><img src="img/m/woori_greeting.webp" alt=""><img src="img/m/doori_greeting.webp" alt=""></span></h1>
-  <p class="lead">함께 다녀오고, 함께 고른 기록</p>
+  <h1 class="sr">Wang &amp; Hyo Archive</h1>
   <div id="cats"></div>
 </main>
 <script>
   document.getElementById('cats').innerHTML = WH.CATS.map(c =>
-    '<section id="' + c.id + '"><h2>' + WH.esc(c.label) + '</h2><p class="lead">' + WH.esc(c.desc) + '</p>' +
+    '<section id="' + c.id + '"><h2>' + WH.esc(c.label) + '</h2>' +
     '<div class="wh-list">' + WH.list(c.id) + '</div></section>').join('');
 </script>
 </body>
