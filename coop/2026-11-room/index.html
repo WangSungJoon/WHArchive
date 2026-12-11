@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>왕효룸 · Wang &amp; Hyo Archive</title>
+<meta name="description" content="왕효룸 리모델링 2026.11.23 – 12.11 — 시안, 들인 것, 뺀 것">
+<meta name="theme-color" content="#e5e3dc">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="apple-touch-icon" href="../../img/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../../shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="../../shell.js"></script>
+
+<main>
+  <!-- ═════════ 1 종합 ═════════ -->
+  <section class="view" id="v-home" data-v="home" aria-label="종합">
+    <div class="g4" id="stats"></div>
+
+    <section>
+      <h2>바꾼 방향</h2>
+      <div class="box pad">
+        <ul class="bul">
+          <li><b>쉬는 자리</b> — 회색 2인 소파를 팔고, 예테보 소파와 레드 카페트로 침대와 따로 앉는 자리를 만듦</li>
+          <li><b>색</b> — 주황 선반·흰 가죽 의자의 미드센추리 톤에서 다크브라운 원목(홀메루드)과 초록 소파로</li>
+          <li><b>빛</b> — 바름브릭스·라인·파도 조명과 책상 독서등으로 낮은 불빛 여러 개, 스마트 콘센트로 켜고 끄기</li>
+          <li><b>정리</b> — 방에서 끝내지 않고 주방·욕실·현관까지 정리대와 걸이를 새로</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>공간별로 들인 것</h2>
+      <div class="box pad"><dl id="zones"></dl></div>
+    </section>
+
+    <section>
+      <h2>전후 한눈에</h2>
+      <div class="g4" id="thumbs"></div>
+    </section>
+  </section>
+
+  <!-- ═════════ 2 시안 ═════════ -->
+  <section class="view" id="v-plan" data-v="plan" aria-label="시안" hidden>
+    <section>
+      <h2>ASIS와 1·2·3안<img class="mi" src="../../img/m/woori_thinking.webp" alt="" aria-hidden="true"></h2>
+      <p class="meta" style="margin-bottom:12px">오늘의집 3D로 그린 배치 · 그림을 누르면 크게</p>
+      <div class="g2" id="plans"></div>
+    </section>
+  </section>
+
+  <!-- ═════════ 3 들인 것 ═════════ -->
+  <section class="view" id="v-buy" data-v="buy" aria-label="들인 것" hidden>
+    <section>
+      <h2>들인 것<img class="mi" src="../../img/m/doori_happy.webp" alt="" aria-hidden="true"></h2>
+      <div class="g2" id="buy"></div>
+    </section>
+  </section>
+
+  <!-- ═════════ 4 뺀 것 ═════════ -->
+  <section class="view" id="v-sell" data-v="sell" aria-label="뺀 것" hidden>
+    <section>
+      <h2>당근에 판 것<img class="mi" src="../../img/m/doori_sad.webp" alt="" aria-hidden="true"></h2>
+      <div class="box pad"><ul class="swap" id="sell"></ul></div>
+    </section>
+    <figure>
+      <button class="shot" type="button" data-img="asis"><img src="img/asis.webp" alt="리모델링 전 방 — 회색 2인 소파, 주황 선반, 캠핑 테이블, 흰 가죽 의자" loading="lazy"></button>
+      <figcaption class="meta">판 것들이 있던 자리 — ASIS</figcaption>
+    </figure>
+  </section>
+</main>
+
+<nav class="nav" aria-label="페이지">
+  <div class="nav-in tabs">
+    <a class="btn raise" href="#home" data-v="home"><b>1</b>종합</a>
+    <a class="btn raise" href="#plan" data-v="plan"><b>2</b>시안</a>
+    <a class="btn raise" href="#buy" data-v="buy"><b>3</b>들인 것</a>
+    <a class="btn raise" href="#sell" data-v="sell"><b>4</b>뺀 것</a>
+  </div>
+</nav>
+
+<dialog class="lb" id="lb">
+  <div class="bar"><span id="lbCap"></span><button class="btn" type="button" id="lbClose">닫기</button></div>
+  <img id="lbImg" alt="">
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ═════════ 데이터 — 2026-12-11 효진·성준 정리 ═════════ */
+const START = '11/23', END = '12/11', DAYS = 19;
+
+/* 구매 — [이름, 공간, 수량(없으면 1)] */
+const BUY = [
+  {h:'오늘의집', list:[
+    ['수건','욕실','20개'], ['겨울 이불 세트','침실'], ['선반형 수건 행거','욕실'], ['화장실 수납 선반','욕실'],
+    ['양방향 슬리퍼','욕실'], ['신발걸이대','현관'], ['우산걸이대','현관']]},
+  {h:'이케아', list:[
+    ['예테보 소파','거실'], ['피에스 레드 카페트','거실'], ['홀메루드 다크브라운 선반','거실'], ['걸이식 바구니','벽·수납'],
+    ['걸이식 와인 진열대','주방'], ['책상 독서등','조명'], ['액자','벽·수납'], ['바름브릭스 조명','조명'],
+    ['라인 조명','조명'], ['파도 조명','조명'], ['팔걸이 트레이','거실'], ['접시 정리대','주방']]},
+  {h:'다이소', list:[
+    ['칫솔 거치대','욕실'], ['신발 정리대','현관'], ['전구','조명'], ['냄비 정리대','주방','2개'], ['뚜껑 정리대','주방'],
+    ['팬 정리대','주방'], ['그릇 정리대','주방'], ['꼬꼬핀','벽·수납'], ['행거 고리','벽·수납']]},
+  {h:'당근 (구입)', list:[['스마트 콘센트','조명']]}
+];
+const ZONES = ['거실','조명','주방','욕실','현관','벽·수납','침실'];
+
+/* 판매 — [판 것, 대신 들인 것(없으면 '')] */
+const SELL = [
+  ['2인 소파 (회색)', '예테보 소파'],
+  ['미드센추리 주황 선반', '홀메루드 다크브라운 선반'],
+  ['미드센추리 가죽 의자', ''],
+  ['캠핑 테이블', '']
+];
+
+/* 시안 — 그림에서 보이는 배치 */
+const PLANS = [
+  {id:'asis', h:'ASIS', t:'리모델링 전', p:[
+    '회색 2인 소파가 벽에 붙고, 유리 책상이 그 앞에',
+    '창가에 주황 선반 · 캠핑 테이블 · 흰 가죽 의자']},
+  {id:'plan1', h:'1안', t:'낮은 선반으로 침대 가리기', p:[
+    '침대 발치에 낮은 다크브라운 선반, 그 뒤에 초록 소파',
+    '책상은 방 가운데에서 창을 등지고, 창가는 원목 선반']},
+  {id:'plan2', h:'2안', t:'키 큰 선반을 칸막이로', p:[
+    '침대 옆에 키 큰 다크브라운 선반을 세워 침대와 소파 자리를 나눔',
+    '책상은 창가 러그 위로']},
+  {id:'plan3', h:'3안', t:'벽 수납장 + 가운데 소파', p:[
+    '긴 다크브라운 수납장을 벽에 붙여 책·스피커·조명',
+    '소파는 방 가운데, 책상은 그 뒤 창가 쪽 · 전신 거울과 원형 거울']}
+];
+
+/* ═════════ 그리기 ═════════ */
+const all = BUY.flatMap(s => s.list);
+$('stats').innerHTML = [
+  [DAYS + '일', START + ' – ' + END],
+  [all.length + '개', '들인 것 (구매처 ' + BUY.length + '곳)'],
+  [SELL.length + '개', '뺀 것 (당근 판매)'],
+  [(PLANS.length - 1) + '안', '시안 (ASIS 비교)']
+].map(([b, s]) => '<div class="box stat"><b class="num">' + b + '</b><span>' + s + '</span></div>').join('');
+
+const max = Math.max(...ZONES.map(z => all.filter(i => i[1] === z).length));
+$('zones').innerHTML = ZONES.map(z => {
+  const its = all.filter(i => i[1] === z);
+  return '<div class="zone"><dt>' + z + '</dt><dd><div class="bar"><i style="width:' + (its.length / max * 70) + '%"></i>' + its.length + '</div>' +
+    '<div class="its">' + its.map(i => i[0] + (i[2] ? ' ×' + i[2].replace('개', '') : '')).join(' · ') + '</div></dd></div>';
+}).join('');
+
+const shot = (p, lazy) => '<button class="shot" type="button" data-img="' + p.id + '"><img src="img/' + p.id + '.webp" alt="' + p.h + ' — ' + p.t + '"' + (lazy ? ' loading="lazy"' : '') + '></button>';
+$('thumbs').innerHTML = PLANS.map(p => '<figure>' + shot(p) + '<figcaption class="meta"><b>' + p.h + '</b> ' + p.t + '</figcaption></figure>').join('');
+$('plans').innerHTML = PLANS.map(p => '<figure>' + shot(p, true) +
+  '<figcaption><h3><span class="tag">' + p.h + '</span>' + p.t + '</h3><ul class="bul">' + p.p.map(x => '<li>' + x + '</li>').join('') + '</ul></figcaption></figure>').join('');
+
+$('buy').innerHTML = BUY.map(s => '<div class="box pad"><h3>' + s.h + '<span class="meta">' + s.list.length + '개</span></h3><ul class="rows">' +
+  s.list.map(([n, z, q]) => '<li><span>' + n + '</span><span class="chip">' + z + '</span>' + (q ? '<span class="q num">' + q + '</span>' : '') + '</li>').join('') + '</ul></div>').join('');
+
+$('sell').innerHTML = SELL.map(([a, b]) => '<li><s>' + a + '</s><span class="ar" aria-hidden="true">→</span><span class="' + (b ? 'to' : 'meta') + '">' + (b || '자리 비움') + '</span></li>').join('');
+
+/* ═════════ 탭 (#home · #plan · #buy · #sell) ═════════ */
+const VIEWS = ['home', 'plan', 'buy', 'sell'];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  document.querySelectorAll('.view').forEach(s => s.hidden = s.dataset.v !== v);
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+
+/* ═════════ 크게 보기 ═════════ */
+const lb = $('lb');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-img]');
+  if (!b) return;
+  const p = PLANS.find(x => x.id === b.dataset.img);
+  $('lbImg').src = 'img/' + p.id + '.webp'; $('lbImg').alt = p.h + ' — ' + p.t; $('lbCap').textContent = p.h + ' · ' + p.t;
+  lb.showModal();
+});
+$('lbClose').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+</script>
+</body>
+</html>
