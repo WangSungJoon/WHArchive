@@ -127,7 +127,7 @@ L3 페이지 안 탭    하단 탭(.nav)                  모든 기록 페이�
 
 ## 5. 우리·두리 (마스코트)
 
-- **우리 `woori_*`는 성준**(턱시도), **두리 `doori_*`는 효진**(드레스)이다. 둘이 함께 나올 때는 항상 우리 → 두리 순서다.
+- **우리 `woori_*`**(턱시도)와 **두리 `doori_*`**(드레스)는 그 자체로 존재하는 캐릭터다. 특정 사람을 나타내지 않는다. 둘이 함께 나올 때는 우리 → 두리 순서로 둔다.
 - 파일은 루트 `img/m/<이름>_<감정>.webp`에 있다. 지금 있는 파일만 쓰고, 새 이미지를 임의로 만들지 않는다.
   - 우리: greeting, happy, neutral, thinking, sleepy, angry
   - 두리: greeting, happy, neutral, thinking, surprised, sad
