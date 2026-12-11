@@ -53,14 +53,15 @@
       <div class="card">
         <div class="who"><img class="mi" src="../../img/m/woori_neutral.webp" alt="" aria-hidden="true">성준 · 인천 ↔ 호치민</div>
         <div class="flight">
-          <div><div class="f-route">ICN → SGN</div><div class="sub">01/08 (금) 출발 · 편명 정해지면 채우기</div></div>
-          <div class="f-time num">→ 01:15</div>
+          <div><div class="f-route">ICN → SGN</div><div class="sub">진에어 LJ131 · 01/08 (금) · 인천 T2 → 떤선녓 T2 · 5시간 45분 · 기내식 없음</div></div>
+          <div class="f-time num">21:30 → 01:15</div>
         </div>
         <div class="flight">
-          <div><div class="f-route">SGN → ICN</div><div class="sub">01/11 (월) 아침 · 편명 정해지면 채우기</div></div>
-          <div class="f-time num">06:45 Grab</div>
+          <div><div class="f-route">SGN → ICN</div><div class="sub">베트남항공 VN402 · 01/11 (월) · 떤선녓 T2 → 인천 T1 · 5시간 · 스낵</div></div>
+          <div class="f-time num">09:25 → 16:25</div>
         </div>
-        <div class="sub" style="margin-top:10px">도착은 01/09 (토) 새벽 · 돌아가는 날은 효진 회사 들렀다가 공항</div>
+        <div class="sub" style="margin-top:10px">도착 01:15는 01/09 (토) 새벽 · 가는 편·오는 편 항공사가 다름 · 오는 날은 인천 <b>T1</b> 도착</div>
+        <div class="sub" style="margin-top:6px">예약번호 B9••FP · EW••P4 · 항공권 738-•••••••589</div>
       </div>
       <div class="card">
         <div class="who"><img class="mi" src="../../img/m/doori_neutral.webp" alt="" aria-hidden="true">효진이네 집 · Q2 Thảo Điền</div>
@@ -188,7 +189,7 @@ const gmapQ = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeUR
 const FX_UNIT = 1000;   /* 환율 입력 단위: 1,000₫ */
 
 const CHECKLIST = [
-  {id:'flight', t:'항공편 확정', d:'01/08 (금) 인천 출발 → 01/09 (토) 01:15 떤선녓 도착 · 01/11 (월) 아침 귀국편'},
+  {id:'flight', t:'항공편 재확인', d:'진에어 LJ131 (1/8 21:30 ICN T2 → 1/9 01:15 SGN) · 베트남항공 VN402 (1/11 09:25 SGN → 16:25 ICN T1)'},
   {id:'hee', t:'희살롱 헤드스파 예약', d:'01/10 (일) 15:00'},
   {id:'dinner', t:'토요일 저녁 정하기', d:'Omakase Tiger / 행님아 — 오마카세로 가면 예약'},
   {id:'cash', t:'현금 50만₫', d:'로컬 식당·노점은 현금 · 20만₫/50만₫ 지폐 헷갈리지 않기'},
@@ -244,11 +245,11 @@ const P = {
 /* 일정 — route: 정한 동선(실선) · cand: 후보 동선(점선) · extra: 후보 핀만 */
 const DAYS = [
   { id:1, label:'01/08 금', title:'오빠 출국', hex:'#7b7973',
-    sum:'여권·현금 50만₫ 챙겨서 인천 출발. 호치민엔 다음 날 새벽 1시 15분 도착',
+    sum:'여권·현금 50만₫ 챙겨서 21시 30분 진에어로 인천 출발. 호치민엔 다음 날 새벽 1시 15분 도착',
     route:[],
     items:[
       {t:'출발 전', it:'여권 · 현금 50만₫ 챙기기'},
-      {t:'밤', it:'인천 출발', ds:'편명·시간 정해지면 채우기'}
+      {t:'21:30', it:'인천 출발 — 진에어 LJ131', ds:'인천 T2 · 5시간 45분 · 기내식 없음 → 탑승 전에 먹기'}
     ]},
   { id:2, label:'01/09 토', title:'도착 · 분팃느엉 · 기념품', hex:'#e14d2a',
     sum:'새벽에 도착해서 씻고 자고, 오전은 휴식. 점심은 1군 분팃느엉 + 쥬시 스무디, 오후엔 기념품 구경. 저녁·밤은 후보 중에서',
@@ -277,12 +278,13 @@ const DAYS = [
       {t:'밤', it:'집 근처 펍 · 와인바 / 집에서 맥주', cand:true}
     ]},
   { id:4, label:'01/11 월', title:'귀국', hex:'#5e5c56',
-    sum:'6시 기상, 6시 45분 Grab 타고 효진 회사 들렀다가 오빠는 공항으로',
+    sum:'6시 기상, 6시 45분 Grab 타고 효진 회사 들렀다가 오빠는 공항으로. 9시 25분 VN402 → 16시 25분 인천',
     route:['home','airport'],
     items:[
       {t:'06:00', it:'기상'},
       {t:'06:45', it:'Grab 탑승 → 효진 회사 → 공항', p:'home', move:'월요일 출근 시간이라 여유 있게'},
-      {t:'오전', it:'호치민 출발', p:'airport', ds:'편명·시간 정해지면 채우기'}
+      {t:'09:25', it:'호치민 출발 — 베트남항공 VN402', p:'airport', ds:'떤선녓 T2 · 5시간'},
+      {t:'16:25', it:'인천 T1 도착'}
     ]}
 ];
 
