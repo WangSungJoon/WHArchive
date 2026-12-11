@@ -1,4 +1,4 @@
-/* Wang & Hyo Archive 공통 셸 — 상단 바(로고 · 현재 위치) + 기록 목록 (이동은 로고 → 홈 목록)
+/* Wang & Hyo Archive 공통 셸 — 상단 바(홈: 로고 / 기록: 뒤로가기 · 현재 위치) + 기록 목록
    모든 페이지 <body> 바로 다음 줄에 <script src="(상대경로)/shell.js"></script> — defer 금지(그 자리에 바로 그려 화면 밀림 없게)
    새 기록: 폴더를 만들고 ITEMS에 한 줄 · path는 이 파일 기준 상대경로 · path 없으면 '준비 중' 카드
    새 카테고리: CATS에 한 줄 — 홈에 구역이 자동으로 생김
@@ -35,11 +35,13 @@ const WH = (() => {
   // 로고: React Bits SplitText(기본값 rise · 글자당 50ms · 1.25s · power3.out)를 CSS로 이식 — 방문(탭 세션)당 처음 한 번만
   const NAME = 'Wang & Hyo Archive';
   let intro = false;
-  try { intro = !sessionStorage.getItem('wh_intro'); sessionStorage.setItem('wh_intro', '1'); } catch {}
+  if (!cur) try { intro = !sessionStorage.getItem('wh_intro'); sessionStorage.setItem('wh_intro', '1'); } catch {}
   me.insertAdjacentHTML('afterend',
     '<header class="wh-bar' + (intro ? ' wh-pre' : '') + '">' +
-      '<a class="wh-logo" href="' + root + '" aria-label="' + esc(NAME) + '"><img src="' + root + 'img/icon.png" alt="">' +
-        '<span class="wh-name" aria-hidden="true">' + [...NAME].map((c, i) => c === ' ' ? ' ' : '<i style="--i:' + i + '">' + esc(c) + '</i>').join('') + '</span></a>' +
+      (cur  // 기록 페이지: 로고 대신 뒤로가기(홈 목록의 그 카테고리 구역으로)
+        ? '<a class="wh-back" href="' + root + '#' + cur.cat + '" aria-label="홈 목록으로"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>'
+        : '<a class="wh-logo" href="' + root + '" aria-label="' + esc(NAME) + '"><img src="' + root + 'img/icon.png" alt="">' +
+          '<span class="wh-name" aria-hidden="true">' + [...NAME].map((c, i) => c === ' ' ? ' ' : '<i style="--i:' + i + '">' + esc(c) + '</i>').join('') + '</span></a>') +
       (cur ? '<span class="wh-crumb">' + esc(catOf(cur.cat).label) + ' › <b>' + esc(cur.title) + '</b></span>' : '') +
     '</header>');
   if (intro) {  // 폰트가 준비된 뒤 시작(늦으면 0.8초에 시작)
