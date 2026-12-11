@@ -9,8 +9,8 @@ const WH = (() => {
     {id:'coop', label:'협력'}   // Cooperation — 차·집처럼 함께 고르고 회의해서 정한 것
   ];
   const ITEMS = [  // 정렬은 자동: 날짜 최신 위(날짜 없으면 맨 위, 연도만 있으면 그해 맨 위) · path 없으면 '준비 중' 카드
-    {cat:'trip', label:'마 싸우나도 하고!',      title:'오키나와', country:'일본',   date:'2027'},
     {cat:'trip', label:'신혼여행',               title:'이탈리아',                   date:'2027'},
+    {cat:'trip', label:'마 싸우나도 하고!',      title:'오키나와', country:'일본',   date:'2027'},
     {cat:'trip', label:'복귀 전 마지막',         title:'호치민', country:'베트남', date:'2027.01.08 – 01.11', path:'trip/2027-01-hochiminh/'},
     {cat:'trip', label:'우리들의 첫 여행지',     title:'홍콩',   country:'중국',   date:'2026.11.06 – 11.09', path:'trip/2026-11-hongkong/'},
     {cat:'trip', label:'오빠의 첫 방문',         title:'호짬',   country:'베트남', date:'2026.08.07 – 08.11', path:'trip/2026-08-hochiminh/'},
