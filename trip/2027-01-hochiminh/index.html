@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>호치민 · Wang &amp; Hyo Archive</title>
+<meta name="description" content="효복마 호치민 01/08–01/11 플래너 — 개요·일정·회화·쇼핑">
+<meta name="theme-color" content="#e5e3dc">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="apple-touch-icon" href="../../img/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../../shell.css">
+<link rel="stylesheet" href="../../common.css">
+</head>
+<body>
+<script src="../../shell.js"></script>
+
+<!-- 환율 계산기 (모든 페이지 상단 고정) -->
+<div class="fx" role="region" aria-label="환율 계산기">
+  <div class="fx-in">
+    <label class="fx-box">
+      <span class="fx-cur" id="fromCur">₫</span>
+      <input id="amt" type="number" inputmode="decimal" placeholder="동 입력" aria-label="금액">
+    </label>
+    <button class="btn raise fx-swap" id="swap" aria-label="동/원 방향 바꾸기">⇄</button>
+  </div>
+  <div class="fx-sub">
+    <label class="fx-rate">1,000₫ =<input id="rate" type="number" inputmode="decimal" value="55" aria-label="환율">원</label>
+    <output class="fx-out num" id="out" for="amt rate" aria-live="polite">= 0원</output>
+  </div>
+</div>
+
+<main class="pages" id="pages">
+
+<!-- ═════════ P1 개요 ═════════ -->
+<section class="page" id="p1" aria-label="1 개요">
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">WANG ♥ HYO · HO CHI MINH</div>
+    <h1>효복마 호치민<span class="duo"><img class="" src="../../img/m/woori_greeting.webp" alt="" aria-hidden="true"><img class="" src="../../img/m/doori_greeting.webp" alt="" aria-hidden="true"></span></h1>
+    <div class="meta">
+      <span class="pill">01/08 (금) – 01/11 (월) · 3박 4일</span>
+      <span class="pill" id="dday"></span>
+      <span class="pill">호치민 · 타오디엔</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>항공편 · 숙소</h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="who"><img class="mi" src="../../img/m/woori_neutral.webp" alt="" aria-hidden="true">성준 · 인천 ↔ 호치민</div>
+        <div class="flight">
+          <div><div class="f-route">ICN → SGN</div><div class="sub">01/08 (금) 출발 · 편명 정해지면 채우기</div></div>
+          <div class="f-time num">→ 01:15</div>
+        </div>
+        <div class="flight">
+          <div><div class="f-route">SGN → ICN</div><div class="sub">01/11 (월) 아침 · 편명 정해지면 채우기</div></div>
+          <div class="f-time num">06:45 Grab</div>
+        </div>
+        <div class="sub" style="margin-top:10px">도착은 01/09 (토) 새벽 · 돌아가는 날은 효진 회사 들렀다가 공항</div>
+      </div>
+      <div class="card">
+        <div class="who"><img class="mi" src="../../img/m/doori_neutral.webp" alt="" aria-hidden="true">효진이네 집 · Q2 Thảo Điền</div>
+        <div class="sub">타오디엔 (구 2군) · 동호수는 공개 페이지라 생략</div>
+        <div style="margin-top:12px;font-size:var(--t-label)"><span class="tag inv">도착</span> 01/09 (토) 02:30</div>
+        <div style="margin-top:6px;font-size:var(--t-label)"><span class="tag acc">출발</span> 01/11 (월) 06:45</div>
+        <div style="margin-top:8px;font-size:var(--t-label)"><a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Q2+Thao+Dien">구글맵에서 열기 ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>현지 기본 정보</h2>
+    <div class="card"><dl class="kv" id="basics"></dl></div>
+  </section>
+
+  <section>
+    <h2>출발 전 확인</h2>
+    <div class="card" id="checklist"></div>
+  </section>
+
+  <section>
+    <h2>준비물</h2>
+    <div class="grid2" style="grid-template-columns:1fr 1fr">
+      <div class="card"><div class="who">공통</div><div id="packCommon"></div></div>
+      <div class="card"><div class="who"><img class="mi" src="../../img/m/woori_happy.webp" alt="" aria-hidden="true">성준</div><div id="packSj"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>구역별 식당 · 가볼 곳</h2>
+    <div class="card" id="spots"></div>
+  </section>
+
+  <div class="pager"><span></span><button class="btn raise" data-go="1">일정 보기 →</button></div>
+</div>
+</section>
+
+<!-- ═════════ P2 일정 ═════════ -->
+<section class="page" id="p2" aria-label="2 일정">
+<div class="wrap">
+  <header class="hero">
+    <h1>일자별 상세 일정<img class="mi h" src="../../img/m/woori_thinking.webp" alt="" aria-hidden="true"></h1>
+    <p class="lead" style="margin:0">장소가 있는 항목은 <b>지도</b> 버튼으로 위 지도에서 위치 확인</p>
+  </header>
+  <section id="mapSec">
+    <h2>동선 지도</h2>
+    <div class="row-scroll" id="tabs" style="margin-bottom:8px"></div>
+    <div class="map" id="map"></div>
+    <div class="legend">
+      <span><i class="lg-line"></i>정한 동선</span>
+      <span><i class="lg-dash"></i>후보</span>
+      <span>🍜 식사</span><span>🥤 스무디</span><span>🍸 바</span><span>🛍️ 쇼핑</span><span>💆 스파</span>
+      <span>🏠 효진이네</span>
+    </div>
+  </section>
+
+  <div id="days"></div>
+  <div class="pager"><button class="btn raise" data-go="0">← 개요</button><button class="btn raise" data-go="2">회화 →</button></div>
+</div>
+</section>
+
+<!-- ═════════ P3 회화 ═════════ -->
+<section class="page" id="p3" aria-label="3 회화">
+<div class="wrap">
+  <header class="hero">
+    <h1>상황별 여행 회화<img class="mi h" src="../../img/m/doori_thinking.webp" alt="" aria-hidden="true"></h1>
+    <p class="lead" style="margin:0">문장을 누르면 크게 보여줘요 — 화면을 그대로 보여주면 끝</p>
+  </header>
+  <div class="row-scroll" id="phJump" style="margin-top:12px"></div>
+  <div id="phrases"></div>
+  <div class="pager"><button class="btn raise" data-go="1">← 일정</button><button class="btn raise" data-go="3">쇼핑 →</button></div>
+</div>
+</section>
+
+<!-- ═════════ P4 쇼핑 ═════════ -->
+<section class="page" id="p4" aria-label="4 쇼핑">
+<div class="wrap">
+  <header class="hero">
+    <h1>간식 · 쇼핑 리스트<img class="mi h" src="../../img/m/doori_happy.webp" alt="" aria-hidden="true"></h1>
+  </header>
+  <div id="shop"></div>
+  <div class="pager"><button class="btn raise" data-go="2">← 회화</button><span></span></div>
+  <footer>
+    <div>사랑해 성준오빠🫶🏻</div>
+    <div style="font-size:var(--t-meta)">2027.01 · Ho Chi Minh</div>
+  </footer>
+</div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="페이지">
+  <div class="nav-in" id="nav">
+    <div role="tablist" style="display:contents">
+    <button class="btn raise" role="tab" aria-controls="p1" data-go="0"><b>1</b>개요</button>
+    <button class="btn raise" role="tab" aria-controls="p2" data-go="1"><b>2</b>일정</button>
+    <button class="btn raise" role="tab" aria-controls="p3" data-go="2"><b>3</b>회화</button>
+    <button class="btn raise" role="tab" aria-controls="p4" data-go="3"><b>4</b>쇼핑</button>
+    </div>
+  </div>
+</nav>
+
+<dialog class="big" id="bigDlg" aria-label="크게 보기">
+  <div class="yp" id="bgYp"></div>
+  <div class="zh" id="bgZh" lang="vi"></div>
+  <div class="ko" id="bgKo"></div>
+  <div class="en" id="bgEn" lang="en"></div>
+  <form method="dialog"><button class="btn raise">닫기</button></form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>window.L || document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>');</script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const gmapQ = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+
+/* ═════════ 데이터 ═════════ */
+/* 조사 기준일 2026-12-11 — 효진 메모(일정·장소 링크), 장소 좌표는 OpenStreetMap 주소 검색으로 대략. 날씨는 1월 평년 기후 */
+const FX_UNIT = 1000;   /* 환율 입력 단위: 1,000₫ */
+
+const CHECKLIST = [
+  {id:'flight', t:'항공편 확정', d:'01/08 (금) 인천 출발 → 01/09 (토) 01:15 떤선녓 도착 · 01/11 (월) 아침 귀국편'},
+  {id:'hee', t:'희살롱 헤드스파 예약', d:'01/10 (일) 15:00'},
+  {id:'dinner', t:'토요일 저녁 정하기', d:'Omakase Tiger / 행님아 — 오마카세로 가면 예약'},
+  {id:'cash', t:'현금 50만₫', d:'로컬 식당·노점은 현금 · 20만₫/50만₫ 지폐 헷갈리지 않기'},
+  {id:'grab', t:'Grab 앱', d:'해외 카드 등록해 두기 · 새벽 공항 → 집, 월요일 아침 → 공항 모두 Grab'},
+  {id:'esim', t:'이심 (eSIM)', d:'출국 전 설치, 도착 후 데이터 로밍 켜기'}
+];
+
+/* 준비물 — [id, 이름] */
+const PACKING = {
+  packCommon: [['sunscreen','선크림'], ['sunglass','모자 / 썬글라스']],
+  packSj: [['passport','여권'], ['cash','현금 50만₫'], ['swim','수영복'], ['goggle','수경 (수영장 갈 거면)'], ['battery','보조배터리 / 충전기']]
+};
+
+const BASICS = [
+  ['날씨', '1월은 <b>건기</b> · 낮 31–32°C, 아침 21–23°C · 비는 거의 없고 햇볕이 강함 → 선크림·모자'],
+  ['입국', '한국 여권 <b>무비자 45일</b> · 여권 유효기간 6개월 이상'],
+  ['전기', '220V · A/C타입 혼용 — 한국 플러그 대부분 그대로 꽂힘'],
+  ['돈', '1,000₫ ≈ 55원 → <b>0 세 개 빼고 ×55</b> (10만₫ ≈ 5,500원) · 지폐가 비슷해 20만₫/50만₫ 주의'],
+  ['결제', '레스토랑·바·Grab은 카드 OK · 로컬 식당·노점은 현금'],
+  ['팁', '의무 없음 · 스파·마사지는 팁 문화 (1인 5–10만₫ 정도)'],
+  ['이동', '전부 <b>Grab</b> · 타오디엔 ↔ 1군 약 20분, 빈탄(Legato·오마카세) 약 10분, 공항 약 30분'],
+  ['물', '수돗물 X · 생수 · 길거리 얼음은 조심'],
+  ['긴급', '경찰 <b>113</b> · 소방 <b>114</b> · 구급 <b>115</b>'],
+  ['총영사관', '주호찌민 대한민국 총영사관 107 Nguyễn Du, 1군 · ☎ +84 28 3822 5757<br>영사콜센터 24시간 +82-2-3210-0404']
+];
+
+/* 장소 — 일정·지도 공용. url = 효진이 보내 준 구글맵 링크(정확한 위치), lat/lng는 지도 핀용 대략 */
+const P = {
+  airport: {n:'떤선녓 국제공항 (SGN)', lat:10.8188, lng:106.6519, q:'Tan Son Nhat International Airport International Terminal',
+            addr:'국제선 터미널 · 타오디엔까지 Grab 약 30분'},
+  home:    {n:'효진이네 집 (Q2 Thảo Điền)', lat:10.8043, lng:106.7470, q:'Q2 Thao Dien', home:true,
+            addr:'Q2 Thảo Điền, 타오디엔 (구 2군) · 동호수는 공개 페이지라 생략'},
+  pho:     {kind:'food', n:'퍼남찐 (쌀국수)', lat:10.8048, lng:106.7462, url:'https://maps.google.com?ftid=0x317527f8048a7c0f:0x996977189d4cfe2e',
+            addr:'효진이네 집 앞 · 핀 위치는 대략'},
+  quanbui: {kind:'food', n:'꽌부이 가든 (Quán Bụi Garden)', lat:10.8050, lng:106.7455, url:'https://maps.app.goo.gl/qG3hK62H8ggPfxAAA',
+            addr:'14 Võ Trường Toản, An Khánh (타오디엔) · 집에서 걸어서'},
+  hee:     {kind:'spa', n:'희살롱 (헤드스파)', lat:10.8028, lng:106.7400, url:'https://maps.app.goo.gl/EHnSexMEGtsGpwLz7',
+            addr:'Trần Ngọc Diện, An Khánh (타오디엔) · 핀 위치는 대략'},
+  omakase: {kind:'food', n:'Omakase Tiger – The Penthouse', lat:10.7896, lng:106.7110, url:'https://maps.app.goo.gl/CMpgNsuctH9qmUAU7',
+            addr:'85/9 Phạm Viết Chánh, Thạnh Mỹ Tây (빈탄) · 뷰 좋은 스시 오마카세'},
+  legato:  {kind:'bar', n:'Legato (재즈바)', lat:10.7905, lng:106.7128, url:'https://maps.app.goo.gl/rVW3CcZszFDibiUw8',
+            addr:'126 Phạm Viết Chánh, Thạnh Mỹ Tây (빈탄)'},
+  bunthit: {kind:'food', n:'분팃느엉 (Bún thịt nướng · bánh cuốn nóng)', lat:10.7864, lng:106.7004, url:'https://maps.app.goo.gl/ZyLYYPhpVauRmasM8',
+            addr:'18A/52 Nguyễn Thị Minh Khai, 1군 · 골목 안', h:'토요일은 11:00에 닫음'},
+  juicy:   {kind:'cafe', n:'쥬시 (망바페 스무디)', lat:10.7869, lng:106.7012, url:'https://maps.google.com?ftid=0x0:0x6d4d8fbbd0b1f73b',
+            addr:'분팃느엉 근처 · 핀 위치는 대략 → 구글맵으로 확인'},
+  quannem: {kind:'food', n:'꽌넴 (Quán Nem · 분짜)', lat:10.7882, lng:106.6998, url:'https://maps.app.goo.gl/Ep7Cj5trZRSsAt198',
+            addr:'15E Nguyễn Thị Minh Khai, 1군'},
+  kitsch:  {kind:'shop', n:'Saigon Kitsch (기념품)', lat:10.7737, lng:106.7033, url:'https://maps.app.goo.gl/2NXQcmAgcnN7fp758',
+            addr:'43 Tôn Thất Thiệp, 1군'}
+};
+
+/* 일정 — route: 정한 동선(실선) · cand: 후보 동선(점선) · extra: 후보 핀만 */
+const DAYS = [
+  { id:1, label:'01/08 금', title:'오빠 출국', hex:'#7b7973',
+    sum:'여권·현금 50만₫ 챙겨서 인천 출발. 호치민엔 다음 날 새벽 1시 15분 도착',
+    route:[],
+    items:[
+      {t:'출발 전', it:'여권 · 현금 50만₫ 챙기기'},
+      {t:'밤', it:'인천 출발', ds:'편명·시간 정해지면 채우기'}
+    ]},
+  { id:2, label:'01/09 토', title:'도착 · 분팃느엉 · 기념품', hex:'#e14d2a',
+    sum:'새벽에 도착해서 씻고 자고, 오전은 휴식. 점심은 1군 분팃느엉 + 쥬시 스무디, 오후엔 기념품 구경. 저녁·밤은 후보 중에서',
+    route:['airport','home','bunthit','juicy','kitsch'], cand:['kitsch','omakase','legato'], extra:['quannem'],
+    items:[
+      {t:'01:15', it:'떤선녓 공항 도착', p:'airport'},
+      {t:'02:30', it:'효진이네 집 도착 → 씻고 취침', p:'home', move:'공항에서 Grab 약 30분'},
+      {t:'오전', it:'휴식'},
+      {t:'점심', it:'분팃느엉', p:'bunthit', fix:true, ds:'효진이 혼밥 종종 하던 곳 · 쥬시 근처', move:'타오디엔에서 Grab 약 20분',
+        warn:'토요일은 11시에 닫음 — 일어난 시간 보고 가기'},
+      {t:'이어서', it:'쥬시 — 망바페 스무디', p:'juicy', fix:true, move:'분팃느엉에서 바로 근처'},
+      {t:'늦잠 자면', it:'꽌넴 분짜 → 쥬시 스무디', p:'quannem', cand:true, ds:'CNN에 나온 분짜집 · 분팃느엉 대신'},
+      {t:'오후', it:'기념품 샵 구경 — Saigon Kitsch', p:'kitsch', fix:true, ds:'젓가락 받침대 · 마그넷'},
+      {t:'저녁', it:'Omakase Tiger / 행님아', cand:true, picks:['omakase'], ds:'Omakase Tiger는 뷰 좋은 스시 오마카세 (가면 예약)'},
+      {t:'밤', it:'Legato 재즈바', p:'legato', cand:true, ds:'분위기 좋은 재즈바 · 오마카세와 같은 길'}
+    ]},
+  { id:3, label:'01/10 일', title:'퍼남찐 · 타오디엔 · 희살롱', hex:'#2f7f86',
+    sum:'집 근처에서 보내는 하루 — 집 앞 쌀국수, 타오디엔 산책과 카페, 3시 희살롱 헤드스파. 저녁은 꽌부이나 오빠 먹고 싶은 걸로',
+    route:['home','pho','hee'], cand:['hee','quanbui','home'],
+    items:[
+      {t:'오전', it:'휴식 or 수영', p:'home', ds:'수영하면 성준 수영복 · 수경'},
+      {t:'점심', it:'퍼남찐 쌀국수', p:'pho', fix:true, ds:'집 앞 쌀국수집', move:'도보'},
+      {t:'오후', it:'타오디엔 동네 구경 · 카페에서 커피 한잔', ds:'카페 많은 외국인 동네 · 연유 아이스커피는 카페 쓰어 다 (Cà phê sữa đá)'},
+      {t:'15:00', it:'희살롱 — 헤드스파', p:'hee', fix:true, tip:'팁 1인 5–10만₫ 정도'},
+      {t:'저녁', it:'꽌부이 / 오빠 먹고 싶은 거', p:'quanbui', cand:true, ds:'베트남 음식 · 성시경 〈먹을텐데〉에 나온 곳'},
+      {t:'밤', it:'집 근처 펍 · 와인바 / 집에서 맥주', cand:true}
+    ]},
+  { id:4, label:'01/11 월', title:'귀국', hex:'#5e5c56',
+    sum:'6시 기상, 6시 45분 Grab 타고 효진 회사 들렀다가 오빠는 공항으로',
+    route:['home','airport'],
+    items:[
+      {t:'06:00', it:'기상'},
+      {t:'06:45', it:'Grab 탑승 → 효진 회사 → 공항', p:'home', move:'월요일 출근 시간이라 여유 있게'},
+      {t:'오전', it:'호치민 출발', p:'airport', ds:'편명·시간 정해지면 채우기'}
+    ]}
+];
+
+const AREAS = [
+  {h:'1. 타오디엔 (구 2군)', p:'효진이네 동네 · 걸어서 다니는 곳', list:[
+    ['pho','퍼남찐','집 앞 쌀국수',''],
+    ['quanbui','꽌부이 가든','베트남 음식 · 성시경 〈먹을텐데〉',''],
+    ['hee','희살롱','헤드스파','']
+  ]},
+  {h:'2. 빈탄', p:'강 건너 Grab 약 10분 · 같은 길에 둘 다 있음', list:[
+    ['omakase','Omakase Tiger','뷰 좋은 스시 오마카세',''],
+    ['legato','Legato','분위기 좋은 재즈바','']
+  ]},
+  {h:'3. 1군', p:'타오디엔에서 Grab 약 20분', list:[
+    ['bunthit','분팃느엉','효진이 혼밥 하던 곳','토 11:00 닫음'],
+    ['juicy','쥬시','망바페 스무디',''],
+    ['quannem','꽌넴','CNN 분짜집',''],
+    ['kitsch','Saigon Kitsch','기념품 · 젓가락 받침대 · 마그넷','']
+  ]}
+];
+
+/* P4 쇼핑 — vnd: 원화 환산용 ₫ (범위는 'lo-hi') */
+const g = q => '<a class="link" target="_blank" rel="noopener" href="' + gmapQ(q) + '">지도</a>';
+const SHOP_INFO = [
+  {h:'반입 주의 — 사기 전에<img class="mi" src="../../img/m/woori_angry.webp" alt="" aria-hidden="true">', html:
+    '<dl class="kv">' +
+    '<dt>한국 ✗</dt><dd><b>생과일(망고·두리안 등)</b>·육류·육포·햄 — 검역 불가. 말린 과일·과일칩은 가공품이라 OK</dd>' +
+    '<dt>한국 면세</dt><dd>1인 US$800 · 술 2L·US$400 이하 · 담배 1보루</dd>' +
+    '<dt>커피·견과</dt><dd>원두·인스턴트 커피·볶은 캐슈넛 포장 제품은 반입 OK</dd>' +
+    '<dt>베트남 출국</dt><dd>전자담배 전면 금지 (2025~) · 현금 US$5,000 넘으면 신고</dd>' +
+    '<dt>기내 액체</dt><dd>100ml 초과 소스·술은 부치는 짐으로</dd>' +
+    '</dl>'},
+  {h:'어디서 살까', html:
+    '<dl class="kv">' +
+    '<dt>기념품</dt><dd><b>Saigon Kitsch</b> <a class="link" target="_blank" rel="noopener" href="' + P.kitsch.url + '">지도</a> — 토요일 오후 일정</dd>' +
+    '<dt>타오디엔</dt><dd>Annam Gourmet ' + g('Annam Gourmet Thao Dien') + ' — 포장 예쁜 커피·초콜릿 선물</dd>' +
+    '<dt>마트</dt><dd>롯데마트·Co.opmart·윈마트 — G7 커피·말린 과일·캐슈넛은 마트가 제일 쌈 ' + g('Co.opmart Ho Chi Minh') + '</dd>' +
+    '<dt>공항</dt><dd>출국장 면세점은 비쌈 → 시내에서 미리 (월요일은 아침 일찍 나가서 살 시간 없음)</dd>' +
+    '</dl>'}
+];
+const SHOP = [
+  {h:'기념품', p:'Saigon Kitsch에서 구경', list:[
+    {id:'chopstick', t:'젓가락 받침대', d:'Saigon Kitsch · 베트남 그림 도자기·법랑'},
+    {id:'magnet', t:'냉장고 자석 (마그넷)', d:'기념품 가게', price:'약 20,000–50,000₫', vnd:'20000-50000'}
+  ]},
+  {h:'커피', p:'베트남 선물 1순위 · 마트가 제일 쌈', list:[
+    {id:'g7', t:'G7 3in1 커피', d:'베트남 국민 믹스커피 · 18포·50포 · 가볍고 안 깨짐', price:'약 60,000₫~', vnd:'60000'},
+    {id:'legend', t:'쭝응우옌 레전드 (Trung Nguyên Legend)', d:'인스턴트 · 원두 · 고급 선물용', price:'약 100,000₫~', vnd:'100000'},
+    {id:'congcaphe', t:'콩카페 코코넛 커피 (Cộng Cà Phê)', d:'매장에서 마시고 인스턴트 팩 사기', price:'약 60,000₫~', vnd:'60000'},
+    {id:'phin', t:'핀 (Phin) 커피 필터', d:'베트남식 드립 필터 · 스테인리스', price:'약 30,000–60,000₫', vnd:'30000-60000'}
+  ]},
+  {h:'간식', p:'말린 과일·견과는 가공품이라 한국 반입 OK', list:[
+    {id:'cashew', t:'캐슈넛 (껍질째 볶은 것)', d:'500g 단위 · 마트 · 진공 포장', price:'약 200,000–300,000₫', vnd:'200000-300000'},
+    {id:'vinamit', t:'비나밋 과일칩 (Vinamit)', d:'잭프룻·믹스 과일칩 · 바삭', price:'약 50,000₫~', vnd:'50000'},
+    {id:'mango', t:'말린 망고', d:'쫀득한 반건조 · 마트', price:'약 60,000–100,000₫', vnd:'60000-100000'},
+    {id:'coconut', t:'코코넛 캔디 (벤째)', d:'카라멜 같은 쫀득 캔디', price:'약 30,000₫~', vnd:'30000'}
+  ]},
+  {h:'편의점·마트', p:'집에서 맥주 한 캔', list:[
+    {id:'saigon', t:'사이공 스페셜 · 333 맥주', d:'베트남 대표 라거 · 캔', price:'약 15,000–20,000₫', vnd:'15000-20000'},
+    {id:'banhmi', t:'반미', d:'길거리·편의점 · 아침 대용', price:'약 20,000–40,000₫', vnd:'20000-40000'}
+  ]},
+  {h:'약·생활용품', p:'약국(Pharmacity·Long Châu) 어디나', list:[
+    {id:'golden', t:'금성 연고 (Cao Sao Vàng)', d:'작은 동그란 틴 · 근육통·벌레 물림', price:'약 10,000₫~', vnd:'10000'},
+    {id:'daugio', t:'그린 오일 (Dầu Gió Xanh)', d:'두통·멀미에 바르는 오일 · 롤온', price:'약 20,000₫~', vnd:'20000'}
+  ]}
+];
+
+/* P3 회화 — [한국어, 베트남어, (예비), 한글 발음, English]. 발음은 성조 뺀 근사치 */
+const PHRASES = [
+  {h:'인사·기본', p:'남부(호치민) 발음 기준 · 웃으면서 말하면 성조가 좀 틀려도 통함', list:[
+    ['안녕하세요','Xin chào','','씬 짜오','Hello'],
+    ['고마워요','Cảm ơn','','깜 언','Thank you'],
+    ['정말 고마워요','Cảm ơn nhiều','','깜 언 니에우','Thank you so much'],
+    ['죄송합니다 · 실례해요','Xin lỗi','','씬 로이','Sorry / Excuse me'],
+    ['네 / 아니요','Vâng / Không','','벙 / 콩','Yes / No'],
+    ['괜찮아요','Không sao','','콩 싸오','It\'s OK'],
+    ['이해 못 했어요','Tôi không hiểu','','또이 콩 히에우','I don\'t understand']
+  ]},
+  {h:'식당·카페', p:'저기요 = Em ơi (엠 어이) — 직원 부를 때 가장 많이 씀', list:[
+    ['저기요 (직원 부를 때)','Em ơi!','','엠 어이','Excuse me!'],
+    ['두 명이요','Hai người','','하이 응어이','Table for two'],
+    ['이거 주세요 (가리키며)','Cho tôi cái này','','쪼 또이 까이 나이','I\'ll have this'],
+    ['고수 빼 주세요','Không bỏ rau mùi','','콩 보 자우 무이','No coriander'],
+    ['안 맵게 해 주세요','Không cay','','콩 까이','Not spicy'],
+    ['연유 아이스커피','Cà phê sữa đá','','까 페 쓰어 다','Iced milk coffee'],
+    ['얼음 넣어 주세요 / 빼 주세요','Có đá / Không đá','','꼬 다 / 콩 다','With / without ice'],
+    ['맛있어요!','Ngon quá!','','응온 꽈','Delicious!'],
+    ['계산해 주세요','Tính tiền','','띤 띠엔','Bill, please'],
+    ['카드 돼요?','Trả thẻ được không?','','짜 테 드억 콩','Card OK?']
+  ]},
+  {h:'교통·Grab', p:'Grab은 목적지·요금이 앱에 찍혀서 말할 일이 거의 없음', list:[
+    ['여기로 가 주세요 (화면 보여주며)','Cho tôi đến đây','','쪼 또이 덴 더이','Please go here'],
+    ['여기서 세워 주세요','Dừng ở đây','','증 어 더이','Stop here'],
+    ['얼마나 걸려요?','Mất bao lâu?','','멋 바오 러우','How long?'],
+    ['공항','Sân bay','','썬 바이','Airport']
+  ]},
+  {h:'쇼핑', p:'기념품 가게·마트는 대부분 정가', list:[
+    ['얼마예요?','Bao nhiêu tiền?','','바오 니에우 띠엔','How much?'],
+    ['이걸로 할게요','Lấy cái này','','러이 까이 나이','I\'ll take it'],
+    ['그냥 구경하는 거예요','Tôi chỉ xem thôi','','또이 찌 쌤 토이','Just looking']
+  ]},
+  {h:'헤드스파·마사지', p:'강도는 미리 말하기', list:[
+    ['예약했어요','Tôi có đặt trước','','또이 꼬 닷 쯔억','I have a reservation'],
+    ['세게 해 주세요','Mạnh hơn','','마인 헌','Stronger, please'],
+    ['살살 해 주세요','Nhẹ thôi','','녜 토이','Softer, please'],
+    ['아파요','Đau','','다우','It hurts'],
+    ['좋아요','Tốt lắm','','똣 람','Very good']
+  ]},
+  {h:'긴급', p:'경찰 113 · 소방 114 · 구급 115', list:[
+    ['살려주세요!','Cứu tôi với!','','끄우 또이 버이','Help!'],
+    ['경찰 불러 주세요','Gọi công an!','','고이 꽁 안','Call the police!'],
+    ['병원','Bệnh viện','','벤 비엔','Hospital'],
+    ['몸이 안 좋아요','Tôi bị ốm','','또이 비 옴','I feel sick'],
+    ['여권을 잃어버렸어요','Tôi bị mất hộ chiếu','','또이 비 멋 호 찌에우','I lost my passport']
+  ]}
+];
+const PHRASE_TIPS = [
+  ['Em ơi · Anh ơi · Chị ơi','젊은 직원은 Em ơi(엠 어이), 나이 있는 남자는 Anh ơi(아인 어이), 여자는 Chị ơi(찌 어이)'],
+  ['오토바이','길 건널 땐 뛰지 말고 일정한 속도로 천천히 — 오토바이가 피해 감'],
+  ['물티슈·땅콩','식당 테이블 물티슈·땅콩은 손대면 계산되는 곳 많음 (2–5천₫)'],
+  ['날치기','길가에서 휴대폰 들고 있으면 오토바이 날치기 주의 — 가게 안쪽에서'],
+  ['팁','스파·마사지는 팁이 관행, 식당은 거스름돈 정도']
+];
+
+/* ═════════ 페이지 넘김 (scroll-snap + 하단 탭 + #p1~#p4) ═════════ */
+const pagesEl = $('pages');
+const navBtns = [...document.querySelectorAll('#nav [data-go]')];
+let cur = -1;
+function go(i, smooth){
+  pagesEl.scrollTo({left: i * pagesEl.clientWidth, behavior: smooth === false ? 'instant' : 'smooth'});
+}
+function sync(){
+  const i = Math.round(pagesEl.scrollLeft / pagesEl.clientWidth);
+  if (i === cur || i < 0 || i > 3) return;
+  cur = i;
+  navBtns.forEach((b, k) => b.setAttribute('aria-selected', k === i));
+  history.replaceState(null, '', '#p' + (i + 1));
+}
+pagesEl.addEventListener('scroll', sync, {passive:true});
+addEventListener('resize', () => go(Math.max(cur, 0), false));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if (b) go(Number(b.dataset.go));
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,.map') || document.querySelector('dialog[open]')) return;
+  if (e.key === 'ArrowRight') go(Math.min(cur + 1, 3));
+  if (e.key === 'ArrowLeft') go(Math.max(cur - 1, 0));
+});
+{
+  const m = /^#p([1-4])$/.exec(location.hash);
+  requestAnimationFrame(() => { go(m ? m[1] - 1 : 0, false); sync(); });
+}
+
+/* ═════════ 환율 계산기 ═════════ */
+const rateNow = () => parseFloat($('rate').value) || 0;
+const fmtKRW = n => Math.round(n).toLocaleString('ko-KR') + '원';
+(function(){
+  const amt = $('amt'), rate = $('rate'), out = $('out');
+  let dir = 'vnd';
+  rate.value = store.get('hcm_rate', rate.value);
+  const fmtVND = n => Math.round(n).toLocaleString('ko-KR') + '₫';
+  function calc(){
+    const a = parseFloat(amt.value) || 0, r = rateNow();
+    out.textContent = '= ' + (dir === 'vnd' ? fmtKRW(a * r / FX_UNIT) : fmtVND(r ? a / r * FX_UNIT : 0));
+  }
+  amt.addEventListener('input', calc);
+  rate.addEventListener('input', () => { store.set('hcm_rate', rateNow()); calc(); renderShopPrices(); });
+  $('swap').addEventListener('click', () => {
+    dir = dir === 'vnd' ? 'krw' : 'vnd';
+    $('fromCur').textContent = dir === 'vnd' ? '₫' : '₩';
+    amt.value = ''; amt.placeholder = dir === 'vnd' ? '동 입력' : '원화 입력';
+    calc(); amt.focus();
+  });
+  calc();
+})();
+
+/* ═════════ P1 ═════════ */
+(function(){
+  const now = new Date(new Date().toLocaleString('en-US', {timeZone:'Asia/Seoul'}));
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const start = new Date(2027, 0, 8), end = new Date(2027, 0, 11);
+  const diff = Math.round((start - today) / 86400000);
+  $('dday').innerHTML = diff > 0 ? '출발까지 <b>D-' + diff + '</b>' : today <= end ? '<b>여행 ' + (1 - diff) + '일차</b>' : '다녀왔어요 💕';
+})();
+
+function checkRow(id, title, desc, state, key, right){
+  const row = document.createElement('label');
+  row.className = 'check' + (state[id] ? ' done' : '');
+  row.innerHTML = '<input type="checkbox" class="sr"' + (state[id] ? ' checked' : '') + '><span class="cbox raise"></span>' +
+    '<div class="ck-b"><div class="ck-t"><span>' + title + '</span>' + (right || '') + '</div>' + (desc ? '<div class="ck-d">' + desc + '</div>' : '') + '</div>';
+  row.querySelector('input').addEventListener('change', e => {
+    state[id] = e.target.checked; store.set(key, state);
+    row.classList.toggle('done', e.target.checked);
+  });
+  return row;
+}
+(function(){
+  const state = store.get('hcm_check', {});
+  CHECKLIST.forEach(i => $('checklist').appendChild(checkRow(i.id, i.t, i.d, state, 'hcm_check')));
+  const pack = store.get('hcm_pack', {});
+  Object.entries(PACKING).forEach(([box, list]) => list.forEach(([id, t]) => $(box).appendChild(checkRow(id, t, '', pack, 'hcm_pack'))));
+  $('basics').innerHTML = BASICS.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
+})();
+
+/* 지도 + 일자별 일정 — 2페이지(DAYS) */
+const gmap = k => P[k].url || gmapQ(P[k].q);
+const krw = h => h.replace(/(\d{1,3}(?:,\d{3})+)₫/g, (m, a) => m + ' <span class="krw" data-krw="' + a.replace(/,/g, '') + '" data-t=""></span>');
+const EMO = {food:'🍜', cafe:'🥤', bar:'🍸', shop:'🛍️', spa:'💆'};
+function plan(days, o){
+  const page = $(o.page), layers = {};
+  let map = null, curDay = 'all';
+  if (window.L) {
+    try {
+      map = L.map(o.map, {scrollWheelZoom:false}).setView([10.795, 106.72], 13);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; OpenStreetMap', maxZoom:19}).addTo(map);
+      const pinIcon = (label, hex, opt) => {
+        opt = opt || {};
+        const cls = 'pin' + (opt.cand ? ' cand' : '') + (opt.home ? ' home' : '') + (opt.eat ? ' eat' : '') + (opt.book ? ' book' : '');
+        const style = opt.cand || opt.eat ? 'color:' + hex : 'background:' + hex;
+        return L.divIcon({className:'', html:'<div class="' + cls + '" style="' + style + '">' + label + '</div>', iconSize:[24,24], iconAnchor:[12,12]});
+      };
+      const popup = k => {
+        const p = P[k];
+        return '<b>' + p.n + '</b>' + (p.addr ? '<br>' + p.addr : '') + (p.h ? '<br>🕒 ' + p.h : '') +
+          '<br><a class="link" target="_blank" rel="noopener" href="' + gmap(k) + '">구글맵 ↗</a>';
+      };
+      days.forEach(d => {
+        const g = L.layerGroup();
+        const booked = new Set(d.items.filter(i => (i.book || i.fix) && i.p).map(i => i.p));
+        const reserved = new Set(d.items.filter(i => i.book && i.p).map(i => i.p));
+        const onRoute = k => !P[k].kind || booked.has(k);
+        L.polyline(d.route.filter(onRoute).map(k => [P[k].lat, P[k].lng]), {color:d.hex, weight:4, opacity:.9}).addTo(g);
+        if (d.cand) L.polyline(d.cand.map(k => [P[k].lat, P[k].lng]), {color:d.hex, weight:3, opacity:.85, dashArray:'6 8'}).addTo(g);
+        let n = 0; const seen = new Set();
+        d.route.filter(onRoute).forEach(k => {
+          if (seen.has(k)) return; seen.add(k);
+          const home = !!P[k].home;
+          g['m_' + k] = L.marker([P[k].lat, P[k].lng], {icon: pinIcon(home ? '🏠' : ++n, d.hex, {home, book: reserved.has(k)})}).bindPopup(popup(k) + (reserved.has(k) ? '<br>✓ 예약 완료' : '')).addTo(g);
+        });
+        d.route.concat(d.cand || [], d.extra || [], d.items.flatMap(i => i.picks || [])).forEach(k => {
+          if (seen.has(k)) return; seen.add(k);
+          g['m_' + k] = L.marker([P[k].lat, P[k].lng], {icon: P[k].home ? pinIcon('🏠', d.hex, {home:true}) : P[k].kind ? pinIcon(EMO[P[k].kind], d.hex, {eat:true}) : pinIcon('★', d.hex, {cand:true})}).bindPopup(popup(k)).addTo(g);
+        });
+        layers[d.id] = g;
+      });
+      addEventListener('resize', () => map.invalidateSize());
+    } catch (e) { map = null; }
+  }
+  if (!map) $(o.map).innerHTML = '<div class="map-err">지도를 불러오지 못했어요<br>네트워크 확인 후 새로고침</div>';
+
+  function show(which){
+    curDay = which;
+    page.querySelectorAll('#' + o.tabs + ' .btn, #' + o.tabs + 'B .btn').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.k) === String(which)));
+    days.forEach(d => { const el = $(o.days + d.id); if (el) el.hidden = which !== 'all' && d.id !== which; });
+    if (!map) return;
+    Object.values(layers).forEach(l => map.removeLayer(l));
+    const bounds = [];
+    const add = (l, keys) => { l.addTo(map); keys.forEach(k => bounds.push([P[k].lat, P[k].lng])); };
+    if (which === 'all'){
+      days.forEach(d => add(layers[d.id], d.route.concat(d.cand || [])));
+    } else {
+      const d = days.find(x => x.id === which);
+      add(layers[which], d.route.concat(d.cand || [], d.extra || [], d.items.flatMap(i => i.picks || [])));
+    }
+    if (bounds.length) map.fitBounds(bounds, {padding:[30,30], maxZoom:15});   // 1일차(인천 출발)는 핀이 없음
+  }
+  function focusPlace(dayId, k){
+    if (!map) { window.open(gmap(k), '_blank'); return; }
+    if (curDay !== 'all' && curDay !== dayId) show(dayId);
+    page.scrollTo({top: $(o.mapSec).offsetTop - 12, behavior:'smooth'});
+    setTimeout(() => {
+      map.invalidateSize();
+      map.flyTo([P[k].lat, P[k].lng], 16, {duration:.6});
+      const m = layers[dayId] && layers[dayId]['m_' + k];
+      if (m) setTimeout(() => m.openPopup(), 650);
+    }, 350);
+  }
+  const dot = d => '<i style="width:8px;height:8px;background:' + d.hex + ';display:inline-block"></i>Day ' + d.id + ' · ' + d.label;
+  const tab = (k, html) => {
+    const b = document.createElement('button');
+    b.className = 'btn raise'; b.dataset.k = k; b.innerHTML = html;
+    b.onclick = () => show(k === 'all' ? 'all' : Number(k));
+    $(o.tabs).appendChild(b);
+    const c = b.cloneNode(true);
+    c.onclick = () => { show(k === 'all' ? 'all' : Number(k)); page.scrollTo({top: $(o.days).offsetTop - 12, behavior:'smooth'}); };
+    bottom.appendChild(c);
+  };
+  const bottom = document.createElement('div');
+  bottom.className = 'row-scroll'; bottom.id = o.tabs + 'B'; bottom.style.marginTop = '16px';
+  $(o.days).after(bottom);
+  tab('all', '전체');
+  days.forEach(d => tab(d.id, dot(d)));
+  show('all');
+
+  days.forEach(d => {
+    const sec = document.createElement('section');
+    sec.id = o.days + d.id;
+    sec.innerHTML = '<div class="card"><div class="day-h"><span class="day-n"><i style="background:' + d.hex + '"></i>DAY ' + d.id + '</span>' +
+      '<span class="day-t">' + d.title + '</span><span class="day-s">' + d.label + '</span>' + '<img class="mi" src="../../img/m/' + o.mascot[d.id] + '.webp" alt="" aria-hidden="true" style="margin-left:auto">' + '</div>' +
+      (d.sum ? '<p class="day-sum">' + d.sum + '</p>' : '') + '<ul class="tl"></ul></div>';
+    const ul = sec.querySelector('ul');
+    d.items.forEach(i => {
+      const li = document.createElement('li');
+      const pl = i.p ? P[i.p] : null;
+      let h = '<div class="tm num">' + i.t + '</div><div><div class="it">' + (pl && pl.kind ? EMO[pl.kind] + ' ' : '') + i.it +
+        (i.cand ? ' <span class="tag warn">후보</span>' : '') + (i.book ? ' <span class="tag ok">예약 완료</span>' : '') +
+        (i.p ? '<button class="btn raise" data-day="' + d.id + '" data-k="' + i.p + '">지도</button>' : '') + '</div>';
+      if (i.ds) h += '<div class="ds">' + i.ds + '</div>';
+      if (pl && pl.addr) h += '<div class="ln"><span>위치</span><span>' + pl.addr + '</span></div>';
+      if (pl && pl.h && !i.noHours) h += '<div class="ln"><span>시간</span><span>' + pl.h + '</span></div>';
+      if (i.move) h += '<div class="ln"><span>이동</span><span>' + i.move + '</span></div>';
+      if (i.tip) h += '<div class="ln"><span>Tip</span><span>' + i.tip + '</span></div>';
+      if (i.warn) h += '<div class="warn"><span>' + i.warn + '</span></div>';
+      if (i.picks) h += '<div class="ln"><span>후보</span><span>' + i.picks.map(k => '<button class="btn raise" data-day="' + d.id + '" data-k="' + k + '">' + (P[k].kind ? EMO[P[k].kind] + ' ' : '') + P[k].n + '</button>').join('') + '</span></div>';
+      li.innerHTML = krw(h + '</div>');
+      ul.appendChild(li);
+    });
+    $(o.days).appendChild(sec);
+  });
+  $(o.days).addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]');
+    if (b) focusPlace(Number(b.dataset.day), b.dataset.k);
+  });
+}
+plan(DAYS, {page:'p2', map:'map', mapSec:'mapSec', tabs:'tabs', days:'days',
+  mascot:{1:'woori_sleepy',2:'doori_happy',3:'woori_greeting',4:'doori_sad'}});
+
+/* P1 구역별 식당·가볼 곳 */
+(function(){
+  AREAS.forEach((a, idx) => {
+    const div = document.createElement('div');
+    if (idx) div.style.marginTop = '20px';
+    div.innerHTML = '<h3>' + a.h + '</h3>' + (a.p ? '<p class="sub" style="margin:0 0 6px">' + a.p + '</p>' : '');
+    a.list.forEach(([k, nm, nt, hr]) => {
+      const row = document.createElement('div');
+      row.className = 'spot';
+      row.innerHTML = '<div><div class="nm">' + nm + '</div>' + (nt ? '<div class="sub">' + nt + '</div>' : '') +
+        '</div><div class="rt">' + (hr ? hr + '<br>' : '') + '<a class="link" target="_blank" rel="noopener" href="' + gmap(k) + '">지도 ↗</a></div>';
+      div.appendChild(row);
+    });
+    $('spots').appendChild(div);
+  });
+})();
+
+/* ═════════ P3 회화 ═════════ */
+(function(){
+  const dlg = $('bigDlg');
+  PHRASES.forEach((g, gi) => {
+    const j = document.createElement('button');
+    j.className = 'btn raise'; j.textContent = g.h;
+    j.onclick = () => $('p3').scrollTo({top: $('ph' + gi).offsetTop - 12, behavior:'smooth'});
+    $('phJump').appendChild(j);
+    const sec = document.createElement('section');
+    sec.id = 'ph' + gi;
+    sec.innerHTML = '<h2>' + g.h + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="card"></div>';
+    const card = sec.querySelector('.card');
+    g.list.forEach(([ko, zh, yp, kr, en]) => {
+      const b = document.createElement('button');
+      b.className = 'phr';
+      b.innerHTML = '<span class="ko">' + esc(ko) + '</span><span class="zh" lang="vi">' + esc(zh) + '</span>' +
+        '<span class="en" lang="en">' + esc(en) + '</span><span class="yp">' + esc(kr) + '</span>';
+      b.onclick = () => {
+        $('bgZh').textContent = zh; $('bgYp').textContent = kr + (yp ? '  ·  ' + yp : '');
+        $('bgKo').textContent = ko; $('bgEn').textContent = en;
+        dlg.showModal();
+      };
+      card.appendChild(b);
+    });
+    $('phrases').appendChild(sec);
+  });
+  const tips = document.createElement('section');
+  tips.innerHTML = '<h2>알아두면 좋은 에티켓</h2><div class="card"><dl class="kv">' +
+    PHRASE_TIPS.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></div>';
+  $('phrases').appendChild(tips);
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+})();
+
+
+/* ═════════ P4 쇼핑 ═════════ */
+function renderShopPrices(){
+  document.querySelectorAll('[data-krw]').forEach(el => {
+    el.textContent = '(' + el.dataset.krw.split('-').map(v => Math.round(v * rateNow() / FX_UNIT).toLocaleString('ko-KR')).join('~') + '원' + el.dataset.t + ')';
+  });
+  document.querySelectorAll('[data-vnd]').forEach(el => {
+    el.textContent = '≈ ' + el.dataset.vnd.split('-').map(v => Math.round(v * rateNow() / FX_UNIT).toLocaleString('ko-KR')).join('~') + '원';
+  });
+}
+(function(){
+  SHOP.forEach(g => {
+    const sec = document.createElement('section');
+    sec.innerHTML = '<h2>' + g.h + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="sgrid"></div>';
+    const grid = sec.querySelector('.sgrid');
+    g.list.forEach(i => {
+      const c = document.createElement('div');
+      c.className = 'scard';
+      c.innerHTML = '<div class="simg"><img src="../../img/' + i.id + '.jpg" alt="" loading="lazy" onerror="this.remove()"><span>' + esc(i.t) + '</span></div>' +
+        '<div class="sbody"><div class="st">' + i.t + '</div>' + (i.price ? '<div class="pr num">' + i.price +
+        (i.vnd ? ' <small data-vnd="' + i.vnd + '"></small>' : '') + '</div>' : '') + (i.d ? '<div class="sd">' + i.d + '</div>' : '') + '</div>';
+      grid.appendChild(c);
+    });
+    $('shop').appendChild(sec);
+  });
+  SHOP_INFO.forEach(c => {
+    const sec = document.createElement('section');
+    sec.innerHTML = '<h2>' + c.h + '</h2><div class="card">' + c.html + '</div>';
+    $('shop').appendChild(sec);
+  });
+  renderShopPrices();
+})();
+</script>
+</body>
+</html>
