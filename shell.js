@@ -28,7 +28,10 @@ const WH = (() => {
   const catOf = id => CATS.find(c => c.id === id);
 
   const list = cat => ITEMS.filter(t => t.cat === cat)
-    .sort((a, b) => { const k = t => (t.date || '9') + '~'; return (k(a) < k(b)) - (k(a) > k(b)); })  // '~'가 '.'보다 커서 '2027'이 '2027.01…'보다 위
+    .sort((a, b) => { const k = t => {  // 기간은 끝나는 날 기준(해 넘김 처리) · 연도만이면 '~'(>'.')로 그해 맨 위 · 월만이면 그 달 날짜들 아래
+      const d = t.date || '9', m = d.match(/^(\d{4})\.(\d\d)\.\d\d – (\d\d)\.(\d\d)$/);
+      return m ? (+m[1] + (m[3] < m[2])) + '.' + m[3] + '.' + m[4] : d.length === 4 ? d + '~' : d;
+    }; return (k(a) < k(b)) - (k(a) > k(b)); })
     .map(t => {
       const body = '<span class="wh-l"><b>' + esc(t.label) + '</b><small>' + esc([t.date, t.url ? '' : '준비 중'].filter(Boolean).join(' · ')) + '</small></span>' +
                    '<strong class="wh-t">' + esc(t.title) + (t.country ? '<small>' + esc(t.country) + '</small>' : '') + '</strong>';
