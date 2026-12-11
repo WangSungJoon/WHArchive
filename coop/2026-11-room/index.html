@@ -19,35 +19,40 @@
 <main>
   <!-- ═════════ 1 종합 ═════════ -->
   <section class="view" id="v-home" data-v="home" aria-label="종합">
-    <div class="g4" id="stats"></div>
+    <div class="g2">
+      <figure>
+        <button class="shot" type="button" data-img="asis"><img src="img/asis.webp" alt="현재 방 — 회색 2인 소파, 유리 책상, 창가 주황 선반"></button>
+        <figcaption><h3><span class="tag">현재</span>리모델링 전</h3></figcaption>
+      </figure>
+      <figure>
+        <div class="shot empty" role="img" aria-label="결과 사진 준비 중"><span>사진 준비 중</span></div>
+        <figcaption><h3><span class="tag">결과</span>리모델링 후</h3></figcaption>
+      </figure>
+    </div>
 
     <section>
-      <h2>바꾼 방향</h2>
+      <h2>리모델링 내용</h2>
       <div class="box pad">
         <ul class="bul">
-          <li><b>쉬는 자리</b> — 회색 2인 소파를 팔고, 예테보 소파와 레드 카페트로 침대와 따로 앉는 자리를 만듦</li>
-          <li><b>색</b> — 주황 선반·흰 가죽 의자의 미드센추리 톤에서 다크브라운 원목(홀메루드)과 초록 소파로</li>
-          <li><b>빛</b> — 바름브릭스·라인·파도 조명과 책상 독서등으로 낮은 불빛 여러 개, 스마트 콘센트로 켜고 끄기</li>
-          <li><b>정리</b> — 방에서 끝내지 않고 주방·욕실·현관까지 정리대와 걸이를 새로</li>
+          <li><b>가구 교체</b> — 2인 소파 → 예테보 소파, 주황 선반 → 홀메루드 다크브라운 선반</li>
+          <li><b>내보내기</b> — 가죽 의자·캠핑 테이블까지 4개를 당근에 판매</li>
+          <li><b>조명</b> — 바름브릭스·라인·파도 조명과 책상 독서등, 스마트 콘센트로 켜고 끄기</li>
+          <li><b>수납 정리</b> — 주방 정리대, 욕실 선반·수건 행거, 현관 신발·우산 걸이</li>
+          <li><b>패브릭</b> — 레드 카페트, 겨울 이불 세트, 수건 20장</li>
         </ul>
       </div>
     </section>
 
     <section>
       <h2>공간별로 들인 것</h2>
-      <div class="box pad"><dl id="zones"></dl></div>
-    </section>
-
-    <section>
-      <h2>전후 한눈에</h2>
-      <div class="g4" id="thumbs"></div>
+      <ul class="box zones" id="zones"></ul>
     </section>
   </section>
 
   <!-- ═════════ 2 시안 ═════════ -->
   <section class="view" id="v-plan" data-v="plan" aria-label="시안" hidden>
     <section>
-      <h2>ASIS와 1·2·3안<img class="mi" src="../../img/m/woori_thinking.webp" alt="" aria-hidden="true"></h2>
+      <h2>현재와 1·2·3안<img class="mi" src="../../img/m/woori_thinking.webp" alt="" aria-hidden="true"></h2>
       <p class="meta" style="margin-bottom:12px">오늘의집 3D로 그린 배치 · 그림을 누르면 크게</p>
       <div class="g2" id="plans"></div>
     </section>
@@ -57,7 +62,7 @@
   <section class="view" id="v-buy" data-v="buy" aria-label="들인 것" hidden>
     <section>
       <h2>들인 것<img class="mi" src="../../img/m/doori_happy.webp" alt="" aria-hidden="true"></h2>
-      <div class="g2" id="buy"></div>
+      <div id="buyList"></div>
     </section>
   </section>
 
@@ -65,11 +70,11 @@
   <section class="view" id="v-sell" data-v="sell" aria-label="뺀 것" hidden>
     <section>
       <h2>당근에 판 것<img class="mi" src="../../img/m/doori_sad.webp" alt="" aria-hidden="true"></h2>
-      <div class="box pad"><ul class="swap" id="sell"></ul></div>
+      <div class="box pad"><ul class="swap" id="sellList"></ul></div>
     </section>
     <figure>
-      <button class="shot" type="button" data-img="asis"><img src="img/asis.webp" alt="리모델링 전 방 — 회색 2인 소파, 주황 선반, 캠핑 테이블, 흰 가죽 의자" loading="lazy"></button>
-      <figcaption class="meta">판 것들이 있던 자리 — ASIS</figcaption>
+      <button class="shot" type="button" data-img="asis"><img src="img/asis.webp" alt="현재 방 — 회색 2인 소파, 주황 선반, 캠핑 테이블, 흰 가죽 의자" loading="lazy"></button>
+      <figcaption class="meta">판 것들이 있던 자리 — 현재</figcaption>
     </figure>
   </section>
 </main>
@@ -94,15 +99,18 @@ const $ = id => document.getElementById(id);
 /* ═════════ 데이터 — 2026-12-11 효진·성준 정리 ═════════ */
 const START = '11/23', END = '12/11', DAYS = 19;
 
-/* 구매 — [이름, 공간, 수량(없으면 1)] */
+/* 구매 — [이름, 공간, 수량, 사진, 사진 속 상품]. 사진은 이케아 공식 상품 사진(같은 이름의 대표 상품) · 없으면 이름만 */
 const BUY = [
   {h:'오늘의집', list:[
     ['수건','욕실','20개'], ['겨울 이불 세트','침실'], ['선반형 수건 행거','욕실'], ['화장실 수납 선반','욕실'],
     ['양방향 슬리퍼','욕실'], ['신발걸이대','현관'], ['우산걸이대','현관']]},
   {h:'이케아', list:[
-    ['예테보 소파','거실'], ['피에스 레드 카페트','거실'], ['홀메루드 다크브라운 선반','거실'], ['걸이식 바구니','벽·수납'],
-    ['걸이식 와인 진열대','주방'], ['책상 독서등','조명'], ['액자','벽·수납'], ['바름브릭스 조명','조명'],
-    ['라인 조명','조명'], ['파도 조명','조명'], ['팔걸이 트레이','거실'], ['접시 정리대','주방']]},
+    ['예테보 소파','거실','','jaettebo','JÄTTEBO'], ['피에스 레드 카페트','거실','','ps-rug','IKEA PS 2026'],
+    ['홀메루드 다크브라운 선반','거실','','holmerud','HOLMERUD'], ['걸이식 바구니','벽·수납','','palycke','PÅLYCKE'],
+    ['걸이식 와인 진열대','주방','','wine','VARIERA'], ['책상 독서등','조명','','reading','FORSÅ'],
+    ['액자','벽·수납','','frame','RÖDALM'], ['바름브릭스 조명','조명','','varmblixt','VARMBLIXT'],
+    ['라인 조명','조명','','line','KABBLEKA'], ['파도 조명','조명','','fado','FADO'],
+    ['팔걸이 트레이','거실','','armtray','KRAMPHULT · SKÅDIS'], ['접시 정리대','주방','','plate','RINNIG']]},
   {h:'다이소', list:[
     ['칫솔 거치대','욕실'], ['신발 정리대','현관'], ['전구','조명'], ['냄비 정리대','주방','2개'], ['뚜껑 정리대','주방'],
     ['팬 정리대','주방'], ['그릇 정리대','주방'], ['꼬꼬핀','벽·수납'], ['행거 고리','벽·수납']]},
@@ -120,7 +128,7 @@ const SELL = [
 
 /* 시안 — 그림에서 보이는 배치 */
 const PLANS = [
-  {id:'asis', h:'ASIS', t:'리모델링 전', p:[
+  {id:'asis', h:'현재', t:'리모델링 전', p:[
     '회색 2인 소파가 벽에 붙고, 유리 책상이 그 앞에',
     '창가에 주황 선반 · 캠핑 테이블 · 흰 가죽 의자']},
   {id:'plan1', h:'1안', t:'낮은 선반으로 침대 가리기', p:[
@@ -136,29 +144,20 @@ const PLANS = [
 
 /* ═════════ 그리기 ═════════ */
 const all = BUY.flatMap(s => s.list);
-$('stats').innerHTML = [
-  [DAYS + '일', START + ' – ' + END],
-  [all.length + '개', '들인 것 (구매처 ' + BUY.length + '곳)'],
-  [SELL.length + '개', '뺀 것 (당근 판매)'],
-  [(PLANS.length - 1) + '안', '시안 (ASIS 비교)']
-].map(([b, s]) => '<div class="box stat"><b class="num">' + b + '</b><span>' + s + '</span></div>').join('');
-
-const max = Math.max(...ZONES.map(z => all.filter(i => i[1] === z).length));
 $('zones').innerHTML = ZONES.map(z => {
   const its = all.filter(i => i[1] === z);
-  return '<div class="zone"><dt>' + z + '</dt><dd><div class="bar"><i style="width:' + (its.length / max * 70) + '%"></i>' + its.length + '</div>' +
-    '<div class="its">' + its.map(i => i[0] + (i[2] ? ' ×' + i[2].replace('개', '') : '')).join(' · ') + '</div></dd></div>';
+  return '<li><b>' + z + '</b><span class="num">' + its.length + '</span><span>' + its.map(i => i[0] + (i[2] ? ' ×' + i[2].replace('개', '') : '')).join(' · ') + '</span></li>';
 }).join('');
 
 const shot = (p, lazy) => '<button class="shot" type="button" data-img="' + p.id + '"><img src="img/' + p.id + '.webp" alt="' + p.h + ' — ' + p.t + '"' + (lazy ? ' loading="lazy"' : '') + '></button>';
-$('thumbs').innerHTML = PLANS.map(p => '<figure>' + shot(p) + '<figcaption class="meta"><b>' + p.h + '</b> ' + p.t + '</figcaption></figure>').join('');
 $('plans').innerHTML = PLANS.map(p => '<figure>' + shot(p, true) +
   '<figcaption><h3><span class="tag">' + p.h + '</span>' + p.t + '</h3><ul class="bul">' + p.p.map(x => '<li>' + x + '</li>').join('') + '</ul></figcaption></figure>').join('');
 
-$('buy').innerHTML = BUY.map(s => '<div class="box pad"><h3>' + s.h + '<span class="meta">' + s.list.length + '개</span></h3><ul class="rows">' +
-  s.list.map(([n, z, q]) => '<li><span>' + n + '</span><span class="chip">' + z + '</span>' + (q ? '<span class="q num">' + q + '</span>' : '') + '</li>').join('') + '</ul></div>').join('');
+$('buyList').innerHTML = BUY.map(s => '<section><h3>' + s.h + '</h3><ul class="pgrid">' +
+  s.list.map(([n, z, q, img, src]) => '<li class="box"><div class="pimg">' + (img ? '<img src="img/buy/' + img + '.webp" alt="" loading="lazy">' : '<span>사진 준비 중</span>') + '</div>' +
+    '<div class="pb"><b>' + n + (q ? ' <span class="num">' + q + '</span>' : '') + '</b><span class="meta">' + z + (src ? ' · ' + src : '') + '</span></div></li>').join('') + '</ul></section>').join('');
 
-$('sell').innerHTML = SELL.map(([a, b]) => '<li><s>' + a + '</s><span class="ar" aria-hidden="true">→</span><span class="' + (b ? 'to' : 'meta') + '">' + (b || '자리 비움') + '</span></li>').join('');
+$('sellList').innerHTML = SELL.map(([a, b]) => '<li><s>' + a + '</s><span class="ar" aria-hidden="true">→</span><span class="' + (b ? 'to' : 'meta') + '">' + (b || '자리 비움') + '</span></li>').join('');
 
 /* ═════════ 탭 (#home · #plan · #buy · #sell) ═════════ */
 const VIEWS = ['home', 'plan', 'buy', 'sell'];
