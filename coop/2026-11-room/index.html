@@ -35,7 +35,7 @@
       <div class="box pad">
         <ul class="bul">
           <li><b>가구 교체</b> — 2인 소파 → 예테보 소파, 주황 선반 → 홀메루드 다크브라운 선반</li>
-          <li><b>내보내기</b> — 가죽 의자·캠핑 테이블까지 4개를 당근에 판매</li>
+          <li><b>내보내기</b> — 가죽 의자·캠핑 테이블·보드게임까지 6개를 당근에 판매</li>
           <li><b>조명</b> — 바름브릭스·라인·파도 조명과 책상 독서등, 스마트 콘센트로 켜고 끄기</li>
           <li><b>수납 정리</b> — 주방 정리대, 욕실 선반·수건 행거, 현관 신발·우산 걸이</li>
           <li><b>패브릭</b> — 레드 카페트, 겨울 이불 세트, 수건 20장</li>
@@ -72,6 +72,7 @@
     <section>
       <h2>당근에 판 것<img class="mi" src="../../img/m/doori_sad.webp" alt="" aria-hidden="true"></h2>
       <div class="box pad"><ul class="swap" id="sellList"></ul></div>
+      <details class="box price"><summary>가격 정리</summary><div id="sellPrice"></div></details>
     </section>
     <figure>
       <button class="shot" type="button" data-img="asis"><img src="img/asis.webp" alt="현재 방 — 회색 2인 소파, 주황 선반, 캠핑 테이블, 흰 가죽 의자" loading="lazy"></button>
@@ -126,12 +127,14 @@ const BUY = [
 ];
 const ZONES = ['거실','조명','주방','욕실','현관','벽·수납','침실'];
 
-/* 판매 — [판 것, 대신 들인 것(없으면 '')] */
+/* 판매 — [판 것, 대신 들인 것(없으면 ''), 당근 판매가(원, 없으면 생략)] · 금액은 2026-12-12 직접 정리한 값 */
 const SELL = [
-  ['2인 소파 (회색)', '예테보 소파'],
-  ['미드센추리 주황 선반', '홀메루드 다크브라운 선반'],
+  ['2인 소파 (회색)', '예테보 소파', 40000],
+  ['미드센추리 주황 선반', '홀메루드 다크브라운 선반', 85000],
   ['미드센추리 가죽 의자', ''],
-  ['캠핑 테이블', '']
+  ['캠핑 테이블', '', 10000],
+  ['포켓몬 보드게임', '', 30000],
+  ['방탈출 보드게임', '', 20000]
 ];
 
 /* 시안 — 그림에서 보이는 배치 */
@@ -169,14 +172,17 @@ $('buyList').innerHTML = BUY.map(s => '<section><h3>' + s.h + (s.note ? '<span c
 
 const won = n => n.toLocaleString('ko-KR') + '원';
 const row = (n, v, c) => '<tr' + (c ? ' class="' + c + '"' : '') + '><td>' + n + '</td><td class="num">' + won(v) + '</td></tr>';
-let total = 0;
 const price = i => typeof i.at(-1) === 'number' ? i.at(-1) : 0;
-$('priceTbl').innerHTML = '<table class="ptbl">' + BUY.filter(s => s.list.some(price)).map(s => {
-  const lines = [...s.list.filter(price).map(i => [i[0] + (i[2] ? ' ×' + i[2].replace('개', '') : ''), price(i)]), ...(s.extra || [])];
-  const sum = lines.reduce((a, l) => a + l[1], 0); total += sum;
-  return '<tbody><tr class="grp"><td colspan="2">' + s.h + '</td></tr>' + lines.map(([n, v]) => row(n, v)).join('') + row('소계', sum, 'sub') + '</tbody>';
-}).join('') + '<tfoot>' + row('합계', total) + '</tfoot></table>' +
-  '<p class="meta">오늘의집은 쿠폰 적용 결제가, 이케아는 판매가 × 수량에 배송비·할인. 당근은 기록 없음</p>';
+// 가격 정리 표 — groups: [[구매처, [[항목, 금액]…]]…] · 구매처가 둘 이상이면 머리줄·소계, 합계는 맨 아래
+const ptable = (groups, note) => { let total = 0; const many = groups.length > 1;
+  return '<table class="ptbl">' + groups.map(([h, lines]) => { const sum = lines.reduce((a, l) => a + l[1], 0); total += sum;
+    return '<tbody>' + (many ? '<tr class="grp"><td colspan="2">' + h + '</td></tr>' : '') + lines.map(([n, v]) => row(n, v)).join('') + (many ? row('소계', sum, 'sub') : '') + '</tbody>';
+  }).join('') + '<tfoot>' + row('합계', total) + '</tfoot></table><p class="meta">' + note + '</p>'; };
+$('priceTbl').innerHTML = ptable(BUY.filter(s => s.list.some(price)).map(s =>
+  [s.h, [...s.list.filter(price).map(i => [i[0] + (i[2] ? ' ×' + i[2].replace('개', '') : ''), price(i)]), ...(s.extra || [])]]),
+  '오늘의집은 쿠폰 적용 결제가, 이케아는 판매가 × 수량에 배송비·할인. 당근은 기록 없음');
+$('sellPrice').innerHTML = ptable([['당근', SELL.filter(price).map(s => [s[0], price(s)])]],
+  '당근 판매가' + SELL.filter(s => !price(s)).map(s => s[0]).join('·').replace(/^(?=.)/, ' · 금액 기록 없음: '));
 
 $('sellList').innerHTML = SELL.map(([a, b]) => '<li><s>' + a + '</s><span class="ar" aria-hidden="true">→</span><span class="' + (b ? 'to' : 'meta') + '">' + (b || '자리 비움') + '</span></li>').join('');
 
