@@ -100,7 +100,8 @@ const $ = id => document.getElementById(id);
 /* ═════════ 데이터 — 2026-12-11 효진·성준 정리 ═════════ */
 const START = '11/23', END = '12/11', DAYS = 19;
 
-/* 구매 — [이름, 공간, 수량, 사진(img/buy/), 사진 속 상품, 금액(원, 수량 합)]. plain = 사진 없이 이름만 · extra = 가격 정리의 배송비·할인
+/* 구매 — [이름, 공간, 수량, 사진(img/buy/), 사진 속 상품, 금액(원, 수량 합)]. plain = 사진 없이 [이름, 공간, 수량, 금액] · 금액은 늘 마지막 칸 · extra = 가격 정리의 배송비·할인
+   다이소·쿠팡 금액은 2026-12-12 직접 정리한 값
    조사 기준일 2026-12-12 — 오늘의집·이케아 주문 내역의 실제 구매 상품 사진·브랜드·수량·금액
    오늘의집 금액은 상품별 결제가(쿠폰 적용) · 이케아는 판매가 × 수량, 배송비·할인은 주문 단위(목록 밖 손잡이·장바구니 몫 포함) */
 const BUY = [
@@ -118,9 +119,9 @@ const BUY = [
     ['볼록거울','벽·수납','','mirror','SVARTBJÖRK',39900], ['접시 2종','주방','','silversida','SILVERSIDA',10800],
     ['꽃병','거실','','vase','PÅDRAG',3000]]},
   {h:'다이소', plain:true, list:[
-    ['칫솔 거치대','욕실'], ['신발 정리대','현관'], ['전구','조명'], ['냄비 정리대','주방','2개'], ['뚜껑 정리대','주방'],
-    ['팬 정리대','주방'], ['그릇 정리대','주방'], ['꼬꼬핀','벽·수납'], ['행거 고리','벽·수납']]},
-  {h:'쿠팡', plain:true, list:[['양방향 슬리퍼','욕실']]},
+    ['칫솔 거치대','욕실','',1000], ['신발 정리대','현관','2개',2000], ['전구','조명','',1000], ['냄비 정리대','주방','2개',4000], ['뚜껑 정리대','주방','',3000],
+    ['팬 정리대','주방','',3000], ['그릇 정리대','주방','',3000], ['꼬꼬핀','벽·수납','',1000], ['행거 고리','벽·수납','',1000]]},
+  {h:'쿠팡', plain:true, list:[['양방향 슬리퍼','욕실','2개',28400]]},  // 13,900 + 14,500
   {h:'당근 (구입)', plain:true, list:[['스마트 콘센트','조명']]}
 ];
 const ZONES = ['거실','조명','주방','욕실','현관','벽·수납','침실'];
@@ -169,12 +170,13 @@ $('buyList').innerHTML = BUY.map(s => '<section><h3>' + s.h + (s.note ? '<span c
 const won = n => n.toLocaleString('ko-KR') + '원';
 const row = (n, v, c) => '<tr' + (c ? ' class="' + c + '"' : '') + '><td>' + n + '</td><td class="num">' + won(v) + '</td></tr>';
 let total = 0;
-$('priceTbl').innerHTML = '<table class="ptbl">' + BUY.filter(s => s.list.some(i => i[5])).map(s => {
-  const lines = [...s.list.filter(i => i[5]).map(i => [i[0] + (i[2] ? ' ×' + i[2].replace('개', '') : ''), i[5]]), ...(s.extra || [])];
+const price = i => typeof i.at(-1) === 'number' ? i.at(-1) : 0;
+$('priceTbl').innerHTML = '<table class="ptbl">' + BUY.filter(s => s.list.some(price)).map(s => {
+  const lines = [...s.list.filter(price).map(i => [i[0] + (i[2] ? ' ×' + i[2].replace('개', '') : ''), price(i)]), ...(s.extra || [])];
   const sum = lines.reduce((a, l) => a + l[1], 0); total += sum;
   return '<tbody><tr class="grp"><td colspan="2">' + s.h + '</td></tr>' + lines.map(([n, v]) => row(n, v)).join('') + row('소계', sum, 'sub') + '</tbody>';
 }).join('') + '<tfoot>' + row('합계', total) + '</tfoot></table>' +
-  '<p class="meta">오늘의집은 쿠폰 적용 결제가, 이케아는 판매가 × 수량에 배송비·할인. 다이소·쿠팡·당근은 기록 없음</p>';
+  '<p class="meta">오늘의집은 쿠폰 적용 결제가, 이케아는 판매가 × 수량에 배송비·할인. 당근은 기록 없음</p>';
 $('priceSum').textContent = won(total);
 
 $('sellList').innerHTML = SELL.map(([a, b]) => '<li><s>' + a + '</s><span class="ar" aria-hidden="true">→</span><span class="' + (b ? 'to' : 'meta') + '">' + (b || '자리 비움') + '</span></li>').join('');
