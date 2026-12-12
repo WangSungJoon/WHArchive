@@ -92,7 +92,6 @@ dialog.lb::backdrop{background:rgb(0 0 0 / .7)}
 .price>summary::after{content:'펼치기';margin-left:auto;font-size:var(--t-meta);font-weight:600;color:var(--muted-fg)}
 .price[open]>summary::after{content:'접기'}
 .price[open]>summary{border-bottom:1.5px solid var(--line)}
-.price summary .num{font-size:var(--t-label);color:var(--accent)}
 .ptbl{width:100%;border-collapse:collapse;font-size:var(--t-label)}
 .ptbl td{padding:7px 16px;border-bottom:1px solid var(--line-soft)}
 .ptbl td+td{text-align:right;white-space:nowrap}

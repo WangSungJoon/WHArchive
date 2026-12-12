@@ -63,7 +63,7 @@
     <section>
       <h2>들인 것<img class="mi" src="../../img/m/doori_happy.webp" alt="" aria-hidden="true"></h2>
       <div id="buyList"></div>
-      <details class="box price"><summary>가격 정리<span class="num" id="priceSum"></span></summary><div id="priceTbl"></div></details>
+      <details class="box price"><summary>가격 정리</summary><div id="priceTbl"></div></details>
     </section>
   </section>
 
@@ -177,7 +177,6 @@ $('priceTbl').innerHTML = '<table class="ptbl">' + BUY.filter(s => s.list.some(p
   return '<tbody><tr class="grp"><td colspan="2">' + s.h + '</td></tr>' + lines.map(([n, v]) => row(n, v)).join('') + row('소계', sum, 'sub') + '</tbody>';
 }).join('') + '<tfoot>' + row('합계', total) + '</tfoot></table>' +
   '<p class="meta">오늘의집은 쿠폰 적용 결제가, 이케아는 판매가 × 수량에 배송비·할인. 당근은 기록 없음</p>';
-$('priceSum').textContent = won(total);
 
 $('sellList').innerHTML = SELL.map(([a, b]) => '<li><s>' + a + '</s><span class="ar" aria-hidden="true">→</span><span class="' + (b ? 'to' : 'meta') + '">' + (b || '자리 비움') + '</span></li>').join('');
 
