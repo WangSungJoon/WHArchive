@@ -63,6 +63,7 @@
     <section>
       <h2>들인 것<img class="mi" src="../../img/m/doori_happy.webp" alt="" aria-hidden="true"></h2>
       <div id="buyList"></div>
+      <details class="box price"><summary>가격 정리<span class="num" id="priceSum"></span></summary><div id="priceTbl"></div></details>
     </section>
   </section>
 
@@ -99,22 +100,23 @@ const $ = id => document.getElementById(id);
 /* ═════════ 데이터 — 2026-12-11 효진·성준 정리 ═════════ */
 const START = '11/23', END = '12/11', DAYS = 19;
 
-/* 구매 — [이름, 공간, 수량, 사진(img/buy/), 사진 속 상품]. plain = 사진 없이 이름만
-   조사 기준일 2026-12-12 — 오늘의집·이케아 주문 내역의 실제 구매 상품 사진·브랜드·수량 */
+/* 구매 — [이름, 공간, 수량, 사진(img/buy/), 사진 속 상품, 금액(원, 수량 합)]. plain = 사진 없이 이름만 · extra = 가격 정리의 배송비·할인
+   조사 기준일 2026-12-12 — 오늘의집·이케아 주문 내역의 실제 구매 상품 사진·브랜드·수량·금액
+   오늘의집 금액은 상품별 결제가(쿠폰 적용) · 이케아는 판매가 × 수량, 배송비·할인은 주문 단위(목록 밖 손잡이·장바구니 몫 포함) */
 const BUY = [
   {h:'오늘의집', note:'사진은 실제로 산 상품', list:[
-    ['수건','욕실','20개','towel','코튼리빙'], ['겨울 이불 세트','침실','','blanket','헬로우슬립'],
-    ['선반형 수건 행거','욕실','','towel-rack','무타공마켓'], ['화장실 수납 선반','욕실','','bath-shelf','무타공마켓'],
-    ['신발걸이대','현관','','slipper-rack','무타공마켓'], ['우산걸이대','현관','','umbrella','무타공마켓']]},
-  {h:'이케아', note:'사진은 실제로 산 상품', list:[
-    ['예테보 소파','거실','','jaettebo','JÄTTEBO'], ['피에스 레드 카페트','거실','','ps-rug','IKEA PS 2026'],
-    ['홀메루드 다크브라운 선반','거실','2개','holmerud','HOLMERUD'], ['걸이식 바구니','벽·수납','','palycke','PÅLYCKE'],
-    ['걸이식 와인 진열대','주방','2개','wine','PÅLYCKE'], ['책상 독서등','조명','','reading','TERTIAL'],
-    ['액자','벽·수납','2개','frame','RÖDALM'], ['바름브릭스 조명','조명','','varmblixt','VARMBLIXT'],
-    ['라인 조명','조명','2개','line','KABBLEKA'], ['파도 조명','조명','','fado','FADO'],
-    ['팔걸이 트레이','거실','','armtray','KRAMPHULT'], ['냄비뚜껑 정리대','주방','','lid','VARIERA'],
-    ['볼록거울','벽·수납','','mirror','SVARTBJÖRK'], ['접시 2종','주방','','silversida','SILVERSIDA'],
-    ['꽃병','거실','','vase','PÅDRAG']]},
+    ['수건','욕실','20개','towel','코튼리빙',87800], ['겨울 이불 세트','침실','','blanket','헬로우슬립',128520],
+    ['선반형 수건 행거','욕실','','towel-rack','무타공마켓',14175], ['화장실 수납 선반','욕실','','bath-shelf','무타공마켓',14925],
+    ['신발걸이대','현관','','slipper-rack','무타공마켓',11925], ['우산걸이대','현관','','umbrella','무타공마켓',12160]]},
+  {h:'이케아', note:'사진은 실제로 산 상품', extra:[['배송비 (택배 2건)', 46000], ['할인', -37000]], list:[
+    ['예테보 소파','거실','','jaettebo','JÄTTEBO',710000], ['피에스 레드 카페트','거실','','ps-rug','IKEA PS 2026',299000],
+    ['홀메루드 다크브라운 선반','거실','2개','holmerud','HOLMERUD',109800], ['걸이식 바구니','벽·수납','','palycke','PÅLYCKE',4900],
+    ['걸이식 와인 진열대','주방','2개','wine','PÅLYCKE',8000], ['책상 독서등','조명','','reading','TERTIAL',24900],
+    ['액자','벽·수납','2개','frame','RÖDALM',5800], ['바름브릭스 조명','조명','','varmblixt','VARMBLIXT',79900],
+    ['라인 조명','조명','2개','line','KABBLEKA',30000], ['파도 조명','조명','','fado','FADO',24900],
+    ['팔걸이 트레이','거실','','armtray','KRAMPHULT',8900], ['냄비뚜껑 정리대','주방','','lid','VARIERA',7900],
+    ['볼록거울','벽·수납','','mirror','SVARTBJÖRK',39900], ['접시 2종','주방','','silversida','SILVERSIDA',10800],
+    ['꽃병','거실','','vase','PÅDRAG',3000]]},
   {h:'다이소', plain:true, list:[
     ['칫솔 거치대','욕실'], ['신발 정리대','현관'], ['전구','조명'], ['냄비 정리대','주방','2개'], ['뚜껑 정리대','주방'],
     ['팬 정리대','주방'], ['그릇 정리대','주방'], ['꼬꼬핀','벽·수납'], ['행거 고리','벽·수납']]},
@@ -163,6 +165,17 @@ $('buyList').innerHTML = BUY.map(s => '<section><h3>' + s.h + (s.note ? '<span c
   ? '<ul class="box labels">' + s.list.map(([n, z, q]) => '<li><b>' + n + (q ? ' <span class="num">' + q + '</span>' : '') + '</b><span class="meta">' + z + '</span></li>').join('') + '</ul>'
   : '<ul class="pgrid">' + s.list.map(([n, z, q, img, src]) => '<li class="box"><div class="pimg">' + pimg(img) + '</div>' +
     '<div class="pb"><b>' + n + (q ? ' <span class="num">' + q + '</span>' : '') + '</b><span class="meta">' + z + (src ? ' · ' + src : '') + '</span></div></li>').join('') + '</ul>') + '</section>').join('');
+
+const won = n => n.toLocaleString('ko-KR') + '원';
+const row = (n, v, c) => '<tr' + (c ? ' class="' + c + '"' : '') + '><td>' + n + '</td><td class="num">' + won(v) + '</td></tr>';
+let total = 0;
+$('priceTbl').innerHTML = '<table class="ptbl">' + BUY.filter(s => s.list.some(i => i[5])).map(s => {
+  const lines = [...s.list.filter(i => i[5]).map(i => [i[0] + (i[2] ? ' ×' + i[2].replace('개', '') : ''), i[5]]), ...(s.extra || [])];
+  const sum = lines.reduce((a, l) => a + l[1], 0); total += sum;
+  return '<tbody><tr class="grp"><td colspan="2">' + s.h + '</td></tr>' + lines.map(([n, v]) => row(n, v)).join('') + row('소계', sum, 'sub') + '</tbody>';
+}).join('') + '<tfoot>' + row('합계', total) + '</tfoot></table>' +
+  '<p class="meta">오늘의집은 쿠폰 적용 결제가, 이케아는 판매가 × 수량에 배송비·할인. 다이소·쿠팡·당근은 기록 없음</p>';
+$('priceSum').textContent = won(total);
 
 $('sellList').innerHTML = SELL.map(([a, b]) => '<li><s>' + a + '</s><span class="ar" aria-hidden="true">→</span><span class="' + (b ? 'to' : 'meta') + '">' + (b || '자리 비움') + '</span></li>').join('');
 

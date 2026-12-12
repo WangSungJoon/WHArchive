@@ -84,3 +84,19 @@ dialog.lb::backdrop{background:rgb(0 0 0 / .7)}
 .labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 16px;padding:4px 16px}
 .labels li{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:var(--t-label)}
 .labels b{font-weight:800}
+
+/* 가격 정리 — 펼침 */
+.price{margin-top:24px}
+.price>summary{cursor:pointer;min-height:44px;padding:0 16px;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}
+.price>summary::-webkit-details-marker{display:none}
+.price>summary::after{content:'펼치기';margin-left:auto;font-size:var(--t-meta);font-weight:600;color:var(--muted-fg)}
+.price[open]>summary::after{content:'접기'}
+.price[open]>summary{border-bottom:1.5px solid var(--line)}
+.price summary .num{font-size:var(--t-label);color:var(--accent)}
+.ptbl{width:100%;border-collapse:collapse;font-size:var(--t-label)}
+.ptbl td{padding:7px 16px;border-bottom:1px solid var(--line-soft)}
+.ptbl td+td{text-align:right;white-space:nowrap}
+.ptbl .grp td{background:var(--surface);font-weight:800;border-bottom:1.5px solid var(--line)}
+.ptbl .sub td{font-weight:800}
+.ptbl tfoot td{font-weight:800;color:var(--accent);border-top:1.5px solid var(--line);border-bottom:0}
+.price .meta{padding:10px 16px 14px;border-top:1px solid var(--line-soft)}
