@@ -334,7 +334,7 @@
     document.querySelectorAll('.view').forEach(s => s.hidden = s.dataset.v !== v);
     document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const car = cars.find(c => c.id === v);
-    document.title = car ? `${SHORT[v]} · 차량 선택 브리핑` : v === 'branch' ? '지점·전시 · 차량 선택 브리핑' : '차량 선택 브리핑';
+    document.title = car ? `${SHORT[v]} · 왕효카` : v === 'branch' ? '지점·전시 · 왕효카' : '왕효카';
     cur = v;
     window.scrollTo(0, pos[v] || 0);
   }

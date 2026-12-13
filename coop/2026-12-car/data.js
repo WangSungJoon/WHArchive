@@ -561,14 +561,14 @@ window.DATA = {
      "name": "어반 브라운 / 프로즌 그레이 투톤",
      "hex": "#C9CBCC",
      "trims": "시그니처 디자인 셀렉션 I·II 전용(II는 나파가죽)",
-     "img": "img/gv70/int-urban-brown-frozen-gray-two-tone.jpg"
+     "img": "img/gv70/int-urban-brown-frozen-gray-two-tone.jpg",
+     "adopted": true
     },
     {
      "name": "오션 웨이브 블루 / 하바나 브라운 투톤",
      "hex": "#7A4A2E",
      "trims": "시그니처 디자인 셀렉션 I·II 전용(II는 나파가죽)",
-     "img": "img/gv70/int-ocean-wave-blue-havana-brown-two-tone.jpg",
-     "adopted": true
+     "img": "img/gv70/int-ocean-wave-blue-havana-brown-two-tone.jpg"
     },
     {
      "name": "슬레이트 그레이 / 벨벳 버건디 투톤",
@@ -589,7 +589,7 @@ window.DATA = {
      "img": "img/gv70/int-obsidian-black-ultramarine-blue-two-tone.jpg"
     }
    ],
-   "colorRules": "내장은 두 가지 색을 묶은 투톤 조합(모노톤 1종 포함 7종)으로 선택. 기본(스탠다드 디자인)은 블랙, 블랙/베이지 2종. 브라운·그레이·블루·버건디 투톤은 시그니처 디자인 셀렉션(I 170만원 천연가죽·II 300만원 나파가죽) 선택 시. 세비야 레드·울트라마린 블루 투톤은 스포츠 패키지, 그래파이트 패키지는 블랙/울트라마린 블루만. 외장 스토르 그린·카프리 블루·마우나 레드는 현행 국내 2027 공식 색상 목록에 없음(해외 GV70 판매 색) — 주문 가능 여부 지점 확인 필요. 최종 채택: 비크 블랙 외장 + 오션 웨이브 블루/하바나 브라운 투톤 내장(시그니처 디자인 셀렉션 필요)",
+   "colorRules": "내장은 두 가지 색을 묶은 투톤 조합(모노톤 1종 포함 7종)으로 선택. 기본(스탠다드 디자인)은 블랙, 블랙/베이지 2종. 브라운·그레이·블루·버건디 투톤은 시그니처 디자인 셀렉션(I 170만원 천연가죽·II 300만원 나파가죽) 선택 시. 세비야 레드·울트라마린 블루 투톤은 스포츠 패키지, 그래파이트 패키지는 블랙/울트라마린 블루만. 외장 스토르 그린·카프리 블루·마우나 레드는 현행 국내 2027 공식 색상 목록에 없음(해외 GV70 판매 색) — 주문 가능 여부 지점 확인 필요. 최종 채택: 비크 블랙 외장 + 어반 브라운/프로즌 그레이 투톤 내장(시그니처 디자인 셀렉션 필요)",
    "gallery": [
     {
      "src": "img/gv70/gal-1.jpg",
