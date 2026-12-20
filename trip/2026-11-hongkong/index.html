@@ -76,7 +76,7 @@
   </section>
 
   <section>
-    <h2>숙소</h2>
+    <h2>숙소<img class="mi" src="../../img/m/scene_relax.webp" alt="" aria-hidden="true"></h2>
     <div class="card">
       <div style="font-weight:800;font-size:var(--t-section)">28 Des Voeux Road West, Sheung Wan</div>
       <div class="sub">셩완, 홍콩섬 · 3박 · 505,162원</div>
@@ -95,7 +95,7 @@
   </section>
 
   <section>
-    <h2>날씨 · 일별·시간별</h2>
+    <h2>날씨 · 일별·시간별<img class="mi" src="../../img/m/scene_umbrella.webp" alt="" aria-hidden="true"></h2>
     <div id="wx"></div>
     <p class="sub" id="wxNote"></p>
   </section>
@@ -115,7 +115,7 @@
   </section>
 
   <section>
-    <h2>구역별 식당 · 관광지</h2>
+    <h2>구역별 식당 · 관광지<img class="mi" src="../../img/m/woori_yummy.webp" alt="" aria-hidden="true"></h2>
     <div class="card" id="spots"></div>
   </section>
 
@@ -200,6 +200,7 @@
 <script>window.L || document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>');</script>
 <script>
 const $ = id => document.getElementById(id);
+const mi = n => n ? '<img class="mi" src="../../img/m/' + n + '.webp" alt="" aria-hidden="true">' : '';  // 우리·두리 감정·장면
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -457,7 +458,7 @@ const AREAS = [
 /* P4 쇼핑 — hkd: 원화 환산용 HK$ (범위는 'lo-hi') */
 const g = q => '<a class="link" target="_blank" rel="noopener" href="' + gmapQ(q) + '">지도</a>';
 const SHOP_INFO = [
-  {h:'반입 주의 — 사기 전에<img class="mi" src="../../img/m/woori_angry.webp" alt="" aria-hidden="true">', html:
+  {h:'반입 주의 — 사기 전에', mi:'woori_angry', html:
     '<dl class="kv">' +
     '<dt>한국 ✗</dt><dd>육포(비첸향 등)·햄·소시지, <b>이금기 XO소스(돼지 햄 함유)</b>, 돼지기름 페이스트리(노파병 등 — 원재료 豬油/lard 확인), 고기·노른자 월병, 생과일. 홍콩은 ASF 지역이라 돼지 성분 미신고 시 <b>과태료 최대 1,000만 원</b>(첫 적발 500만)</dd>' +
     '<dt>한국 △</dt><dd>계란·버터 든 공장 포장 쿠키(제니·기화)는 흔히 가져오지만 공식 면제 문구 없음 → 걱정되면 세관신고서 체크 후 검역대 확인 (인천 T1 검역 032-740-2671)</dd>' +
@@ -465,7 +466,7 @@ const SHOP_INFO = [
     '<dt>베트남</dt><dd>효진 · 밀봉 포장 식품 OK, 면세 1,000만 동 이하 · 고기·생과일 엄격 검역 → 육포·XO소스는 피하거나 신고 · <b>전자담배 전면 금지</b>(2025~)</dd>' +
     '<dt>기내 액체</dt><dd>부칠 짐 없음 → 용기당 100ml 초과(연유 캔·병 소스)는 사지 않기. 보안검색 뒤 공항 면세점 구매분만 예외</dd>' +
     '</dl>'},
-  {h:'어디서 몰아 살까', html:
+  {h:'어디서 몰아 살까', mi:'scene_budget', html:
     '<dl class="kv">' +
     '<dt>토 11:30</dt><dd><b>제니베이커리 셩완점</b> 15 Wing Wo St (10:00–19:00) ' + g('Jenny Bakery 15 Wing Wo Street Sheung Wan') + '<br>현금·위챗페이만 · 공항엔 없음 · 홍콩 매장은 2곳뿐, 비슷한 곰 캔 파는 노점은 가짜 → 사서 숙소에 두고 카우키로</dd>' +
     '<dt>일 오후</dt><dd>B안 동선과 겹침: 타이청 에그타르트 → G.O.D. 48 Hollywood Rd(~20:00) ' + g("G.O.D. 48 Hollywood Road") + ' → 쿠키스 콰르텟 + 돈키 100 Queen\'s Rd C(~21:00) ' + g("Cookies Quartet 100 Queen's Road Central") + ' → 기화 IFC L1(~20:00) ' + g('Kee Wah Bakery IFC Mall') + '</dd>' +
@@ -475,14 +476,14 @@ const SHOP_INFO = [
     '</dl>'}
 ];
 const SHOP = [
-  {h:'편의점', p:'세븐일레븐·서클K 어디서나 — 숙소 가는 길에. 가격은 대략', list:[
+  {h:'편의점', mi:'woori_happy', p:'세븐일레븐·서클K 어디서나 — 숙소 가는 길에. 가격은 대략', list:[
     {id:'bluegirl', t:'블루걸 맥주', d:'홍콩 국민 라거 · 캔 500ml · 숙소 야식용 (한국 반입은 술 2L 면세 한도 안에서)', price:'약 HK$15~20', hkd:'15-20'},
     {id:'calbee_hs', t:'칼비 핫앤스파이시 감자칩', d:'홍콩 한정 매운맛 · 작은 봉지 여러 개가 선물용으로 좋음', price:'약 HK$10~15', hkd:'10-15'},
     {id:'tomato_chip', t:'토마토 감자칩', d:'홍콩식 토마토맛 감자칩 · 칼비 등 브랜드 확인', price:'약 HK$10~15', hkd:'10-15'},
     {id:'vlt', t:'VLT 비타 레몬티', d:'維他檸檬茶 · 팩·캔 · 차갑게 바로 마시기', price:'약 HK$6~9', hkd:'6-9'},
     {id:'vita_milk', t:'비타 밀크티', d:'維他奶茶 · 홍콩식 밀크티 팩', price:'약 HK$6~9', hkd:'6-9'}
   ]},
-  {h:'쿠키·베이커리', p:'선물 1순위. 캔·상자째 기내 가방으로', list:[
+  {h:'쿠키·베이커리', mi:'woori_yummy', p:'선물 1순위. 캔·상자째 기내 가방으로', list:[
     {id:'jenny', t:'제니베이커리 4믹스 버터쿠키', d:'곰 그림 캔 · 셩완점 현금만 · 아주 잘 부서짐', price:'HK$80 / 96', hkd:'80-96'},
     {id:'kw_pine', t:'기화 파인애플케이크 (펑리수)', d:'6개 / 9개 · IFC·공항 · 상자라 운반 쉬움', price:'HK$85~108', hkd:'85-108'},
     {id:'kw_egg', t:'기화 에그롤', d:'400g 캔 · 매우 잘 부서짐', price:'HK$118~', hkd:'118'},
@@ -492,7 +493,7 @@ const SHOP = [
     {id:'taicheong', t:'타이청 에그타르트 (그 자리에서)', d:'35 Lyndhurst Terrace · 당일에 먹기', price:'HK$12', hkd:'12'},
     {id:'wingwah', t:'윙와 에그롤·노파병', d:'시내에서 못 사면 공항 출국장 안쪽 · 노파병은 돼지기름 여부 확인', price:'공항'}
   ]},
-  {h:'밀크티·식료품', p:'웰컴 같은 슈퍼마켓에서 한 번에', list:[
+  {h:'밀크티·식료품', mi:'doori_happy', p:'웰컴 같은 슈퍼마켓에서 한 번에', list:[
     {id:'lipton_yy', t:'립톤 홍콩식 원앙 밀크티 10포', d:'가볍고 안 부서짐', price:'HK$35.9', hkd:'35.9'},
     {id:'lipton_gold', t:'립톤 골드 밀크티 10포', d:'같은 매대', price:'2개 HK$45', hkd:'45'},
     {id:'bw', t:'블랙앤화이트 연유', d:'캔 385–410ml → 기내 반입 불가 (부칠 짐 없음) · 튜브형 소용량이면 OK', price:'HK$10~15', hkd:'10-15'},
@@ -501,7 +502,7 @@ const SHOP = [
     {id:'calbee', t:'가루비 熱浪 감자칩', d:'홍콩 한정 매운맛', price:'매장 확인'},
     {id:'xo', t:'이금기 XO소스 — 효진 베트남행만', d:'돼지 햄 함유 → 한국 반입 금지 수준 · 베트남도 소량·신고 · 병이라 기내 불가 가능성', price:'매장 확인'}
   ]},
-  {h:'약·생활용품', p:'왓슨스·매닝스 어디나 · 한국 의약품 면세 총 6개까지', list:[
+  {h:'약·생활용품', mi:'scene_comfort', p:'왓슨스·매닝스 어디나 · 한국 의약품 면세 총 6개까지', list:[
     {id:'tiger', t:'타이거밤 레드 30g', d:'고체 연고 · 기내 OK', price:'HK$49', hkd:'49'},
     {id:'tiger_neck', t:'타이거밤 목·어깨 럽 50g', d:'', price:'HK$44~45', hkd:'44-45'},
     {id:'tiger_cream', t:'타이거밤 크림형', d:'바르기 편한 근육용 크림 (Muscle Rub) · 튜브형', price:'매장 확인'},
@@ -510,7 +511,7 @@ const SHOP = [
     {id:'posumon', t:'보심안유 (保心安油)', d:'롤온 10ml·밤 · 매닝스', price:'매장 확인'},
     {id:'wongtoyick', t:'황도익 활락유 (黃道益)', d:'공항 약국에도', price:'매장 확인'}
   ]},
-  {h:'기념품', p:'', list:[
+  {h:'기념품', mi:'doori_love', p:'', list:[
     {id:'ilovehk', t:'알럽홍콩 티셔츠', d:'레이디스마켓·템플스트리트 노점 · 흥정 필수', price:'HK$20~', hkd:'20'},
     {id:'magnet', t:'냉장고 자석 (트램·스타페리)', d:'노점 · 셩완 캣스트리트', price:'HK$20~40', hkd:'20-40'},
     {id:'god', t:'G.O.D. 홍콩 디자인 잡화', d:'48 Hollywood Rd · 6 D\'Aguilar St (10–20시) · 공항 Gate 60 근처', price:'매장 확인'}
@@ -519,7 +520,7 @@ const SHOP = [
 
 /* P3 회화 — [한국어, 繁體, Jyutping, 한글 발음, English]. 발음은 성조 뺀 근사치 */
 const PHRASES = [
-  {h:'인사·기본', p:'唔該(음꼬이) 하나로 "고마워요·저기요·실례해요"가 다 됨', list:[
+  {h:'인사·기본', mi:'doori_happy', p:'唔該(음꼬이) 하나로 "고마워요·저기요·실례해요"가 다 됨', list:[
     ['안녕하세요','你好','nei5 hou2','네이 호우','Hello'],
     ['고마워요 · 저기요 · 실례합니다','唔該','m4 goi1','음 꼬이','Thanks / Excuse me'],
     ['정말 고마워요 (서비스)','唔該晒','m4 goi1 saai3','음꼬이 싸이','Thank you so much'],
@@ -529,7 +530,7 @@ const PHRASES = [
     ['네 / 아니요','係 / 唔係','hai6 / m4 hai6','하이 / 음 하이','Yes / No'],
     ['이해 못 했어요','我唔明','ngo5 m4 ming4','응오 음 밍','I don\'t understand']
   ]},
-  {h:'식당·차찬텡', p:'熱(잇)=뜨거운 · 凍(똥)=차가운. 작은 차찬텡은 현금·옥토퍼스만 받는 곳 있음', list:[
+  {h:'식당·차찬텡', mi:'woori_yummy', p:'熱(잇)=뜨거운 · 凍(똥)=차가운. 작은 차찬텡은 현금·옥토퍼스만 받는 곳 있음', list:[
     ['두 명이요 (손가락 두 개)','兩位','loeng5 wai2','렁 와이','Table for two'],
     ['메뉴판 주세요','唔該，餐牌','m4 goi1 caan1 paai2','음꼬이 찬파이','Menu, please'],
     ['영어 메뉴 있어요?','有冇英文餐牌？','jau5 mou5 jing1 man2 caan1 paai2','야우 모우 잉만 찬파이','English menu?'],
@@ -542,7 +543,7 @@ const PHRASES = [
     ['계산해 주세요','唔該埋單','m4 goi1 maai4 daan1','음꼬이 마이 딴','Bill, please'],
     ['카드 돼요?','可唔可以碌卡？','ho2 m4 ho2 ji5 luk1 kaat1','호 음 호 이 록 캇','Card OK?']
   ]},
-  {h:'딤섬 주문', p:'앉으면 "飲咩茶?(얌 메 차, 무슨 차?)" 질문 → 보이차/자스민차로 답. 주문서에 수량 적어 직원에게', list:[
+  {h:'딤섬 주문', mi:'doori_love', p:'앉으면 "飲咩茶?(얌 메 차, 무슨 차?)" 질문 → 보이차/자스민차로 답. 주문서에 수량 적어 직원에게', list:[
     ['새우 딤섬 (하가우)','蝦餃','haa1 gaau2','하 까우','Har gow'],
     ['시우마이','燒賣','siu1 maai2','씨우 마이','Siu mai'],
     ['차슈바오','叉燒包','caa1 siu1 baau1','차 씨우 빠우','Char siu bao'],
@@ -553,7 +554,7 @@ const PHRASES = [
     ['뜨거운 물 더 주세요','唔該加水','m4 goi1 gaa1 seoi2','음꼬이 까 쏘이','More hot water, please'],
     ['주문서 주세요','唔該，點心紙','m4 goi1 dim2 sam1 zi2','음꼬이 띰 쌈 찌','Order sheet, please']
   ]},
-  {h:'교통', p:'미니버스는 하차벨 없는 차가 많음 → 내리기 전 크게 "有落!"', list:[
+  {h:'교통', mi:'woori_confident', p:'미니버스는 하차벨 없는 차가 많음 → 내리기 전 크게 "有落!"', list:[
     ['지하철역 어디예요?','港鐵站喺邊度？','gong2 tit3 zaam6 hai2 bin1 dou6','꽁팃 짬 하이 삔또우','Where is the MTR?'],
     ['이 역 맞아요?','係咪呢個站？','hai6 mai6 ni1 go3 zaam6','하이 마이 니 꼬 짬','Is it this stop?'],
     ['(미니버스·택시) 내릴게요!','唔該，有落！','m4 goi1 jau5 lok6','음꼬이 야우 록','Stop, please!'],
@@ -562,7 +563,7 @@ const PHRASES = [
     ['얼마나 걸려요?','要幾耐？','jiu3 gei2 noi6','이우 께이 노이','How long?'],
     ['옥토퍼스 100달러 충전해 주세요','唔該增值一百蚊','m4 goi1 zang1 zik6 jat1 baak3 man1','음꼬이 짱찍 얏 빡 만','Top up $100, please']
   ]},
-  {h:'쇼핑·흥정', p:'흥정은 레이디스마켓·템플스트리트 같은 노점에서만. 몰·백화점은 정가', list:[
+  {h:'쇼핑·흥정', mi:'doori_laughing', p:'흥정은 레이디스마켓·템플스트리트 같은 노점에서만. 몰·백화점은 정가', list:[
     ['얼마예요?','幾多錢呀？','gei2 do1 cin2 aa3','께이 또 친 아','How much?'],
     ['너무 비싸요','太貴喇','taai3 gwai3 laa3','타이 꽈이 라','Too expensive'],
     ['좀 깎아 주세요','平啲啦','peng4 di1 laa1','펭 디 라','Cheaper, please?'],
@@ -571,13 +572,13 @@ const PHRASES = [
     ['그냥 구경하는 거예요','我睇吓先','ngo5 tai2 haa5 sin1','응오 타이 하 씬','Just looking'],
     ['괜찮아요 (거절)','唔使喇，唔該','m4 sai2 laa3 m4 goi1','음 싸이 라, 음꼬이','No, thanks']
   ]},
-  {h:'숙소', p:'호텔은 영어가 더 빠름 — 영어 문장을 그대로 말해도 OK', list:[
+  {h:'숙소', mi:'woori_sleepy', p:'호텔은 영어가 더 빠름 — 영어 문장을 그대로 말해도 OK', list:[
     ['체크아웃 몇 시예요?','幾點退房？','gei2 dim2 teoi3 fong2','께이 띰 퇴이 퐁','What time is check-out?'],
     ['짐 맡겨도 돼요?','可唔可以寄存行李？','ho2 m4 ho2 ji5 gei3 cyun4 hang4 lei5','호 음 호 이 께이췬 항레이','Can I store my luggage?'],
     ['와이파이 비밀번호가 뭐예요?','Wi-Fi 密碼係乜嘢？','mat6 maa5 hai6 mat1 je5','와이파이 맛마 하이 맛예','Wi-Fi password?'],
     ['수건 더 주세요','唔該俾多條毛巾','m4 goi1 bei2 do1 tiu4 mou4 gan1','음꼬이 뻬이 또 티우 모우깐','One more towel, please']
   ]},
-  {h:'길 묻기', p:'지도 앱 화면을 같이 보여주면 가장 확실. 화장실은 쇼핑몰이 무난', list:[
+  {h:'길 묻기', mi:'woori_pondering', p:'지도 앱 화면을 같이 보여주면 가장 확실. 화장실은 쇼핑몰이 무난', list:[
     ['저기요, 좀 도와주실래요?','唔該，可唔可以幫我？','m4 goi1 ho2 m4 ho2 ji5 bong1 ngo5','음꼬이 호 음 호 이 뽕 응오','Excuse me, can you help me?'],
     ['여기 어디예요? (지도 가리키며)','呢度喺邊度？','ni1 dou6 hai2 bin1 dou6','니또우 하이 삔또우','Where is this?'],
     ['화장실 어디예요?','洗手間喺邊度？','sai2 sau2 gaan1 hai2 bin1 dou6','싸이싸우깐 하이 삔또우','Where is the toilet?'],
@@ -586,7 +587,7 @@ const PHRASES = [
     ['멀어요?','遠唔遠？','jyun5 m4 jyun5','윈 음 윈','Is it far?'],
     ['걸어갈 수 있어요?','行路去得唔得？','haang4 lou6 heoi3 dak1 m4 dak1','항로우 회이 딱 음 딱','Can I walk there?']
   ]},
-  {h:'긴급', p:'경찰·소방·구급 모두 999 (영어 가능). 알레르기는 종이·화면으로 보여주는 게 가장 확실', list:[
+  {h:'긴급', mi:'doori_flustered', p:'경찰·소방·구급 모두 999 (영어 가능). 알레르기는 종이·화면으로 보여주는 게 가장 확실', list:[
     ['살려주세요!','救命呀！','gau3 meng6 aa3','까우 멩 아','Help!'],
     ['경찰 불러 주세요','報警！','bou3 ging2','뽀우 껭','Call the police!'],
     ['구급차 불러 주세요','叫白車！','giu3 baak6 ce1','끼우 빡 체','Call an ambulance!'],
@@ -868,7 +869,7 @@ plan(DAYS, {page:'p2', map:'map', mapSec:'mapSec', tabs:'tabs', days:'days', etc
     $('phJump').appendChild(j);
     const sec = document.createElement('section');
     sec.id = 'ph' + gi;
-    sec.innerHTML = '<h2>' + g.h + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="card"></div>';
+    sec.innerHTML = '<h2>' + g.h + mi(g.mi) + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="card"></div>';
     const card = sec.querySelector('.card');
     g.list.forEach(([ko, zh, yp, kr, en]) => {
       const b = document.createElement('button');
@@ -885,7 +886,7 @@ plan(DAYS, {page:'p2', map:'map', mapSec:'mapSec', tabs:'tabs', days:'days', etc
     $('phrases').appendChild(sec);
   });
   const tips = document.createElement('section');
-  tips.innerHTML = '<h2>알아두면 좋은 에티켓</h2><div class="card"><dl class="kv">' +
+  tips.innerHTML = '<h2>알아두면 좋은 에티켓' + mi('scene_bow') + '</h2><div class="card"><dl class="kv">' +
     PHRASE_TIPS.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></div>';
   $('phrases').appendChild(tips);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -904,7 +905,7 @@ function renderShopPrices(){
 (function(){
   SHOP.forEach(g => {
     const sec = document.createElement('section');
-    sec.innerHTML = '<h2>' + g.h + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="sgrid"></div>';
+    sec.innerHTML = '<h2>' + g.h + mi(g.mi) + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="sgrid"></div>';
     const grid = sec.querySelector('.sgrid');
     g.list.forEach(i => {
       const c = document.createElement('div');
@@ -918,7 +919,7 @@ function renderShopPrices(){
   });
   SHOP_INFO.forEach(c => {
     const sec = document.createElement('section');
-    sec.innerHTML = '<h2>' + c.h + '</h2><div class="card">' + c.html + '</div>';
+    sec.innerHTML = '<h2>' + c.h + mi(c.mi) + '</h2><div class="card">' + c.html + '</div>';
     $('shop').appendChild(sec);
   });
   renderShopPrices();

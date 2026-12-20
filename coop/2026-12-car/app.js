@@ -246,7 +246,7 @@
           <div class="btns"><a class="btn" href="#branch">지점 정보</a></div></div>
       </div>
 
-      ${c.gallery?.length ? `<div><h2>사진</h2><div class="gallery">${c.gallery.map(g => `<button type="button" data-src="${esc(g.src)}" data-cap="${esc(c.name + ' · ' + (g.caption || ''))}"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"></button>`).join('')}</div></div>` : ''}
+      ${c.gallery?.length ? `<div><h2>사진${mi('woori_love')}</h2><div class="gallery">${c.gallery.map(g => `<button type="button" data-src="${esc(g.src)}" data-cap="${esc(c.name + ' · ' + (g.caption || ''))}"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"></button>`).join('')}</div></div>` : ''}
 
       <details class="box"><summary>자세히 — 트림 설명 · 옵션 · 기준</summary><div class="inner">
         <div><h4>트림 설명</h4><ul class="bul">${(c.trims || []).map(t => `<li><b>${esc(t.name)}</b> ${esc(t.note)}</li>`).join('')}</ul></div>

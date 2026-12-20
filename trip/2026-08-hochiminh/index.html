@@ -70,7 +70,7 @@
   </section>
 
   <section>
-    <h2>숙소</h2>
+    <h2>숙소<img class="mi" src="../../img/m/scene_relax.webp" alt="" aria-hidden="true"></h2>
     <div class="grid2">
       <div class="card">
         <div style="font-weight:800;font-size:var(--t-section)">효진이네 집 · Q2 Thảo Điền</div>
@@ -96,7 +96,7 @@
   </section>
 
   <section>
-    <h2>날씨 · 일별·시간별 (실제 기록)</h2>
+    <h2>날씨 · 일별·시간별 (실제 기록)<img class="mi" src="../../img/m/scene_umbrella.webp" alt="" aria-hidden="true"></h2>
     <div id="wx"></div>
     <p class="sub" id="wxNote"></p>
   </section>
@@ -116,7 +116,7 @@
   </section>
 
   <section>
-    <h2>구역별 식당 · 관광지</h2>
+    <h2>구역별 식당 · 관광지<img class="mi" src="../../img/m/woori_yummy.webp" alt="" aria-hidden="true"></h2>
     <div class="card" id="spots"></div>
   </section>
 
@@ -201,6 +201,7 @@
 <script>window.L || document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>');</script>
 <script>
 const $ = id => document.getElementById(id);
+const mi = n => n ? '<img class="mi" src="../../img/m/' + n + '.webp" alt="" aria-hidden="true">' : '';  // 우리·두리 감정·장면
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -354,7 +355,7 @@ const AREAS = [
 /* P4 쇼핑 — vnd: 원화 환산용 ₫ (범위는 'lo-hi') */
 const g = q => '<a class="link" target="_blank" rel="noopener" href="' + gmapQ(q) + '">지도</a>';
 const SHOP_INFO = [
-  {h:'반입 주의 — 사기 전에<img class="mi" src="../../img/m/woori_angry.webp" alt="" aria-hidden="true">', html:
+  {h:'반입 주의 — 사기 전에', mi:'woori_angry', html:
     '<dl class="kv">' +
     '<dt>한국 ✗</dt><dd><b>생과일(망고·두리안 등)</b>·육류·육포·햄 — 검역 불가. 말린 과일·과일칩은 가공품이라 OK</dd>' +
     '<dt>한국 면세</dt><dd>1인 US$800 · 술 2L·US$400 이하 · 담배 1보루</dd>' +
@@ -362,7 +363,7 @@ const SHOP_INFO = [
     '<dt>베트남 출국</dt><dd>전자담배 전면 금지 (2025~) · 현금 US$5,000 넘으면 신고</dd>' +
     '<dt>기내 액체</dt><dd>100ml 초과 소스·술은 부치는 짐으로</dd>' +
     '</dl>'},
-  {h:'어디서 몰아 살까', html:
+  {h:'어디서 몰아 살까', mi:'scene_budget', html:
     '<dl class="kv">' +
     '<dt>타오디엔</dt><dd><b>Annam Gourmet</b> ' + g('Annam Gourmet Thao Dien') + ' — 포장 예쁜 커피·초콜릿 선물</dd>' +
     '<dt>마트</dt><dd>롯데마트·Co.opmart·윈마트 — G7 커피·말린 과일·캐슈넛은 마트가 제일 쌈 ' + g('Co.opmart Ho Chi Minh') + '</dd>' +
@@ -371,27 +372,27 @@ const SHOP_INFO = [
     '</dl>'}
 ];
 const SHOP = [
-  {h:'커피', p:'베트남 선물 1순위 · 마트가 제일 쌈', list:[
+  {h:'커피', mi:'woori_affection', p:'베트남 선물 1순위 · 마트가 제일 쌈', list:[
     {id:'g7', t:'G7 3in1 커피', d:'베트남 국민 믹스커피 · 18포·50포 · 가볍고 안 깨짐', price:'약 60,000₫~', vnd:'60000'},
     {id:'legend', t:'쭝응우옌 레전드 (Trung Nguyên Legend)', d:'인스턴트 · 원두 · 고급 선물용', price:'약 100,000₫~', vnd:'100000'},
     {id:'congcaphe', t:'콩카페 코코넛 커피 (Cộng Cà Phê)', d:'매장에서 마시고 인스턴트 팩 사기', price:'약 60,000₫~', vnd:'60000'},
     {id:'phin', t:'핀 (Phin) 커피 필터', d:'베트남식 드립 필터 · 스테인리스', price:'약 30,000–60,000₫', vnd:'30000-60000'}
   ]},
-  {h:'간식', p:'말린 과일·견과는 가공품이라 한국 반입 OK', list:[
+  {h:'간식', mi:'woori_yummy', p:'말린 과일·견과는 가공품이라 한국 반입 OK', list:[
     {id:'cashew', t:'캐슈넛 (껍질째 볶은 것)', d:'500g 단위 · 마트·시장 · 진공 포장', price:'약 200,000–300,000₫', vnd:'200000-300000'},
     {id:'vinamit', t:'비나밋 과일칩 (Vinamit)', d:'잭프룻·믹스 과일칩 · 바삭', price:'약 50,000₫~', vnd:'50000'},
     {id:'mango', t:'말린 망고', d:'쫀득한 반건조 · 마트', price:'약 60,000–100,000₫', vnd:'60000-100000'},
     {id:'coconut', t:'코코넛 캔디 (벤째)', d:'카라멜 같은 쫀득 캔디', price:'약 30,000₫~', vnd:'30000'}
   ]},
-  {h:'편의점·마트', p:'숙소·리조트 야식용', list:[
+  {h:'편의점·마트', mi:'doori_happy', p:'숙소·리조트 야식용', list:[
     {id:'saigon', t:'사이공 스페셜 · 333 맥주', d:'베트남 대표 라거 · 캔', price:'약 15,000–20,000₫', vnd:'15000-20000'},
     {id:'banhmi', t:'반미', d:'길거리·편의점 · 아침 대용', price:'약 20,000–40,000₫', vnd:'20000-40000'}
   ]},
-  {h:'약·생활용품', p:'약국(Pharmacity·Long Châu) 어디나', list:[
+  {h:'약·생활용품', mi:'scene_comfort', p:'약국(Pharmacity·Long Châu) 어디나', list:[
     {id:'golden', t:'금성 연고 (Cao Sao Vàng)', d:'작은 동그란 틴 · 근육통·벌레 물림', price:'약 10,000₫~', vnd:'10000'},
     {id:'daugio', t:'그린 오일 (Dầu Gió Xanh)', d:'두통·멀미에 바르는 오일 · 롤온', price:'약 20,000₫~', vnd:'20000'}
   ]},
-  {h:'기념품', p:'', list:[
+  {h:'기념품', mi:'doori_love', p:'', list:[
     {id:'rattan', t:'라탄백', d:'벤탄시장 · 흥정 필수', price:'약 150,000₫~', vnd:'150000'},
     {id:'magnet', t:'냉장고 자석', d:'시장·기념품 가게', price:'약 20,000–50,000₫', vnd:'20000-50000'}
   ]}
@@ -399,7 +400,7 @@ const SHOP = [
 
 /* P3 회화 — [한국어, 베트남어, (예비), 한글 발음, English]. 발음은 성조 뺀 근사치 */
 const PHRASES = [
-  {h:'인사·기본', p:'남부(호찌민) 발음 기준 · 웃으면서 말하면 성조가 좀 틀려도 통함', list:[
+  {h:'인사·기본', mi:'doori_happy', p:'남부(호찌민) 발음 기준 · 웃으면서 말하면 성조가 좀 틀려도 통함', list:[
     ['안녕하세요','Xin chào','','씬 짜오','Hello'],
     ['고마워요','Cảm ơn','','깜 언','Thank you'],
     ['정말 고마워요','Cảm ơn nhiều','','깜 언 니에우','Thank you so much'],
@@ -408,7 +409,7 @@ const PHRASES = [
     ['괜찮아요','Không sao','','콩 싸오','It\'s OK'],
     ['이해 못 했어요','Tôi không hiểu','','또이 콩 히에우','I don\'t understand']
   ]},
-  {h:'식당', p:'저기요 = Em ơi (엠 어이) — 직원 부를 때 가장 많이 씀', list:[
+  {h:'식당', mi:'woori_yummy', p:'저기요 = Em ơi (엠 어이) — 직원 부를 때 가장 많이 씀', list:[
     ['저기요 (직원 부를 때)','Em ơi!','','엠 어이','Excuse me!'],
     ['두 명이요','Hai người','','하이 응어이','Table for two'],
     ['메뉴판 주세요','Cho tôi xem thực đơn','','쪼 또이 쌤 특 던','Menu, please'],
@@ -420,7 +421,7 @@ const PHRASES = [
     ['계산해 주세요','Tính tiền','','띤 띠엔','Bill, please'],
     ['카드 돼요?','Trả thẻ được không?','','짜 테 드억 콩','Card OK?']
   ]},
-  {h:'해산물 주문', p:'수조에서 고르고 kg당 가격 확인 → 요리법 선택. 무게 다는 걸 같이 보기', list:[
+  {h:'해산물 주문', mi:'doori_love', p:'수조에서 고르고 kg당 가격 확인 → 요리법 선택. 무게 다는 걸 같이 보기', list:[
     ['1kg에 얼마예요?','Bao nhiêu một ký?','','바오 니에우 못 끼','How much per kg?'],
     ['랍스타','Tôm hùm','','똠 훔','Lobster'],
     ['새우','Tôm','','똠','Shrimp'],
@@ -430,21 +431,21 @@ const PHRASES = [
     ['버터 갈릭으로','Bơ tỏi','','버 또이','Butter garlic'],
     ['이 정도면 돼요','Vậy đủ rồi','','버이 두 조이','That\'s enough']
   ]},
-  {h:'교통·Grab', p:'Grab은 목적지·요금이 앱에 찍혀서 말할 일이 거의 없음', list:[
+  {h:'교통·Grab', mi:'woori_confident', p:'Grab은 목적지·요금이 앱에 찍혀서 말할 일이 거의 없음', list:[
     ['여기로 가 주세요 (화면 보여주며)','Cho tôi đến đây','','쪼 또이 덴 더이','Please go here'],
     ['여기서 세워 주세요','Dừng ở đây','','증 어 더이','Stop here'],
     ['천천히 가 주세요','Chạy chậm thôi','','짜이 쩜 토이','Slow down, please'],
     ['얼마나 걸려요?','Mất bao lâu?','','멋 바오 러우','How long?'],
     ['공항','Sân bay','','썬 바이','Airport']
   ]},
-  {h:'쇼핑·흥정', p:'흥정은 시장에서만. 마트·리조트는 정가', list:[
+  {h:'쇼핑·흥정', mi:'doori_laughing', p:'흥정은 시장에서만. 마트·리조트는 정가', list:[
     ['얼마예요?','Bao nhiêu tiền?','','바오 니에우 띠엔','How much?'],
     ['너무 비싸요','Đắt quá','','닷 꽈','Too expensive'],
     ['깎아 주세요','Bớt đi','','벗 디','Cheaper, please'],
     ['이걸로 할게요','Lấy cái này','','러이 까이 나이','I\'ll take it'],
     ['그냥 구경하는 거예요','Tôi chỉ xem thôi','','또이 찌 쌤 토이','Just looking']
   ]},
-  {h:'리조트·마사지', p:'리조트는 영어로 충분. 마사지 강도는 미리 말하기', list:[
+  {h:'리조트·마사지', mi:'doori_thankful', p:'리조트는 영어로 충분. 마사지 강도는 미리 말하기', list:[
     ['체크인 할게요','Tôi muốn nhận phòng','','또이 무온 년 퐁','Check in, please'],
     ['수건 더 주세요','Cho thêm khăn','','쪼 템 칸','More towels, please'],
     ['세게 해 주세요','Mạnh hơn','','마인 헌','Stronger, please'],
@@ -452,7 +453,7 @@ const PHRASES = [
     ['아파요','Đau','','다우','It hurts'],
     ['좋아요','Tốt lắm','','똣 람','Very good']
   ]},
-  {h:'긴급', p:'경찰 113 · 소방 114 · 구급 115', list:[
+  {h:'긴급', mi:'doori_flustered', p:'경찰 113 · 소방 114 · 구급 115', list:[
     ['살려주세요!','Cứu tôi với!','','끄우 또이 버이','Help!'],
     ['경찰 불러 주세요','Gọi công an!','','고이 꽁 안','Call the police!'],
     ['병원','Bệnh viện','','벤 비엔','Hospital'],
@@ -728,7 +729,7 @@ plan(DAYS, {page:'p2', map:'map', mapSec:'mapSec', tabs:'tabs', days:'days', etc
     $('phJump').appendChild(j);
     const sec = document.createElement('section');
     sec.id = 'ph' + gi;
-    sec.innerHTML = '<h2>' + g.h + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="card"></div>';
+    sec.innerHTML = '<h2>' + g.h + mi(g.mi) + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="card"></div>';
     const card = sec.querySelector('.card');
     g.list.forEach(([ko, zh, yp, kr, en]) => {
       const b = document.createElement('button');
@@ -745,7 +746,7 @@ plan(DAYS, {page:'p2', map:'map', mapSec:'mapSec', tabs:'tabs', days:'days', etc
     $('phrases').appendChild(sec);
   });
   const tips = document.createElement('section');
-  tips.innerHTML = '<h2>알아두면 좋은 에티켓</h2><div class="card"><dl class="kv">' +
+  tips.innerHTML = '<h2>알아두면 좋은 에티켓' + mi('scene_bow') + '</h2><div class="card"><dl class="kv">' +
     PHRASE_TIPS.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></div>';
   $('phrases').appendChild(tips);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -764,7 +765,7 @@ function renderShopPrices(){
 (function(){
   SHOP.forEach(g => {
     const sec = document.createElement('section');
-    sec.innerHTML = '<h2>' + g.h + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="sgrid"></div>';
+    sec.innerHTML = '<h2>' + g.h + mi(g.mi) + '</h2>' + (g.p ? '<p class="lead">' + g.p + '</p>' : '') + '<div class="sgrid"></div>';
     const grid = sec.querySelector('.sgrid');
     g.list.forEach(i => {
       const c = document.createElement('div');
@@ -778,7 +779,7 @@ function renderShopPrices(){
   });
   SHOP_INFO.forEach(c => {
     const sec = document.createElement('section');
-    sec.innerHTML = '<h2>' + c.h + '</h2><div class="card">' + c.html + '</div>';
+    sec.innerHTML = '<h2>' + c.h + mi(c.mi) + '</h2><div class="card">' + c.html + '</div>';
     $('shop').appendChild(sec);
   });
   renderShopPrices();

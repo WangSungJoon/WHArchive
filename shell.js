@@ -5,8 +5,8 @@
    ITEMS.title = 카드 오른쪽 큰 글씨(도시·대상), country = 그 아래 작은 글씨(나라, 없으면 생략) */
 const WH = (() => {
   const CATS = [
-    {id:'trip', label:'여행'},
-    {id:'coop', label:'협력'}   // Cooperation — 차·집처럼 함께 고르고 회의해서 정한 것
+    {id:'trip', label:'여행', mi:'scene_honeymoon'},
+    {id:'coop', label:'협력', mi:'scene_compatibility'}   // Cooperation — 차·집처럼 함께 고르고 회의해서 정한 것
   ];
   const ITEMS = [  // 정렬은 자동: 날짜 최신 위(날짜 없으면 맨 위, 연도만 있으면 그해 맨 위) · path 없으면 '준비 중' 카드
     {cat:'trip', label:'신혼여행',               title:'이탈리아',                   date:'2027'},
