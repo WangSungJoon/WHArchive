@@ -131,7 +131,7 @@ L3 페이지 안 탭    하단 탭(.nav)                  모든 기록 페이�
 ## 5. 우리·두리 (마스코트)
 
 - **우리 `woori_*`**(턱시도)와 **두리 `doori_*`**(리본·니트, 장면에서는 드레스)는 그 자체로 존재하는 캐릭터다. 특정 사람을 나타내지 않는다.
-- 파일은 루트 `img/m/`에 있다. 지금 있는 파일만 쓰고, 새 이미지를 임의로 만들지 않는다.
+- 파일은 루트 `img/wd/`에 있다. 지금 있는 파일만 쓰고, 새 이미지를 임의로 만들지 않는다.
   - 원본은 `~/Documents/loadofmarriage/wooridoori/`(감정 `woori|doori/emotion/png/`, 장면 `together/scene/png/`, 320px 투명 PNG)이다. 감정은 144px, 장면은 192px webp로 바꿔 넣는다(`cwebp -q 82 -alpha_q 90 -resize`).
   - 감정 `<woori|doori>_<감정>.webp` — 우리·두리 모두 같은 16종: happy, love, affection, confident, laughing, celebrating, yummy, touched, sad, hurt, angry, flustered, shy, pondering, sleepy, thankful
   - 장면 `scene_<장면>.webp` — 둘이 함께 나오는 16종: proposal(청혼), kiss, puzzle(하트 퍼즐), sulking(삐짐), calendar(달력 가리키기), budget(계산기·영수증), comfort(위로), march(꽃잎 속 행진), honeymoon(선글라스·캐리어), fortune(수정구), compatibility(궁합 98%), whisper(귓속말), forever(노부부), umbrella(우산), relax(소파 낮잠), bow(인사)

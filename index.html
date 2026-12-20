@@ -32,7 +32,7 @@
 </main>
 <script>
   document.getElementById('cats').innerHTML = WH.CATS.map(c =>
-    '<section id="' + c.id + '"><h2>' + WH.esc(c.label) + (c.mi ? '<img class="mi" src="img/m/' + c.mi + '.webp" alt="" aria-hidden="true">' : '') + '</h2>' +
+    '<section id="' + c.id + '"><h2>' + WH.esc(c.label) + (c.mi ? '<img class="mi" src="img/wd/' + c.mi + '.webp" alt="" aria-hidden="true">' : '') + '</h2>' +
     '<div class="wh-list">' + WH.list(c.id) + '</div></section>').join('');
 </script>
 </body>

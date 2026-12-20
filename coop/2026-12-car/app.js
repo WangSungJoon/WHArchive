@@ -6,7 +6,7 @@
   const C = D.common || {};
   const SHORT = {santafe: '싼타페 HEV', gv70: 'GV70'};
   const $ = id => document.getElementById(id);
-  const mi = n => `<img class="mi" src="../../img/m/${n}.webp" alt="" aria-hidden="true">`; // 우리·두리 감정 이미지
+  const mi = n => `<img class="mi" src="../../img/wd/${n}.webp" alt="" aria-hidden="true">`; // 우리·두리 감정 이미지
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const won = n => n == null ? '–' : Math.round(n).toLocaleString('ko-KR') + '원';
   const man = n => n == null ? '–' : n.toLocaleString('ko-KR') + '만원';
