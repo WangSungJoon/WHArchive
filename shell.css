@@ -75,3 +75,9 @@ a.wh-item:active{--d:0px}
 .nav .btn:focus-visible{--d:0px;background:var(--surface);outline:none}
 .nav .btn:is([aria-selected="true"],[aria-current="page"]){--d:0px;background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .nav .btn:is([aria-selected="true"],[aria-current="page"]) b{color:var(--bg)}
+
+/* ── 제목 레이블 — h2에 우리·두리 이미지가 있으면 주홍 네모 대신 제목 앞(좌상단)에, 글자와 8px 띄워서 ── */
+h2:has(>.mi){column-gap:8px}
+h2:has(>.mi)::before{display:none}
+h2>img.mi{order:-1;width:44px;height:44px;margin:-16px 0 -4px -6px;align-self:center}
+h3>img.mi{order:-1;margin:-12px 0 -4px -6px}  /* 상자 제목(h3)도 같은 자리 */
