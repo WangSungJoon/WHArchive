@@ -86,7 +86,7 @@
       </div></a>`).join('')}</div>
 
     <div>
-      <h2>한눈에 비교${mi('woori_thinking')}</h2>
+      <h2>한눈에 비교${mi('woori_pondering')}</h2>
       ${fuelBar()}
       <table class="cmp num">
         <thead><tr><th></th>${cars.map(c => `<th scope="col" style="${carVar(c)}"><a href="#${c.id}"><i class="dot"></i>${SHORT[c.id]}</a></th>`).join('')}</tr></thead>
@@ -107,7 +107,7 @@
     </div>
 
     <div>
-      <h2>색상 계열 비교${mi('doori_happy')}</h2>
+      <h2>색상 계열 비교${mi('doori_affection')}</h2>
       <div class="seg" id="crossMode" role="group" aria-label="외장·내장">
         <button type="button" data-mode="ext" aria-pressed="true">외장</button>
         <button type="button" data-mode="int" aria-pressed="false">내장</button>
@@ -214,12 +214,12 @@
         </div>
       </div>
 
-      ${(({ext, int}) => ext || int ? `<div class="box pad pick"><h3>최종 채택${mi('woori_happy')}</h3><div class="pick-row">${[['외장', ext], ['내장', int]].filter(([, x]) => x).map(([k, x]) => `<figure>
+      ${(({ext, int}) => ext || int ? `<div class="box pad pick"><h3>최종 채택${mi('woori_celebrating')}</h3><div class="pick-row">${[['외장', ext], ['내장', int]].filter(([, x]) => x).map(([k, x]) => `<figure>
         <button type="button" data-src="${esc(x.img)}" data-cap="${esc(`${c.name} · ${k} ${x.name}`)}"><img src="${esc(x.img)}" alt="${esc(`${c.name} ${k} ${x.name}`)}"></button>
         <figcaption><span class="meta">${k}</span><b>${esc(x.name)}</b></figcaption></figure>`).join('')}</div></div>` : '')(pickOf(c))}
 
       ${c.interiorColors?.length ? `<div>
-        <h2>내장 색상${mi('woori_thinking')}</h2>
+        <h2>내장 색상${mi('woori_pondering')}</h2>
         <div class="ints">${c.interiorColors.map(x => `<figure class="int${x.adopted ? ' adopted' : ''}">
           ${x.img ? `<button type="button" data-src="${esc(x.img)}" data-cap="${esc(c.name + ' · 내장 ' + x.name)}"><img src="${esc(x.img)}" alt="${esc(c.name + ' 내장 ' + x.name)}" loading="lazy"></button>` : `<div class="ph" style="background:${esc(x.hex || 'var(--surface)')}"></div>`}
           <figcaption><b>${esc(x.name)}${x.adopted ? ' ' + ADOPT : ''}</b>${x.trims ? `<span class="meta">${esc(x.trims)}</span>` : ''}</figcaption>
@@ -232,7 +232,7 @@
       </div>
 
       <div>
-        <h2>트림별 가격 <small>${esc(b.priceBasis || '')}</small>${mi('doori_thinking')}</h2>
+        <h2>트림별 가격 <small>${esc(b.priceBasis || '')}</small>${mi('scene_budget')}</h2>
         <table class="trims num">
           <thead><tr><th>트림</th><th>가격</th><th>연비</th></tr></thead>
           <tbody>${(c.trims || []).map(t => `<tr><td><b>${esc(t.name)}</b>${t.desc ? `<span class="tdesc">${esc(t.desc)}</span>` : ''}</td><td>${man(t.price)}</td><td>${t.efficiency ? t.efficiency.toFixed(1) : '–'}</td></tr>`).join('')}</tbody>
@@ -294,7 +294,7 @@
   /* ── 지점 ── */
   $('v-branch').innerHTML = `
     <div>
-      <h2>마곡 · 영등포 · 종로 <small>${C.displayCheckedAt ? `전시 현황 ${esc(C.displayCheckedAt)} 기준 · 수시 변동` : ''}</small>${mi('woori_neutral')}</h2>
+      <h2>마곡 · 영등포 · 종로 <small>${C.displayCheckedAt ? `전시 현황 ${esc(C.displayCheckedAt)} 기준 · 수시 변동` : ''}</small>${mi('scene_calendar')}</h2>
       <div class="g3">${(C.branches || []).map(b => `<article class="box pad branch">
         <h3>${esc(b.name)} <span class="tag">${esc(b.type)}</span></h3>
         <div class="addr">${esc(b.address)}</div>
@@ -310,7 +310,7 @@
     </div>
 
     ${C.genesisShowrooms?.length ? `<div>
-      <h2>GV70 실물 — 제네시스 전시장${mi('doori_neutral')}</h2>
+      <h2>GV70 실물 — 제네시스 전시장${mi('doori_love')}</h2>
       ${C.genesisSalesNote ? `<p class="meta" style="margin:-4px 0 10px">${esc(C.genesisSalesNote)}</p>` : ''}
       <div class="g3">${C.genesisShowrooms.map(g => `<article class="box pad">
         <h3>${esc(g.name)}</h3><div class="addr">${esc(g.address)}</div>${g.display ? `<p class="meta" style="margin-top:6px">${esc(g.display)}</p>` : ''}
@@ -318,7 +318,7 @@
     </div>` : ''}
 
     <div class="box pad">
-      <h3>전시차·시승 직접 확인${mi('woori_greeting')}</h3>
+      <h3>전시차·시승 직접 확인${mi('woori_confident')}</h3>
       ${C0.howTo?.length ? `<ol class="steps">${C0.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p>${esc(C.howToCheckDisplay)}</p>`}
     </div>`;
 

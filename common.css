@@ -107,8 +107,7 @@
   .mi.h{width:48px;height:48px;margin-left:auto}
   .hero h1{display:flex;align-items:center;gap:8px}
   .duo{display:flex;margin-left:auto}
-  .duo img{width:64px;height:64px}
-  .duo img + img{margin-left:-14px}
+  .duo img{width:80px;height:80px}
   .flight{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1.5px solid var(--line-soft)}
   .flight:first-of-type{border-top:0}
   .f-route{font-weight:800}
