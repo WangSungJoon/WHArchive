@@ -68,7 +68,7 @@
         <div class="sub">타오디엔 (구 2군) · 동호수는 공개 페이지라 생략</div>
         <div style="margin-top:12px;font-size:var(--t-label)"><span class="tag inv">도착</span> 01/09 (토) 02:30</div>
         <div style="margin-top:6px;font-size:var(--t-label)"><span class="tag acc">출발</span> 01/11 (월) 06:45</div>
-        <div style="margin-top:8px;font-size:var(--t-label)"><a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Q2+Thao+Dien">구글맵에서 열기 ↗</a></div>
+        <div style="margin-top:8px;font-size:var(--t-label)"><a class="link" target="_blank" rel="noopener" href="https://maps.app.goo.gl/J1Uym2dNUGo9Z4ff7">구글맵에서 열기 ↗</a></div>
       </div>
     </div>
   </section>
@@ -185,13 +185,13 @@ const store = {
 const gmapQ = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 
 /* ═════════ 데이터 ═════════ */
-/* 조사 기준일 2026-12-11 — 효진 메모(일정·장소 링크), 장소 좌표는 OpenStreetMap 주소 검색으로 대략. 날씨는 1월 평년 기후 */
+/* 조사 기준일 2026-12-20 — 효진 정리본(일정·장소 링크, 12-11 메모를 고친 것), 장소 좌표는 구글맵 링크 주소를 OpenStreetMap으로 찾아 대략. 날씨는 1월 평년 기후 */
 const FX_UNIT = 1000;   /* 환율 입력 단위: 1,000₫ */
 
 const CHECKLIST = [
   {id:'flight', t:'항공편 재확인', d:'진에어 LJ131 (1/8 21:30 ICN T2 → 1/9 01:15 SGN) · 베트남항공 VN402 (1/11 09:25 SGN → 16:25 ICN T1)'},
   {id:'hee', t:'희살롱 헤드스파 예약', d:'01/10 (일) 15:00'},
-  {id:'dinner', t:'토요일 저녁 정하기', d:'Omakase Tiger / 행님아 — 오마카세로 가면 예약'},
+  {id:'blank', t:'Blank Lounge 예약 확인', d:'01/09 (토) 21:00 · Landmark 81 루프탑바'},
   {id:'cash', t:'현금 50만₫', d:'로컬 식당·노점은 현금 · 20만₫/50만₫ 지폐 헷갈리지 않기'},
   {id:'grab', t:'Grab 앱', d:'해외 카드 등록해 두기 · 새벽 공항 → 집, 월요일 아침 → 공항 모두 Grab'},
   {id:'esim', t:'이심 (eSIM)', d:'출국 전 설치, 도착 후 데이터 로밍 켜기'}
@@ -210,7 +210,7 @@ const BASICS = [
   ['돈', '1,000₫ ≈ 55원 → <b>0 세 개 빼고 ×55</b> (10만₫ ≈ 5,500원) · 지폐가 비슷해 20만₫/50만₫ 주의'],
   ['결제', '레스토랑·바·Grab은 카드 OK · 로컬 식당·노점은 현금'],
   ['팁', '의무 없음 · 스파·마사지는 팁 문화 (1인 5–10만₫ 정도)'],
-  ['이동', '전부 <b>Grab</b> · 타오디엔 ↔ 1군 약 20분, 빈탄(Legato·오마카세) 약 10분, 공항 약 30분'],
+  ['이동', '전부 <b>Grab</b> · 타오디엔 ↔ 1군 약 20분, 빈탄(Landmark 81·Legato) 약 10분, 공항 약 30분'],
   ['물', '수돗물 X · 생수 · 길거리 얼음은 조심'],
   ['긴급', '경찰 <b>113</b> · 소방 <b>114</b> · 구급 <b>115</b>'],
   ['총영사관', '주호찌민 대한민국 총영사관 107 Nguyễn Du, 1군 · ☎ +84 28 3822 5757<br>영사콜센터 24시간 +82-2-3210-0404']
@@ -220,16 +220,16 @@ const BASICS = [
 const P = {
   airport: {n:'떤선녓 국제공항 (SGN)', lat:10.8188, lng:106.6519, q:'Tan Son Nhat International Airport International Terminal',
             addr:'국제선 터미널 · 타오디엔까지 Grab 약 30분'},
-  home:    {n:'효진이네 집 (Q2 Thảo Điền)', lat:10.8043, lng:106.7470, q:'Q2 Thao Dien', home:true,
-            addr:'Q2 Thảo Điền, 타오디엔 (구 2군) · 동호수는 공개 페이지라 생략'},
+  home:    {n:'효진이네 집 (Q2 Thảo Điền)', lat:10.8043, lng:106.7470, url:'https://maps.app.goo.gl/J1Uym2dNUGo9Z4ff7', home:true,
+            addr:'21 Võ Trường Toản, An Khánh (타오디엔) · 동호수는 공개 페이지라 생략'},
   pho:     {kind:'food', n:'퍼남찐 (쌀국수)', lat:10.8048, lng:106.7462, url:'https://maps.google.com?ftid=0x317527f8048a7c0f:0x996977189d4cfe2e',
             addr:'효진이네 집 앞 · 핀 위치는 대략'},
   quanbui: {kind:'food', n:'꽌부이 가든 (Quán Bụi Garden)', lat:10.8050, lng:106.7455, url:'https://maps.app.goo.gl/qG3hK62H8ggPfxAAA',
             addr:'14 Võ Trường Toản, An Khánh (타오디엔) · 집에서 걸어서'},
   hee:     {kind:'spa', n:'희살롱 (헤드스파)', lat:10.8028, lng:106.7400, url:'https://maps.app.goo.gl/EHnSexMEGtsGpwLz7',
             addr:'Trần Ngọc Diện, An Khánh (타오디엔) · 핀 위치는 대략'},
-  omakase: {kind:'food', n:'Omakase Tiger – The Penthouse', lat:10.7896, lng:106.7110, url:'https://maps.app.goo.gl/CMpgNsuctH9qmUAU7',
-            addr:'85/9 Phạm Viết Chánh, Thạnh Mỹ Tây (빈탄) · 뷰 좋은 스시 오마카세'},
+  blank:   {kind:'bar', n:'Blank Lounge (루프탑바)', lat:10.7950, lng:106.7219, url:'https://maps.app.goo.gl/8qrb5A3or8srrahf6',
+            addr:'Landmark 81 75–76층 · 208 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây (빈탄)'},
   legato:  {kind:'bar', n:'Legato (재즈바)', lat:10.7905, lng:106.7128, url:'https://maps.app.goo.gl/rVW3CcZszFDibiUw8',
             addr:'126 Phạm Viết Chánh, Thạnh Mỹ Tây (빈탄)'},
   bunthit: {kind:'food', n:'분팃느엉 (Bún thịt nướng · bánh cuốn nóng)', lat:10.7864, lng:106.7004, url:'https://maps.app.goo.gl/ZyLYYPhpVauRmasM8',
@@ -239,7 +239,11 @@ const P = {
   quannem: {kind:'food', n:'꽌넴 (Quán Nem · 분짜)', lat:10.7882, lng:106.6998, url:'https://maps.app.goo.gl/Ep7Cj5trZRSsAt198',
             addr:'15E Nguyễn Thị Minh Khai, 1군'},
   kitsch:  {kind:'shop', n:'Saigon Kitsch (기념품)', lat:10.7737, lng:106.7033, url:'https://maps.app.goo.gl/2NXQcmAgcnN7fp758',
-            addr:'43 Tôn Thất Thiệp, 1군'}
+            addr:'43 Tôn Thất Thiệp, 1군'},
+  huong:   {kind:'shop', n:'Huong Boutique (드레스)', lat:10.7715, lng:106.6856, url:'https://maps.google.com?ftid=0x31752f3cb4974819:0x18a39d315854a2f7',
+            addr:'Võ Văn Tần, Bàn Cờ (구 3군) · 핀 위치는 대략 → 구글맵으로 확인'},
+  sgsq:    {kind:'shop', n:'Saigon Square', lat:10.7728, lng:106.7002, url:'https://maps.app.goo.gl/kHiYThMfnq4wB9tXA',
+            addr:'77–89 Nam Kỳ Khởi Nghĩa, 1군 · 옷·가방·잡화 상가'}
 };
 
 /* 일정 — route: 정한 동선(실선) · cand: 후보 동선(점선) · extra: 후보 핀만 */
@@ -251,9 +255,9 @@ const DAYS = [
       {t:'출발 전', it:'여권 · 현금 50만₫ 챙기기'},
       {t:'21:30', it:'인천 출발 — 진에어 LJ131', ds:'인천 T2 · 5시간 45분 · 기내식 없음 → 탑승 전에 먹기'}
     ]},
-  { id:2, label:'01/09 토', title:'도착 · 분팃느엉 · 기념품', hex:'#e14d2a',
-    sum:'새벽에 도착해서 씻고 자고, 오전은 휴식. 점심은 1군 분팃느엉 + 쥬시 스무디, 오후엔 기념품 구경. 저녁·밤은 후보 중에서',
-    route:['airport','home','bunthit','juicy','kitsch'], cand:['kitsch','omakase','legato'], extra:['quannem'],
+  { id:2, label:'01/09 토', title:'도착 · 1군 구경 · 루프탑바', hex:'#e14d2a',
+    sum:'새벽에 도착해서 씻고 자고, 오전은 휴식. 점심은 1군 분팃느엉 + 쥬시 스무디, 오후엔 기념품·드레스·Saigon Square 구경. 저녁 행님아, 밤엔 Blank Lounge',
+    route:['airport','home','bunthit','juicy','kitsch','huong','sgsq','blank'], extra:['quannem'],
     items:[
       {t:'01:15', it:'떤선녓 공항 도착', p:'airport'},
       {t:'02:30', it:'효진이네 집 도착 → 씻고 취침', p:'home', move:'공항에서 Grab 약 30분'},
@@ -263,19 +267,21 @@ const DAYS = [
       {t:'이어서', it:'쥬시 — 망바페 스무디', p:'juicy', fix:true, move:'분팃느엉에서 바로 근처'},
       {t:'늦잠 자면', it:'꽌넴 분짜 → 쥬시 스무디', p:'quannem', cand:true, ds:'CNN에 나온 분짜집 · 분팃느엉 대신'},
       {t:'오후', it:'기념품 샵 구경 — Saigon Kitsch', p:'kitsch', fix:true, ds:'젓가락 받침대 · 마그넷'},
-      {t:'저녁', it:'Omakase Tiger / 행님아', cand:true, picks:['omakase'], ds:'Omakase Tiger는 뷰 좋은 스시 오마카세 (가면 예약)'},
-      {t:'밤', it:'Legato 재즈바', p:'legato', cand:true, ds:'분위기 좋은 재즈바 · 오마카세와 같은 길'}
+      {t:'이어서', it:'드레스 구경 — Huong Boutique', p:'huong', fix:true},
+      {t:'이어서', it:'Saigon Square', p:'sgsq', fix:true, ds:'가격은 흥정'},
+      {t:'18:00', it:'저녁 — 행님아', ds:'랍스터 코스 · 회 + 생새우회'},
+      {t:'21:00', it:'Blank Lounge 루프탑바', p:'blank', book:true, ds:'일단 9시로 예약'}
     ]},
   { id:3, label:'01/10 일', title:'퍼남찐 · 타오디엔 · 희살롱', hex:'#2f7f86',
-    sum:'집 근처에서 보내는 하루 — 집 앞 쌀국수, 타오디엔 산책과 카페, 3시 희살롱 헤드스파. 저녁은 꽌부이나 오빠 먹고 싶은 걸로',
-    route:['home','pho','hee'], cand:['hee','quanbui','home'],
+    sum:'집 근처에서 보내는 하루 — 오전은 컨디션 따라, 집 앞 쌀국수 + 스타벅스, 타오디엔 산책, 3시 희살롱 헤드스파. 저녁은 꽌부이',
+    route:['home','pho','hee','quanbui'],
     items:[
-      {t:'오전', it:'휴식 or 수영', p:'home', ds:'수영하면 성준 수영복 · 수경'},
-      {t:'점심', it:'퍼남찐 쌀국수', p:'pho', fix:true, ds:'집 앞 쌀국수집', move:'도보'},
-      {t:'오후', it:'타오디엔 동네 구경 · 카페에서 커피 한잔', ds:'카페 많은 외국인 동네 · 연유 아이스커피는 카페 쓰어 다 (Cà phê sữa đá)'},
+      {t:'오전', it:'헬스 · 러닝 · 휴식 — 컨디션 따라', p:'home'},
+      {t:'점심', it:'퍼남찐 쌀국수 · 스타벅스', p:'pho', fix:true, ds:'집 앞 쌀국수집', move:'도보'},
+      {t:'오후', it:'타오디엔 동네 구경', ds:'카페 많은 외국인 동네 · 연유 아이스커피는 카페 쓰어 다 (Cà phê sữa đá)'},
       {t:'15:00', it:'희살롱 — 헤드스파', p:'hee', fix:true, tip:'팁 1인 5–10만₫ 정도'},
-      {t:'저녁', it:'꽌부이 / 오빠 먹고 싶은 거', p:'quanbui', cand:true, ds:'베트남 음식 · 성시경 〈먹을텐데〉에 나온 곳'},
-      {t:'밤', it:'집 근처 펍 · 와인바 / 집에서 맥주', cand:true}
+      {t:'18:00', it:'저녁 — 꽌부이', p:'quanbui', fix:true, ds:'베트남 음식 · 성시경 〈먹을텐데〉에 나온 곳'},
+      {t:'밤', it:'수영 → 집에서 2차', cand:true, ds:'수영하면 성준 수영복 · 수경'}
     ]},
   { id:4, label:'01/11 월', title:'귀국', hex:'#5e5c56',
     sum:'6시 기상, 6시 45분 Grab 타고 효진 회사 들렀다가 오빠는 공항으로. 9시 25분 VN402 → 16시 25분 인천',
@@ -294,15 +300,17 @@ const AREAS = [
     ['quanbui','꽌부이 가든','베트남 음식 · 성시경 〈먹을텐데〉',''],
     ['hee','희살롱','헤드스파','']
   ]},
-  {h:'2. 빈탄', p:'강 건너 Grab 약 10분 · 같은 길에 둘 다 있음', list:[
-    ['omakase','Omakase Tiger','뷰 좋은 스시 오마카세',''],
+  {h:'2. 빈탄', p:'강 건너 Grab 약 10분', list:[
+    ['blank','Blank Lounge','Landmark 81 루프탑바','토 21:00 예약'],
     ['legato','Legato','분위기 좋은 재즈바','']
   ]},
-  {h:'3. 1군', p:'타오디엔에서 Grab 약 20분', list:[
+  {h:'3. 1군 · 구 3군', p:'타오디엔에서 Grab 약 20분', list:[
     ['bunthit','분팃느엉','효진이 혼밥 하던 곳','토 11:00 닫음'],
     ['juicy','쥬시','망바페 스무디',''],
     ['quannem','꽌넴','CNN 분짜집',''],
-    ['kitsch','Saigon Kitsch','기념품 · 젓가락 받침대 · 마그넷','']
+    ['kitsch','Saigon Kitsch','기념품 · 젓가락 받침대 · 마그넷',''],
+    ['huong','Huong Boutique','드레스샵',''],
+    ['sgsq','Saigon Square','옷·가방·잡화 상가','']
   ]}
 ];
 
@@ -320,6 +328,7 @@ const SHOP_INFO = [
   {h:'어디서 살까', html:
     '<dl class="kv">' +
     '<dt>기념품</dt><dd><b>Saigon Kitsch</b> <a class="link" target="_blank" rel="noopener" href="' + P.kitsch.url + '">지도</a> — 토요일 오후 일정</dd>' +
+    '<dt>상가</dt><dd><b>Saigon Square</b> <a class="link" target="_blank" rel="noopener" href="' + P.sgsq.url + '">지도</a> — 옷·가방·잡화, 가격은 흥정 · 토요일 오후 일정</dd>' +
     '<dt>타오디엔</dt><dd>Annam Gourmet ' + g('Annam Gourmet Thao Dien') + ' — 포장 예쁜 커피·초콜릿 선물</dd>' +
     '<dt>마트</dt><dd>롯데마트·Co.opmart·윈마트 — G7 커피·말린 과일·캐슈넛은 마트가 제일 쌈 ' + g('Co.opmart Ho Chi Minh') + '</dd>' +
     '<dt>공항</dt><dd>출국장 면세점은 비쌈 → 시내에서 미리 (월요일은 아침 일찍 나가서 살 시간 없음)</dd>' +
