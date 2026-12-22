@@ -1,0 +1,178 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>색연필 그림 원본</title>
+<!-- 색연필 그림 원본 — draw.html?p=이름 으로 한 장씩 그린다(800×600, 투명). webp로 뽑는 법은 draw.sh -->
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<canvas id="c" width="800" height="600"></canvas>
+<script>
+const c = document.getElementById('c').getContext('2d');
+let seed = 7;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const rr = (a, b) => a + rnd() * (b - a);
+const pick = a => a[Math.floor(rnd() * a.length)];
+const INK = '#4a3528';
+
+/* ── 색연필 엔진 ── */
+const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+function pts(d, wob = 1.6){           // 경로를 잘게 나눠 손떨림을 넣는다
+  el.setAttribute('d', d);
+  const L = el.getTotalLength(), n = Math.max(12, Math.round(L / 7)), out = [];
+  const p1 = rr(0, 6), p2 = rr(0, 6);
+  for (let i = 0; i <= n; i++) {
+    const p = el.getPointAtLength(L * i / n), t = i / n * Math.PI * 2;
+    out.push([p.x + wob * Math.sin(t * 3 + p1) + rr(-.4, .4), p.y + wob * Math.cos(t * 4 + p2) + rr(-.4, .4)]);
+  }
+  return out;
+}
+const poly = (p, close) => { const q = new Path2D(); p.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); if (close) q.closePath(); return q; };
+function pencil(p, col, w = 2.4, a = .75){   // 눌러 그은 선: 두 번 겹치고 굵기·농도가 흔들린다
+  c.strokeStyle = col; c.lineCap = 'round';
+  for (let k = 0; k < 2; k++) {
+    const ox = rr(-.8, .8), oy = rr(-.8, .8);
+    for (let i = 1; i < p.length; i++) {
+      c.globalAlpha = a * rr(.45, .9); c.lineWidth = w * rr(.6, 1.1);
+      c.beginPath(); c.moveTo(p[i-1][0] + ox, p[i-1][1] + oy); c.lineTo(p[i][0] + ox, p[i][1] + oy); c.stroke();
+    }
+  }
+  c.globalAlpha = 1;
+}
+const line = (d, col = INK, w, a) => pencil(pts(d, .8), col, w, a);
+function hatch(b, cols, ang, gap, w, a){     // 빗금 칠
+  const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, R = Math.hypot(b[2] - b[0], b[3] - b[1]) / 2 + 6;
+  c.save(); c.translate(cx, cy); c.rotate(ang); c.lineCap = 'round';
+  for (let y = -R; y < R; y += gap * rr(.6, 1.4)) {
+    let x = -R + rr(-20, 0);
+    while (x < R) {
+      const len = rr(40, 130);
+      c.strokeStyle = pick(cols); c.globalAlpha = a * rr(.4, 1); c.lineWidth = w * rr(.6, 1.3);
+      c.beginPath(); c.moveTo(x, y + rr(-1.5, 1.5)); c.quadraticCurveTo(x + len / 2, y + rr(-3, 3), x + len, y + rr(-1.5, 1.5)); c.stroke();
+      x += len * rr(.7, 1);
+    }
+  }
+  c.restore(); c.globalAlpha = 1;
+}
+function shape(d, cols, o = {}){             // 밑칠 → 빗금 두 겹 → 오른쪽 아래 그늘 → 테두리
+  const p = pts(d, o.wob), q = poly(p, true);
+  const xs = p.map(v => v[0]), ys = p.map(v => v[1]), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  const ang = o.ang ?? -.75;
+  c.save(); c.clip(q);
+  c.globalAlpha = o.base ?? .8; c.fillStyle = cols[0]; c.fill(q); c.globalAlpha = 1;
+  hatch(b, cols, ang, o.gap ?? 4, o.w ?? 2.6, o.a ?? .6);
+  hatch(b, cols, ang + .35, (o.gap ?? 4) * 1.7, o.w ?? 2.2, (o.a ?? .6) * .7);
+  if (o.shade) {
+    const s = o.sz ?? Math.min(26, (b[3] - b[1]) * .22), r = new Path2D(); r.rect(-2000, -2000, 5000, 5000); r.addPath(q, new DOMMatrix().translate(-s * .7, -s));
+    c.clip(r, 'evenodd'); hatch(b, [o.shade], ang, 3.6, 2.4, .5);
+  }
+  c.restore();
+  if (o.line !== 0) pencil(p, o.line || INK, o.lw ?? 2.2, o.la ?? .7);
+}
+function at(x, y, rot, s, fn){ c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); fn(); c.restore(); }
+function grain(){                            // 종이 결: 칠이 덜 묻은 자리로 바탕이 비친다
+  const im = c.getImageData(0, 0, 800, 600), D = im.data, W = 800;
+  const n = new Float32Array(W * 600).map(() => rnd());
+  for (let y = 0; y < 600; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, v = (n[i] * 2 + n[y * W + (x + 1) % W] + n[((y + 1) % 600) * W + x]) / 4;
+    D[i * 4 + 3] *= v < .3 ? .62 : v < .42 ? .82 : 1;
+  }
+  c.putImageData(im, 0, 0);
+}
+
+/* ── 색 ── */
+const WOOD = ['#d9b27e','#c99a64','#e4c79c','#b98a55'], PLATE = ['#fbf7ec','#f3ecdc','#fffdf6','#e9e0cc'],
+  PASTA = ['#efcf7c','#e3b64e','#f6e0a0'], GREEN = ['#7ba24a','#5c873a','#97b968'], DGREEN = ['#4f7a35','#3d652b','#6c9447'],
+  POT = ['#c3cacd','#aab3b8','#dbe0e1'], WATER = ['#cfe2e4','#b7d3d8','#e4eff0'], PAN = ['#5b585a','#454345','#716d6f'], INNER = ['#6f6b6b','#5d595a','#827d7c'],
+  SWEET = ['#f0a043','#e58a2b','#f6bb6c'], CRUST = ['#c9691f','#b4571a','#de8534'], STEAK = ['#8a5138','#713f2b','#a0644a'], PINK = ['#d9777a','#cb5d63','#e79a97'],
+  CREAM = ['#fdf6e2','#f7ebcb','#fffcf2'], LEMON = ['#f4d548','#eac52e','#f9e47e'], GOLD = ['#ecc777','#d9a448','#f5dda4'], RED = ['#c8402c','#a92f20','#dd6248'];
+
+/* ── 재료·도구 ── */
+const E = (x, y, a, b = a) => `M${x-a} ${y}A${a} ${b} 0 1 1 ${x+a} ${y}A${a} ${b} 0 1 1 ${x-a} ${y}Z`;
+const R = (x, y, w, h, r = 14) => `M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
+const ground = (x, y, a, b) => shape(E(x, y, a, b), ['#a79f8e','#b9b09e'], {line:0, base:.12, a:.3, gap:6, ang:-.05});
+function plate(x, y, a, b){ ground(x + 14, y + b * .28, a, b); shape(E(x, y, a, b), PLATE, {shade:'#cbbfa6', base:1, a:.4, sz:12}); line(E(x, y + 3, a * .74, b * .72), '#b5a88f', 1.8, .6); }
+function board(x, y, w, h){ ground(x + w / 2 + 10, y + h - 4, w * .53, 40); shape(R(x, y, w, h, 34), WOOD, {ang:.04, base:.95, shade:'#96683a', sz:12}); for (let i = 0; i < 5; i++) { const yy = y + h * (i + .7) / 5.6; line(`M${x+30} ${yy}Q${x+w/2} ${yy+rr(-14,14)} ${x+w-30} ${yy+rr(-6,6)}`, '#a5753f', 1.4, .45); } }
+function pan(x, y, a){ const b = a * .6;
+  ground(x + 16, y + b * .4, a, b);
+  shape(`M${x+a*.9} ${y-22}L${x+a*1.62} ${y-66}Q${x+a*1.72} ${y-56} ${x+a*1.64} ${y-36}L${x+a*.93} ${y+18}Z`, ['#8a5a3a','#70462b','#a06f4b'], {shade:'#4b2c19'});
+  shape(E(x, y + 16, a, b), PAN, {base:1}); shape(E(x, y, a, b), PAN, {base:1}); shape(E(x, y + 5, a * .88, b * .85), INNER, {base:1, line:'#33302f', a:.45}); }
+function pot(x, y, a, h, fill = WATER){ const b = a * .3;
+  ground(x + 14, y + h + 6, a * 1.08, 42);
+  for (const s of [-1, 1]) shape(`M${x+s*a*.98} ${y+44}h${s*46}q${s*12} 0 ${s*12} 14t${-s*12} 14h${-s*46}Z`, PAN, {base:1});
+  shape(`M${x-a} ${y}V${y+h-34}Q${x-a} ${y+h} ${x-a+50} ${y+h+10}Q${x} ${y+h+30} ${x+a-50} ${y+h+10}Q${x+a} ${y+h} ${x+a} ${y+h-34}V${y}Z`, POT, {base:1, shade:'#7f8a90', ang:1.45});
+  shape(E(x, y, a, b), POT, {base:1}); shape(E(x, y + 5, a * .92, b * .85), fill, {base:1, line:'#77858b', ang:.05}); }
+function steam(x, y, n = 3, col = '#a59d8f'){ for (let i = 0; i < n; i++) { const X = x + (i - (n - 1) / 2) * 62, h = rr(80, 115); line(`M${X} ${y}q-24 ${-h*.3} 0 ${-h*.55}t0 ${-h*.5}`, col, 4.2, .4); } }
+function noodles(x, y, a, b, n = 46){
+  shape(E(x, y, a, b), PASTA, {line:'#b98732', base:1, shade:'#c8953a'});
+  for (let i = 0; i < n; i++) {
+    const k = Math.sqrt(rnd()) * .72, t = rr(0, 6.28), X = x + Math.cos(t) * a * k * .55, Y = y + Math.sin(t) * b * k * .6, ra = a * rr(.25, .5), rb = b * rr(.25, .5), s = rr(0, 6.28), e = s + rr(1.8, 4);
+    const P = []; for (let j = 0; j <= 22; j++) { const u = s + (e - s) * j / 22; P.push([X + Math.cos(u) * ra, Y + Math.sin(u) * rb]); }
+    const q = poly(P); c.lineCap = 'round'; c.lineJoin = 'round';
+    c.globalAlpha = .75; c.strokeStyle = '#b07d2c'; c.lineWidth = 9; c.stroke(q); c.globalAlpha = 1; c.strokeStyle = pick(PASTA); c.lineWidth = 6.2; c.stroke(q);
+    c.globalAlpha = .6; c.strokeStyle = '#fff3c9'; c.lineWidth = 1.5; c.stroke(q); c.globalAlpha = 1;
+  } }
+function scatter(x, y, a, b, n, fn){ for (let i = 0; i < n; i++) { const t = rr(0, 6.28), k = Math.sqrt(rnd()); fn(x + Math.cos(t) * a * k, y + Math.sin(t) * b * k); } }
+const dots = (x, y, a, b, n, cols, r) => scatter(x, y, a, b, n, (X, Y) => { c.globalAlpha = .8; c.fillStyle = pick(cols); c.beginPath(); c.arc(X, Y, rr(1.2, r), 0, 7); c.fill(); c.globalAlpha = 1; });
+const herb = (x, y, a, b, n) => scatter(x, y, a, b, n, (X, Y) => at(X, Y, rr(0, 6), rr(.6, 1.15), () => shape('M-8 0Q-5 -7 0 -4Q6 -8 8 0Q5 6 0 4Q-5 7 -8 0Z', pick([GREEN, DGREEN]), {line:'#35571f', lw:1.2, base:1, gap:3, w:1.6, wob:.5})));
+const sliver = (x, y, s, rot, col = CREAM) => at(x, y, rot, s, () => { shape('M-19 5Q-16 -13 2 -15Q20 -10 18 3Q14 13 0 12Q-12 13 -19 5Z', col, {line:'#a8803f', lw:1.7, base:1, gap:3, w:1.8, wob:.7}); line('M-7 1Q1 -5 8 0', '#c39a55', 1.3, .6); });
+const chili = (x, y, s, rot) => at(x, y, rot, s, () => { shape('M-24 -4Q-6 -13 14 -6Q25 -1 30 8Q14 7 2 9Q-18 10 -24 -4Z', RED, {line:'#74190f', lw:1.6, base:1, gap:3, w:1.8, wob:.6}); line('M-24 -4q-8 -3 -12 -10', '#56722e', 3, .9); });
+function bulb(x, y, s, rot = 0){ at(x, y, rot, s, () => { shape('M0 -62Q6 -36 30 -22Q64 0 52 34Q36 56 0 54Q-36 56 -52 34Q-64 0 -30 -22Q-6 -36 0 -62Z', ['#f7eee0','#ead9cc','#fdf9f0'], {shade:'#c6a9a4', base:1}); line('M-3 -46Q-34 0 -22 50', '#b795a0', 1.8, .6); line('M3 -46Q34 0 22 50', '#b795a0', 1.8, .6); line('M0 -40V52', '#b795a0', 1.5, .5); }); }
+const clove = (x, y, s, rot) => at(x, y, rot, s, () => shape('M0 -32Q24 -10 20 14Q12 30 -4 28Q-22 24 -20 4Q-14 -16 0 -32Z', CREAM, {shade:'#d3b88b', line:'#94744a', base:1}));
+function sprig(x, y, s, rot = 0){ at(x, y, rot, s, () => {
+  for (const [ex, ey] of [[-46,-74],[0,-104],[46,-72],[-26,-34],[30,-30]]) { line(`M0 60Q${ex*.2} ${ey*.3} ${ex} ${ey}`, '#5c7f36', 3, .85);
+    for (const [u, v, k] of [[-15,6,.9],[15,6,.9],[0,-12,1.1]]) at(ex + u, ey + v, u * .03, k, () => shape('M0 16Q-18 14 -20 0Q-14 -4 -15 -14Q-5 -12 0 -23Q5 -12 15 -14Q14 -4 20 0Q18 14 0 16Z', pick([GREEN, DGREEN]), {line:'#35571f', lw:1.5, base:.95, gap:3.2, w:2, wob:.8})); } }); }
+function lemon(x, y, r, rot = 0){ at(x, y, rot, 1, () => { shape(E(0, 0, r, r * .92), LEMON, {base:1, shade:'#c79a14', sz:8, line:'#a47c12'}); shape(E(0, 0, r * .84, r * .77), ['#fdf3bd','#fbe98f'], {base:1, line:0});
+  for (let i = 0; i < 8; i++) at(0, 0, i * Math.PI / 4 + .2, r / 60, () => shape('M0 -6Q-17 -32 -12 -42Q0 -49 12 -42Q17 -32 0 -6Z', ['#f7db5a','#f2cd3b','#fbe892'], {line:'#d0a526', lw:1.3, base:1, gap:3, w:2, wob:.4})); }); }
+function cyl(x, y, r, h, top = SWEET, side = SWEET){ shape(`M${x-r} ${y}V${y+h}Q${x} ${y+h+r*.8} ${x+r} ${y+h}V${y}Z`, side, {base:1, shade:'#a8500f', ang:1.4, line:'#7f3d10'}); shape(E(x, y, r, r * .46), top, {base:1, line:'#8f4a14', wob:.5}); }
+function mayo(p, w = 13){ const q = poly(p); c.lineCap = c.lineJoin = 'round'; c.globalAlpha = .8; c.strokeStyle = '#a58a58'; c.lineWidth = w + 4; c.stroke(q); c.globalAlpha = 1; c.strokeStyle = '#fbf2d8'; c.lineWidth = w; c.stroke(q); c.strokeStyle = '#fffdf5'; c.lineWidth = w * .35; c.stroke(q); }
+function zig(x0, y0, x1, y1, n, amp){ const P = []; for (let i = 0; i <= n * 10; i++) { const t = i / (n * 10); P.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + Math.sin(t * n * Math.PI) * amp]); } return P; }
+function meat(x, y, s, cols = STEAK, raw){ at(x, y, -.08, s, () => { shape('M-150 -8Q-150 -72 -70 -78Q20 -96 98 -66Q162 -40 152 14Q138 72 48 74Q-30 94 -100 66Q-150 46 -150 -8Z', cols, {base:1, shade:raw ? '#8f2f37' : '#3f2015', sz:16});
+  line('M-134 24Q-128 62 -60 66Q10 84 60 62', '#f3dcb8', 8, .8);
+  if (raw) for (let i = 0; i < 24; i++) { const X = rr(-112, 104), Y = rr(-52, 44); line(`M${X} ${Y}q${rr(8,16)} ${rr(-12,12)} ${rr(22,38)} ${rr(-7,7)}`, '#fbeae0', 3, .85); }
+  else for (let i = -4; i < 5; i++) line(`M${i*30-20} -58L${i*30+18} 54`, '#3b1d12', 6, .42); }); }
+function sliced(x, y, n, s = 1){ for (let i = 0; i < n; i++) at(x + i * 42 * s, y - i * 5 * s, .1, s, () => { shape('M-24 -58Q6 -74 26 -54Q40 0 26 52Q2 70 -22 52Q-38 0 -24 -58Z', STEAK, {base:1, shade:'#3f2015'}); shape('M-17 -46Q4 -57 18 -43Q27 0 17 41Q2 54 -15 41Q-26 0 -17 -46Z', PINK, {base:1, line:'#8d4038', lw:1.4}); for (let k = 0; k < 4; k++) line(`M${rr(-12,0)} ${rr(-34,30)}q8 -5 13 2`, '#fbe3da', 2.2, .8); }); }
+const salt = (x, y, a, b, n) => scatter(x, y, a, b, n, (X, Y) => at(X, Y, rr(0, 3), 1, () => shape('M-3 -3H3V3H-3Z', ['#fff','#f4f0e6'], {line:'#a89c86', lw:.9, base:1, wob:0})));
+function knife(x, y, rot, s = 1){ at(x, y, rot, s, () => { shape('M-150 -4Q-60 -36 70 -30V18H-90Q-130 14 -150 -4Z', ['#d5dadb','#bfc7ca','#eceff0'], {base:1, shade:'#8d979c', ang:.05, sz:9}); shape(R(70, -30, 122, 32, 12), ['#7c4b2e','#633922','#935f3f'], {base:1, shade:'#3f2213', sz:7}); }); }
+function bottle(x, y, s = 1){ at(x, y, 0, s, () => { shape('M-16 -120H16V-78Q42 -58 42 -28V88Q42 100 28 100H-28Q-42 100 -42 88V-28Q-42 -58 -16 -78Z', ['#b9b650','#9fa03d','#d0cd77'], {base:.95, shade:'#6c7022', ang:1.4}); shape(R(-19, -142, 38, 28, 6), WOOD, {base:1}); shape(R(-34, -14, 68, 62, 4), CREAM, {base:1, line:'#a08a5c'}); line('M-18 26Q0 -12 18 26', '#6c8a3a', 3, .8); }); }
+function bag(x, y, rot){ at(x, y, rot, 1, () => { shape('M-8 0L-58 -150Q0 -182 58 -150L8 0Z', ['#fdf8ea','#f4ead2','#fff'], {base:1, shade:'#cdbb95'}); shape('M-10 -8L-15 -34H15L10 -8L4 8H-4Z', POT, {base:1}); line('M-46 -152Q-10 -210 30 -196', '#a58a58', 4, .7); line('M-20 -132L-6 -46', '#cdbb95', 2, .6); line('M22 -132L8 -50', '#cdbb95', 2, .6); }); }
+function pine(x, y, rot, s = 1){ at(x, y, rot, s, () => { line('M0 0Q70 -10 140 0', '#7a5434', 5, .8); for (let i = 0; i < 30; i++) { const X = i * 4.7, l = 38 - i * .7; for (const d of [-1, 1]) line(`M${X} ${-5*Math.sin(X/45)}l${l*.7} ${d*l}`, pick(DGREEN), 3, .85); } for (const [u, v] of [[12,10],[30,-6],[8,-14]]) shape(E(u, v, 10), RED, {base:1, line:'#74190f', lw:1.5, wob:.4}); }); }
+function candle(x, y){ shape(R(x - 17, y - 130, 34, 130, 5), CREAM, {base:1, shade:'#d6bd8b', ang:1.4}); shape(E(x, y + 2, 44, 14), ['#c9a24a','#b78b35','#dcbf74'], {base:1, shade:'#80601d'}); line(`M${x} ${y-130}v-13`, INK, 3);
+  shape(E(x, y - 164, 42, 48), ['#f8dd8b','#fbe9ad'], {line:0, base:.18, a:.28, gap:7}); shape(`M${x} ${y-196}Q${x+18} ${y-162} ${x} ${y-141}Q${x-18} ${y-162} ${x} ${y-196}Z`, ['#f7b23e','#f08c28','#fbd76e'], {base:1, line:'#c8651a', wob:.4}); }
+
+/* ── 접시 셋 ── */
+const DARK = ['#4b3a2b','#7a5f3d'];
+function dishPasta(x, y, s){ at(x, y, 0, s, () => { plate(0, 0, 270, 168); noodles(0, -22, 166, 98, 60); for (let i = 0; i < 9; i++) sliver(rr(-110, 110), rr(-74, 26), .85, rr(0, 6), GOLD); herb(0, -26, 140, 78, 46); chili(-54, -52, .8, .4); chili(72, 4, .8, -.5); }); }
+function dishSweet(x, y, s, bare){ at(x, y, 0, s, () => { plate(0, 0, 270, 160); for (const [u, v] of [[-86,-78],[4,-92],[92,-76],[-130,-30],[-42,-38],[50,-38],[134,-28],[-84,14],[6,14],[94,14]]) cyl(u, v, 44, 34, SWEET, CRUST);
+  if (bare) return mayo(zig(-150, -52, 92, -90, 7, 26));
+  mayo(zig(-150, -62, 156, -56, 9, 24)); mayo(zig(-122, 4, 130, 6, 7, 20)); dots(0, -26, 140, 60, 46, RED, 3); herb(0, -26, 140, 64, 26); salt(0, -26, 130, 56, 10); }); }
+function gung(x, y, n){ for (let i = 0; i < n; i++) at(x + rr(-34, 34), y + rr(-18, 18), rr(-.7, .7), 1, () => shape(R(-24, -6, 48, 12, 5), pick([GREEN, ['#a9b85a','#90a344','#c1cd7d']]), {base:1, line:'#4c6427', lw:1.5, gap:3, wob:.6})); }
+function dishSteak(x, y, s){ at(x, y, 0, s, () => { plate(0, 0, 270, 162); shape('M-190 10Q-180 -58 -70 -54Q60 -72 156 -36Q206 0 160 46Q60 86 -70 74Q-180 66 -190 10Z', ['#ecdcb4','#e0cb98','#f6ebcf'], {base:1, line:'#a98f58', shade:'#c4a96f', sz:9}); dots(0, 40, 150, 26, 34, DARK, 2.4); sliced(-118, -16, 6, .95); gung(166, -44, 11); salt(-10, -24, 110, 34, 12); }); }
+
+/* ── 그림 목록 ── */
+const PIC = {
+  table(){ pine(20, 70, .3, 1.25); at(780, 70, 0, 1, () => { c.scale(-1, 1); pine(0, 0, .3, 1.25); }); candle(352, 232); candle(446, 212); dishPasta(212, 340, .72); dishSweet(592, 334, .72); dishSteak(402, 450, .7); },
+  pasta(){ sprig(118, 150, 1.05, -.35); lemon(690, 130, 62, .3); dishPasta(400, 340, 1.18); },
+  pasta1(){ board(70, 150, 640, 360); bulb(166, 236, 1.1, -.1); clove(262, 280, 1, .5); for (let i = 0; i < 12; i++) sliver(250 + (i % 5) * 54 + rr(-8, 8), 366 + Math.floor(i / 5) * 42, 1.15, rr(-.5, .5)); knife(490, 290, -.32, 1.15); herb(610, 420, 62, 46, 40); sprig(664, 164, .85, .4); },
+  pasta2(){ pot(400, 300, 200, 200); for (let i = 0; i < 40; i++) { const t = (i - 20) / 20; line(`M${400+t*46} 316L${400+t*170+rr(-6,6)} ${104+Math.abs(t)*46+rr(-8,8)}`, pick(['#e3b64e','#efcf7c','#c8953a']), 5, .95); } for (let i = 0; i < 14; i++) line(E(rr(240, 560), rr(296, 332), rr(5, 11), rr(3, 6)), '#7fa3aa', 1.8, .7); steam(170, 236, 2); steam(630, 236, 2); salt(630, 520, 60, 22, 16); },
+  pasta3(){ pan(330, 330, 262); shape(E(330, 338, 200, 112), ['#e6cf6c','#dcc050','#f0e08f'], {base:.75, line:'#a99238', lw:1.6, a:.35}); scatter(330, 336, 160, 84, 26, (X, Y) => sliver(X, Y, 1.1, rr(0, 6), GOLD)); chili(230, 290, 1.15, .4); chili(410, 380, 1.15, -.5); chili(380, 280, 1, 1.9); for (let i = 0; i < 16; i++) line(E(330 + rr(-170, 170), 338 + rr(-88, 88), rr(3, 7)), '#fff3b8', 1.8, .9); steam(330, 170, 3); },
+  pasta4(){ pan(320, 350, 258); noodles(320, 344, 186, 100, 62); for (let i = 0; i < 9; i++) sliver(320 + rr(-120, 120), 344 + rr(-60, 60), .95, rr(0, 6), GOLD); chili(250, 310, 1, .4); line('M560 60L486 196', '#7f8a90', 13, .9); shape('M392 176Q404 262 466 250Q516 234 506 170Z', POT, {base:1, shade:'#7f8a90'}); shape(E(449, 174, 58, 17), ['#f0e3b5','#e6d69b'], {base:1, ang:.05}); line('M398 200Q374 240 380 296', '#dcc98a', 9, .85); },
+  pasta5(){ pan(320, 370, 258); noodles(320, 364, 186, 100, 62); herb(320, 356, 164, 82, 74); for (let i = 0; i < 6; i++) sliver(320 + rr(-120, 120), 360 + rr(-60, 60), .9, rr(0, 6), GOLD); lemon(470, 130, 72, .5); for (const [x, y] of [[424,214],[402,250],[440,262]]) shape(`M${x} ${y-16}Q${x+13} ${y+6} ${x} ${y+11}Q${x-13} ${y+6} ${x} ${y-16}Z`, LEMON, {base:1, line:'#b58c17', lw:1.5, wob:.3}); sprig(170, 160, .95, -.2); },
+
+  sweet(){ lemon(686, 124, 52, -.2); bulb(116, 134, .9, -.15); dishSweet(400, 344, 1.2); },
+  sweet1(){ ground(400, 480, 220, 40); shape('M196 280Q206 474 330 492H470Q594 474 604 280Z', ['#dfe3d6','#c9d0bf','#eef0e8'], {base:1, shade:'#8e9a82'}); shape(E(400, 280, 204, 66), PLATE, {base:1}); shape(E(400, 288, 178, 52), CREAM, {base:1, line:'#b59c66'}); line('M300 290Q340 254 400 286T500 286', '#d3b981', 4, .7); line('M340 314Q400 296 460 312', '#d3b981', 3, .6); line('M470 286L604 96', '#b98a55', 15, .95); line('M470 286L604 96', '#e4c79c', 5, .8); bulb(122, 440, .95, -.1); clove(196, 510, .9, 1.2); lemon(690, 440, 60, .2); },
+  sweet2(){ board(60, 190, 670, 320); at(214, 310, -.12, 1, () => { shape('M-140 0Q-120 -62 -20 -58Q60 -58 84 -48Q100 0 84 48Q20 66 -50 54Q-124 46 -140 0Z', ['#a8506a','#8f3f58','#bd6c82'], {base:1, shade:'#5f2437'}); shape(E(86, 0, 20, 49), SWEET, {base:1}); for (let i = 0; i < 6; i++) line(`M${-100+i*30} ${rr(-30,28)}q9 5 18 0`, '#6d2c42', 2, .6); }); cyl(410, 290, 48, 46); cyl(520, 276, 48, 46); cyl(630, 290, 48, 46); cyl(466, 384, 48, 46); cyl(580, 384, 48, 46); knife(222, 450, -.08, .8); },
+  sweet3(){ pot(400, 280, 226, 210); for (const [u, v] of [[270,270],[370,256],[474,262],[320,304],[424,308],[528,290]]) shape(E(u, v, 42, 21), SWEET, {base:.95, line:'#8f4a14'}); for (let i = 0; i < 16; i++) line(E(rr(220, 580), rr(262, 326), rr(5, 11), rr(3, 6)), '#7fa3aa', 1.8, .75); steam(400, 206, 4); },
+  sweet4(){ ground(380, 456, 280, 36); for (let i = 0; i < 13; i++) line(`M${116+i*44} 412L${166+i*37} 268`, '#7f8a90', 4, .85); for (const y of [270, 316, 364, 412]) line(`M${166-(y-270)*.35} ${y}H${610+(y-270)*.24}`, '#7f8a90', 5, .85); for (const x of [120, 640]) line(`M${x} 412v40`, '#7f8a90', 7, .9); for (const [u, v] of [[232,236],[346,236],[460,236],[200,326],[322,326],[444,326],[562,326]]) cyl(u, v, 46, 40); bottle(706, 330, 1.05); steam(346, 166, 3); },
+  sweet5(){ ground(400, 508, 230, 36); shape('M210 120Q210 62 270 58H530Q590 62 590 120V460Q586 506 540 508H260Q214 506 210 460Z', ['#6a6764','#565350','#7d7976'], {base:1, shade:'#2e2b29'}); shape(R(258, 90, 284, 84, 16), ['#3f3c3b','#343130'], {base:1}); shape(E(330, 132, 27), PLATE, {base:1}); line('M330 132L344 114', RED[0], 4); shape(E(470, 132, 27), PLATE, {base:1}); line('M470 132L454 118', RED[0], 4); shape(R(244, 220, 312, 206, 18), ['#f7c26d','#f2ad4b','#fbdc9d'], {base:1}); for (const [u, v] of [[304,272],[400,264],[496,272],[352,344],[448,344]]) cyl(u, v, 38, 30, SWEET, CRUST); line('M250 406H550', '#5b585a', 5, .8); shape(R(338, 446, 124, 32, 14), WOOD, {base:1, shade:'#96683a', sz:7}); for (const [x, d] of [[140,-1],[660,1]]) for (let i = 0; i < 3; i++) line(`M${x+d*i*4} ${250+i*56}q${d*18} -14 ${d*36} 0t${d*36} 0`, '#d9863a', 4, .55); },
+  sweet6(){ dishSweet(380, 380, 1.1, true); bag(482, 280, .42); },
+
+  steak(){ sprig(116, 150, .9, -.4); dishSteak(400, 336, 1.24); },
+  steak1(){ board(70, 170, 650, 340); shape('M150 210L640 196L656 470L136 480Z', ['#fbf9f2','#f0ece0','#fff'], {base:1, shade:'#d3cbb8', sz:9}); for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) line(E(186 + i * 54, 236 + j * 66, 4), '#d3cbb8', 1.5, .6); meat(396, 340, 1.16, ['#cf5a60','#bd444c','#de7f80'], 1); at(640, 180, .25, 1, () => { shape('M-90 -40Q0 -76 84 -34L70 44Q-10 14 -80 50Z', ['#fffdf7','#f0ece0'], {base:1, shade:'#cfc6b2'}); line('M-60 -10Q0 -34 54 -4', '#cfc6b2', 2, .7); }); },
+  steak2(){ pan(330, 350, 268); meat(330, 344, 1.12); at(196, 404, .5, .62, () => sprig(0, 0, 1)); shape('M452 394l44 -14l18 24l-42 18Z', ['#f8e08a','#f2d063'], {base:1, line:'#b08a22'}); for (let i = 0; i < 22; i++) { const t = rr(0, 6.28); line(E(330 + Math.cos(t) * rr(180, 214), 350 + Math.sin(t) * rr(108, 126), rr(2, 5)), '#f6e2a0', 2, .95); } steam(330, 196, 4); },
+  steak3(){ board(80, 230, 630, 270); meat(390, 380, 1); shape('M214 360Q230 250 330 238L396 216L470 240Q560 256 584 356L520 340L454 372L380 344L300 376Z', ['#dfe3e5','#c6cdd1','#f3f5f6'], {base:1, shade:'#8d979c'}); for (const d of ['M330 240L356 340','M396 218L384 342','M470 242L452 366','M270 280L300 372','M530 270L520 338']) line(d, '#8d979c', 2.4, .7); at(640, 130, 0, 1, () => { shape(E(0, 0, 60), PLATE, {base:1, shade:'#cbbfa6'}); for (const d of ['M0 -46V-36','M46 0H36','M0 46V36','M-46 0H-36']) line(d, INK, 3); line('M0 0V-34', INK, 4); line('M0 0L28 18', RED[1], 4); }); },
+  steak4(){ pan(320, 350, 262); shape('M130 354Q150 262 290 258Q440 240 506 330Q520 420 380 444Q210 462 130 354Z', ['#ecdcb4','#dfc992','#f7edd3'], {base:1, line:'#a98f58', shade:'#c0a263', sz:12}); line('M210 350Q270 300 330 346T450 336', '#bfa160', 4, .7); line('M240 394Q310 372 380 398', '#bfa160', 3, .6); dots(320, 352, 160, 72, 60, DARK, 3.2); line('M400 356L560 116', '#b98a55', 16, .95); line('M400 356L560 116', '#e4c79c', 5, .8); shape(E(394, 362, 34, 22), WOOD, {base:1}); steam(240, 210, 3); },
+  steak5(){ board(60, 180, 670, 330); sliced(236, 352, 7, 1.12); knife(610, 250, -1.15, 1.05); gung(144, 442, 9); salt(360, 440, 150, 20, 18); }
+};
+const p = new URLSearchParams(location.search).get('p') || 'table';
+seed = 7 + [...p].reduce((s, k) => s + k.charCodeAt(0) * 31, 0);
+PIC[p](); grain();
+</script>

@@ -6,7 +6,8 @@
 const WH = (() => {
   const CATS = [
     {id:'trip', label:'여행', mi:'scene_honeymoon'},
-    {id:'coop', label:'협력', mi:'scene_compatibility'}   // Cooperation — 차·집처럼 함께 고르고 회의해서 정한 것
+    {id:'coop', label:'협력', mi:'scene_compatibility'},  // Cooperation — 차·집처럼 함께 고르고 회의해서 정한 것
+    {id:'recipe', label:'레시피', mi:'doori_yummy'}         // 함께 해 먹은 것
   ];
   const ITEMS = [  // 정렬은 자동: 날짜 최신 위(날짜 없으면 맨 위, 연도만 있으면 그해 맨 위) · path 없으면 '준비 중' 카드
     {cat:'trip', label:'신혼여행',               title:'이탈리아',                   date:'2027'},
@@ -16,7 +17,8 @@ const WH = (() => {
     {cat:'trip', label:'오빠의 첫 방문',         title:'호짬',   country:'베트남', date:'2026.08.07 – 08.11', path:'trip/2026-08-hochiminh/'},
     {cat:'coop', label:'왕효 하우스',            title:'아파트',                      date:'2027'},
     {cat:'coop', label:'왕효룸',                 title:'오피스텔',                    date:'2026.11.23 – 12.11', path:'coop/2026-11-room/'},
-    {cat:'coop', label:'왕효카',                 title:'차',                         date:'2026.12',            path:'coop/2026-12-car/'}
+    {cat:'coop', label:'왕효카',                 title:'차',                         date:'2026.12',            path:'coop/2026-12-car/'},
+    {cat:'recipe', label:'2026 크리스마스',      title:'홈디너',                      date:'2026.12.25',         path:'recipe/2026-12-christmas/'}
   ];
 
   const me = document.currentScript;
