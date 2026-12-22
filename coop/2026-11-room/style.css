@@ -40,6 +40,7 @@ h3{font-size:var(--t-section);font-weight:800;display:flex;align-items:baseline;
 /* 시안 그림 */
 .shot{display:block;width:100%;padding:0;border:1.5px solid var(--line);background:var(--surface);cursor:zoom-in}
 .shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+#afterShots .shot img{aspect-ratio:4/3}  /* 둘러보기 사진은 4:3 원본에 맞춤 — 세로 사진은 가운데만, 누르면 전체 */
 .shot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 figcaption{margin-top:8px}
 figcaption h3{margin-bottom:4px}
@@ -53,8 +54,7 @@ dialog.lb::backdrop{background:rgb(0 0 0 / .7)}
 .lb .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;font-weight:800}
 .lb .bar .btn{min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
 
-/* 결과 사진 자리 (아직 없음) */
-.shot.empty{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-style:dashed;cursor:default;color:var(--muted-fg);font-weight:700}
+#lbImg{display:block;max-width:100%;max-height:calc(100dvh - 120px);margin:0 auto;object-fit:contain}  /* 세로 사진도 화면 안에 */
 
 /* 공간별 — 한 줄에 공간 · 개수 · 품목 */
 .zones{padding:4px 16px;columns:2;column-gap:32px}
