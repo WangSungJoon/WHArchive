@@ -31,6 +31,7 @@ h3{font-size:var(--t-section);font-weight:800;display:flex;align-items:baseline;
 .pad{padding:16px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:760px){.g2{grid-template-columns:1fr}}
+.g2.pair{grid-template-columns:repeat(2,minmax(0,1fr))}  /* 시안·결과 대조 — 폰에서도 좌우 */
 
 /* 목록 */
 .bul li{position:relative;padding-left:14px;margin:6px 0}
