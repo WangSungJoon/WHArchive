@@ -18,23 +18,23 @@
   ]
  },
  "fuelPrice": {
-  "date": "2026-12-04 13:00 기준(전국·서울), 고급휘발유는 2026-12-04 08:00 확인값",
-  "nationalGasoline": 1852.92,
-  "seoulGasoline": 1897.66,
-  "premiumGasoline": 2314.34,
+  "date": "2026-12-23 오피넷 일일 평균(전국·서울 보통휘발유, 전국 고급휘발유)",
+  "nationalGasoline": 1808.76,
+  "seoulGasoline": 1848.48,
+  "premiumGasoline": 2233.42,
   "source": {
-   "title": "글로벌경제신문 — 전국 주유소 휘발유 1852원·경유 1840원 (오피넷 인용, 2026-12-04)",
-   "url": "https://www.getnews.co.kr/news/articleView.html?idxno=889568"
-  },
-  "premiumSource": {
-   "title": "코리안투데이 — [오늘의 유가] 12월 4일(금) (오피넷 인용, 고급휘발유 전국 평균)",
-   "url": "https://www.thekorean.today/62735"
-  },
-  "officialCheck": {
-   "title": "오피넷 지역별 평균판매가격 (직접 조회는 접속대기 시스템으로 자동 수집 불가)",
+   "title": "오피넷 지역별 평균판매가격 (2026-12-23 조회값)",
    "url": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgAreaView.do"
   },
-  "note": "오피넷 일일 평균값은 시간대별 소수점 차이 있음. 11월 넷째 주 주간 평균은 전국 1,854.1원·서울 1,898.8원."
+  "premiumSource": {
+   "title": "오피넷 제품별 평균판매가격 (2026-12-23 조회값)",
+   "url": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgSelect.do"
+  },
+  "officialCheck": {
+   "title": "오피넷 지역별 평균판매가격",
+   "url": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgAreaView.do"
+  },
+  "note": "오피넷 일일 평균값은 시간대별 소수점 차이 있음. 12월 셋째 주 주간 평균은 전국 1,833.5원·서울 1,871.4원."
  },
  "branches": [
   {

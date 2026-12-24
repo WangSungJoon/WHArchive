@@ -354,6 +354,72 @@ window.DATA = {
     "priceBasis": "개소세 5% 공식 가격표(2026.12.1), 옵션 제외 기본가",
     "effNote": "복합 8.3~9.8km/L, 21인치 휠·AWD일수록 낮음"
    },
+   "decided": true,
+   "upkeep": {
+    "asOf": "2026-12-24",
+    "insurance": 900000,
+    "wash": {
+     "price": 15000,
+     "times": 6
+    },
+    "tire": {
+     "set": 800000,
+     "lifeKm": 50000
+    },
+    "interiorOption": 170,
+    "tips": [
+     "마일리지 특약 — 연 1만km면 환급 대상, 환급률은 보험사별 확인",
+     "누구나 운전은 부부한정보다 20~30% 비쌈 — 남이 가끔 운전하면 부부한정 + 임시운전자 특약(1회 1만 5천원 안팎, 하루 전 가입)",
+     "자차 사고 때 수리비의 20~30%는 자기부담금",
+     "3년·6만km까지 무상 — 엔진오일 세트 6회, 에어컨 필터 3회, 앞 와이퍼 2회, 앞 브레이크 패드 1회, 브레이크 오일 1회",
+     "4년 차부터 엔진오일 1회 15~18만원, 연 1회",
+     "자동차세는 3년 차부터 해마다 5%씩 줄어듦",
+     "정기검사 — 첫 검사 4년 또는 5년(자동차등록증에서 확인), 이후 2년마다"
+    ],
+    "excluded": "할부 이자, 감가상각, 과태료, 운전자보험, 공채·번호판·등록 대행비",
+    "sources": [
+     {
+      "title": "제네시스 모빌리티 케어 — GV70 무상 소모품 횟수(3년·6만km)",
+      "url": "https://www.genesis.com/kr/ko/members/genesis-membership/mobility-care/gv70.html"
+     },
+     {
+      "title": "제네시스 GV70 제원 — 배기량·복합연비",
+      "url": "https://www.genesis.com/kr/ko/models/luxury-suv-genesis/gv70/specs.html"
+     },
+     {
+      "title": "오피넷 지역별 평균판매가격 — 서울 1,848.48원(2026-12-23)",
+      "url": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgAreaView.do"
+     },
+     {
+      "title": "지방세법 제127조 — 1,600cc 초과 cc당 200원",
+      "url": "https://korea.legal/wiki/%ec%a7%80%eb%b0%a9%ec%84%b8%eb%b2%95-%ec%a0%9c127%ec%a1%b0/"
+     },
+     {
+      "title": "2027년 자동차세 연납 — 1월 납부 시 약 4.58%",
+      "url": "https://money.minsinfo.com/2026/12/car-tax-annual-2027.html"
+     },
+     {
+      "title": "보험료 사례 — GV70 2.5T, 34세, 부부한정, 자차 포함 51~66만원",
+      "url": "https://carbohum-insu.com/bbs/detail_view.asp?num=726257"
+     },
+     {
+      "title": "운전자 범위별 보험료 차이 — 누구나 운전 +20~30%",
+      "url": "https://asiatop.co.kr/auto/car-insurance-driver-scope-rider/"
+     },
+     {
+      "title": "타이어 235/55R19 가격",
+      "url": "https://mycle.co.kr/tire/car/gv70/"
+     },
+     {
+      "title": "세차 비용 — 노터치 1만 2천~1만 8천원",
+      "url": "https://news-wa.com/article/automobiles/2026/05/09/20260509500008"
+     },
+     {
+      "title": "취득세 — 비영업용 승용 7%",
+      "url": "https://kbthink.com/tax-guide/car-purchase-tax.html"
+     }
+    ]
+   },
    "segment": "중형 고급 SUV",
    "priceRange": {
     "min": 5473,
@@ -363,6 +429,7 @@ window.DATA = {
    "trims": [
     {
      "name": "가솔린 2.5 터보 2WD",
+     "cc": 2497,
      "price": 5473,
      "efficiency": 9.8,
      "note": "후륜구동, 19인치 휠 기본. 21인치 휠 시 9.7km/L",
@@ -370,6 +437,7 @@ window.DATA = {
     },
     {
      "name": "가솔린 2.5 터보 AWD",
+     "cc": 2497,
      "price": 5773,
      "efficiency": 9.4,
      "note": "사륜 +300만원(오토 터레인 포함). 21인치 9.0km/L",
@@ -377,6 +445,7 @@ window.DATA = {
     },
     {
      "name": "가솔린 3.5 터보 2WD",
+     "cc": 3470,
      "price": 6023,
      "efficiency": 8.9,
      "note": "+550만원·프리뷰 전자제어 서스펜션, 21인치 8.5km/L",
@@ -384,6 +453,7 @@ window.DATA = {
     },
     {
      "name": "가솔린 3.5 터보 AWD",
+     "cc": 3470,
      "price": 6323,
      "efficiency": 8.5,
      "note": "사륜구동. 21인치 휠 시 8.3km/L",
@@ -680,23 +750,23 @@ window.DATA = {
    ]
   },
   "fuelPrice": {
-   "date": "2026-12-04 13:00 기준(전국·서울), 고급휘발유는 2026-12-04 08:00 확인값",
-   "nationalGasoline": 1852.92,
-   "seoulGasoline": 1897.66,
-   "premiumGasoline": 2314.34,
+   "date": "2026-12-23 오피넷 일일 평균(전국·서울 보통휘발유, 전국 고급휘발유)",
+   "nationalGasoline": 1808.76,
+   "seoulGasoline": 1848.48,
+   "premiumGasoline": 2233.42,
    "source": {
-    "title": "글로벌경제신문 — 전국 주유소 휘발유 1852원·경유 1840원 (오피넷 인용, 2026-12-04)",
-    "url": "https://www.getnews.co.kr/news/articleView.html?idxno=889568"
-   },
-   "premiumSource": {
-    "title": "코리안투데이 — [오늘의 유가] 12월 4일(금) (오피넷 인용, 고급휘발유 전국 평균)",
-    "url": "https://www.thekorean.today/62735"
-   },
-   "officialCheck": {
-    "title": "오피넷 지역별 평균판매가격 (직접 조회는 접속대기 시스템으로 자동 수집 불가)",
+    "title": "오피넷 지역별 평균판매가격 (2026-12-23 조회값)",
     "url": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgAreaView.do"
    },
-   "note": "오피넷 일일 평균값은 시간대별 소수점 차이 있음. 11월 넷째 주 주간 평균은 전국 1,854.1원·서울 1,898.8원."
+   "premiumSource": {
+    "title": "오피넷 제품별 평균판매가격 (2026-12-23 조회값)",
+    "url": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgSelect.do"
+   },
+   "officialCheck": {
+    "title": "오피넷 지역별 평균판매가격",
+    "url": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgAreaView.do"
+   },
+   "note": "오피넷 일일 평균값은 시간대별 소수점 차이 있음. 12월 셋째 주 주간 평균은 전국 1,833.5원·서울 1,871.4원."
   },
   "branches": [
    {

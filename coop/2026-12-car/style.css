@@ -86,7 +86,12 @@ h3>.mi{width:36px;height:36px}
 .fuelbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;font-size:var(--t-label);font-weight:600}
 .fuelbar label{display:flex;align-items:center;gap:6px}
 .fuelbar input{width:84px;padding:4px 8px;border:1.5px solid var(--line);background:var(--bg);text-align:right}
-.fuelbar input:focus{outline:2px solid var(--mark);outline-offset:1px}
+.fuelbar input,.fuelbar select{font-size:16px;min-height:44px}
+.fuelbar select{padding:4px 8px;border:1.5px solid var(--line);border-radius:0;background:var(--bg);color:inherit}
+.fuelbar [data-up=ins]{width:108px}
+.figs.up3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trims tr.sum td{background:var(--surface);border-top:1.5px solid var(--line)}
+.fuelbar input:focus,.fuelbar select:focus{outline:2px solid var(--mark);outline-offset:1px}
 
 /* 비교표 */
 .cmp{width:100%;border-collapse:collapse;font-size:var(--t-label);background:var(--card);border:1.5px solid var(--line);table-layout:fixed}

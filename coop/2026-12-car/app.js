@@ -26,14 +26,14 @@
 
   /* ── 기름값 상태 — 종합 카드·비교표·차종 페이지가 공유 ── */
   const fp = C.fuelPrice || {};
-  const fuel = {p: Math.round(fp.seoulGasoline || fp.nationalGasoline || 1900), km: 1000};
+  const fuel = {p: Math.round(fp.seoulGasoline || fp.nationalGasoline || 1900), km: 10000};  // km은 연 주행
   const fpDay = String(fp.date || '').slice(0, 10);
   const calc = c => {
     const t = c.fuel?.tankL, lo = c.efficiency?.min, hi = c.efficiency?.max ?? lo;
     return {
       full: t ? t * fuel.p : null,
       reach: t && lo ? [Math.round(t * lo / 10) * 10, Math.round(t * hi / 10) * 10] : null,
-      month: hi ? [Math.round(fuel.km / hi * fuel.p / 1000) * 1000, Math.round(fuel.km / lo * fuel.p / 1000) * 1000] : null,
+      month: hi ? [Math.round(fuel.km / 12 / hi * fuel.p / 1000) * 1000, Math.round(fuel.km / 12 / lo * fuel.p / 1000) * 1000] : null,
     };
   };
   const wonR = r => r ? (r[0] === r[1] ? won(r[0]) : `${r[0].toLocaleString('ko-KR')}~${won(r[1])}`) : '–';
@@ -48,14 +48,64 @@
     document.querySelectorAll('.cmp [data-best]').forEach(el => el.classList.remove('best'));
     cheapest(k => k.full).forEach(id => document.querySelector(`.cmp [data-full="${id}"]`)?.classList.add('best'));
     cheapest(k => k.month?.[0]).forEach(id => document.querySelector(`.cmp [data-month="${id}"]`)?.classList.add('best'));
-    document.querySelectorAll('[data-kmlabel]').forEach(el => el.textContent = fuel.km.toLocaleString('ko-KR') + 'km');
+    document.querySelectorAll('[data-kmlabel]').forEach(el => el.textContent = '연 ' + fuel.km.toLocaleString('ko-KR') + 'km');
+    refreshUpkeep();
   }
   const fuelBar = () => `<div class="fuelbar">
       <label>휘발유 <input data-fuel="p" type="number" inputmode="numeric" min="1000" max="3000" step="10" value="${fuel.p}"> 원/L</label>
-      <label>월 주행 <input data-fuel="km" type="number" inputmode="numeric" min="100" max="10000" step="100" value="${fuel.km}"> km</label>
+      <label>연 주행 <input data-fuel="km" type="number" inputmode="numeric" min="1000" max="100000" step="1000" value="${fuel.km}"> km</label>
       <span class="meta">${fpDay ? `오피넷 ${esc(fpDay)} 서울 평균 ${won(fp.seoulGasoline)}` : ''}</span>
     </div>`;
+
+  /* ── 유지비 — 확정한 차(upkeep 데이터가 있는 차) 하나만 ── */
+  const UC = cars.find(c => c.upkeep), U = UC?.upkeep;
+  const up = {trim: 0, ins: U?.insurance, etc: 0};  // 등급 · 연 보험료 · 월 주차·통행료
+  function upkeep() {
+    const t = UC.trims[up.trim], n = x => x.toLocaleString('ko-KR');
+    const gas = fuel.km / t.efficiency * fuel.p, tax = t.cc * 200 * 1.3;
+    const rows = [
+      ['기름값', `${n(fuel.km)}km ÷ ${t.efficiency}km/L × ${n(fuel.p)}원`, gas],
+      ['자동차보험', '누구나 운전(가족 외 포함) + 자차 · 추정', up.ins],
+      ['자동차세', `${n(t.cc)}cc × 200원 + 지방교육세 30%`, tax],
+      ['타이어 적립', `4짝 ${n(U.tire.set / 1e4)}만원, ${n(U.tire.lifeKm / 1e4)}만km마다 교체`, U.tire.set * fuel.km / U.tire.lifeKm],
+      ['노터치 세차', `${n(U.wash.price)}원 × ${U.wash.times}회(두 달에 한 번)`, U.wash.price * U.wash.times],
+      ['엔진오일 등 소모품', '3년·6만km까지 제네시스 무상', 0],
+      ...(up.etc ? [['주차·통행료', `월 ${n(up.etc)}원`, up.etc * 12]] : [])
+    ];
+    return {t, gas, tax, rows, sum: rows.reduce((s, r) => s + r[2], 0)};
+  }
+  function refreshUpkeep() {
+    if (!U) return;
+    const k = upkeep(), man1 = x => (Math.round(x / 1e3) / 10).toLocaleString('ko-KR') + '만원';
+    document.querySelectorAll('[data-upm]').forEach(el => el.textContent = '월 약 ' + man1(k.sum / 12));
+    $('upFigs').innerHTML = [['1년', man1(k.sum)], ['한 달', man1(k.sum / 12)], ['1km', fuel.km ? won(k.sum / fuel.km) : '–']].map(([a, b]) => `<div class="fig"><span>${a}</span><b>${b}</b></div>`).join('');
+    $('upRows').innerHTML = k.rows.map(([a, d, v]) => `<tr><td><b>${a}</b><span class="tdesc">${esc(d)}</span></td><td>${won(v)}</td><td>${won(v / 12)}</td></tr>`).join('') +
+      `<tr class="sum"><td><b>합계</b></td><td><b>${won(k.sum)}</b></td><td><b>${won(k.sum / 12)}</b></td></tr>`;
+    $('upTips').innerHTML = [
+      `첫해 취득세 약 ${man1((k.t.price + U.interiorOption) * 1e4 / 1.1 * .07)} — 채택 내장 옵션 포함 가격 기준, 다른 옵션을 넣으면 늘어남`,
+      `자동차세를 1월에 한꺼번에 내면 약 ${won(Math.round(k.tax * .05 * 334 / 365 / 100) * 100)} 할인`,
+      `실제 연비가 공인보다 15% 낮으면 기름값 연 ${man1(k.gas / .85 - k.gas)} 추가`,
+      ...U.tips].map(x => `<li>${esc(x)}</li>`).join('');
+  }
+  const upkeepBox = () => `<div id="upkeep">
+      <h2>예상 유지비 <small>${esc(U.asOf)} 기준</small>${mi('scene_budget')}</h2>
+      <div class="fuelbar">
+        <label>등급 <select data-up="trim">${UC.trims.map((t, i) => `<option value="${i}">${esc(t.name.replace('가솔린 ', ''))}</option>`).join('')}</select></label>
+        <label>휘발유 <input data-fuel="p" type="number" inputmode="numeric" min="1000" max="3000" step="10" value="${fuel.p}"> 원/L</label>
+        <label>연 주행 <input data-fuel="km" type="number" inputmode="numeric" min="1000" max="100000" step="1000" value="${fuel.km}"> km</label>
+        <label>연 보험료 <input data-up="ins" type="number" inputmode="numeric" min="0" step="10000" value="${up.ins}"> 원</label>
+        <label>월 주차·통행료 <input data-up="etc" type="number" inputmode="numeric" min="0" step="10000" value="0"> 원</label>
+      </div>
+      <div class="figs up3 num" id="upFigs"></div>
+      <table class="trims num"><thead><tr><th>항목</th><th>1년</th><th>한 달</th></tr></thead><tbody id="upRows"></tbody></table>
+      <p class="meta" style="margin-top:6px">휘발유: 오피넷 ${esc(fpDay)} 서울 평균 · 보험료: 30대 중반·부부한정 견적 사례(51~66만원)에 신차 값과 누구나 운전을 더한 추정. 나이·경력에 따라 크게 달라 실제 견적 입력 필요</p>
+      <div class="box pad" style="margin-top:12px"><h3>놓치기 쉬운 것</h3><ul class="bul num" id="upTips"></ul>
+        <p class="meta" style="margin-top:8px">합계에 없는 것: ${esc(U.excluded)}</p></div>
+      <details class="box" style="margin-top:12px"><summary>유지비 출처</summary><div class="inner">${srcList(U.sources)}</div></details>
+    </div>`;
   document.addEventListener('input', e => {
+    const u = e.target.dataset?.up;
+    if (u) { up[u] = +e.target.value || 0; return refreshUpkeep(); }
     const k = e.target.dataset?.fuel; if (!k) return;
     fuel[k] = +e.target.value || 0;
     document.querySelectorAll(`[data-fuel="${k}"]`).forEach(x => { if (x !== e.target) x.value = e.target.value; });
@@ -72,12 +122,13 @@
     <div class="g2">${cars.map(c => `<a class="box car" href="#${c.id}" style="${carVar(c)}">
       <div class="car-photo"><img src="${esc(heroImg(c))}" alt="${esc(c.name)}"></div>
       <div class="car-body">
-        <div class="car-name"><i class="dot"></i>${esc(c.name)}</div>
+        <div class="car-name"><i class="dot"></i>${esc(c.name)}${c.decided ? ' <span class="tag adopt">확정</span>' : ''}</div>
         <div class="tagline">${esc(B(c).tagline || c.oneLine)}</div>
         <dl class="kv num">
           <dt>가격</dt><dd>${manR(c.priceRange?.min, c.priceRange?.max)}</dd>
           <dt>연비</dt><dd>${kml(c.efficiency?.min, c.efficiency?.max)}</dd>
           <dt>가득 주유</dt><dd data-full="${c.id}"></dd>
+          ${c.upkeep ? '<dt>예상 유지비</dt><dd data-upm></dd>' : ''}
           <dt>좌석</dt><dd>${esc(c.body?.seats)}인승</dd>
           ${pickOf(c).ext ? `<dt>채택 색상</dt><dd>${esc([pickOf(c).ext, pickOf(c).int].filter(Boolean).map(x => x.name.replace(/\s*\(.*\)$/, '')).join(' + '))}</dd>` : ''}
         </dl>
@@ -217,6 +268,8 @@
       ${(({ext, int}) => ext || int ? `<div class="box pad pick"><h3>최종 채택${mi('woori_celebrating')}</h3><div class="pick-row">${[['외장', ext], ['내장', int]].filter(([, x]) => x).map(([k, x]) => `<figure>
         <button type="button" data-src="${esc(x.img)}" data-cap="${esc(`${c.name} · ${k} ${x.name}`)}"><img src="${esc(x.img)}" alt="${esc(`${c.name} ${k} ${x.name}`)}"></button>
         <figcaption><span class="meta">${k}</span><b>${esc(x.name)}</b></figcaption></figure>`).join('')}</div></div>` : '')(pickOf(c))}
+
+      ${c.upkeep ? upkeepBox() : ''}
 
       ${c.interiorColors?.length ? `<div>
         <h2>내장 색상${mi('woori_pondering')}</h2>
