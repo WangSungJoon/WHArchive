@@ -37,6 +37,17 @@
   summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
   summary::before{content:'+';width:20px;color:var(--accent);font-weight:900}
   details[open] summary::before{content:'–'}
+  dialog.play [hidden]{display:none}
+  .play-open{min-height:44px;padding:0 20px;margin:5px 0 0 5px;font-size:var(--t-body)}
+  .play-open + .sub{margin:8px 0 12px}
+  dialog.play{max-height:calc(100dvh - 24px);overflow-y:auto;padding:16px}
+  .play .art{max-width:260px;margin:4px auto}
+  .play h3{font-size:var(--t-title);margin:0}
+  .play p{margin:4px 0 0}
+  .clock{font-size:56px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+  .clock.off{color:var(--muted-fg)}
+  .play-b{display:flex;gap:10px;padding:5px 0 0 5px;margin-top:12px}
+  .play-b .btn{flex:1;min-height:44px;margin:0}
   .src{font-size:var(--t-label);color:var(--muted-fg);margin-top:24px}
   @media (max-width:640px){
     .steps li{grid-template-columns:1fr;gap:8px;padding:20px 0}
@@ -67,8 +78,8 @@
   <section>
     <h2>메뉴</h2>
     <div class="menu">
-      <button class="btn raise" data-go="1"><img class="art" src="img/pasta.webp" width="800" height="600" alt="">파슬리 알리올리오<small>영화 〈아메리칸 셰프〉</small></button>
-      <button class="btn raise" data-go="2"><img class="art" src="img/sweet.webp" width="800" height="600" alt="">갈릭 마요 고구마<small>포르투의 그 맛</small></button>
+      <button class="btn raise" data-go="1"><img class="art" src="img/pasta.webp?v=2" width="800" height="600" alt="">파슬리 알리올리오<small>영화 〈아메리칸 셰프〉</small></button>
+      <button class="btn raise" data-go="2"><img class="art" src="img/sweet.webp?v=2" width="800" height="600" alt="">갈릭 마요 고구마<small>포르투의 그 맛</small></button>
       <button class="btn raise" data-go="3"><img class="art" src="img/steak.webp" width="800" height="600" alt="">살치살 스테이크<small>들깨치즈 소스</small></button>
     </div>
   </section>
@@ -81,6 +92,8 @@
   <section>
     <h2>세 접시 시간표<img class="mi" src="../../img/wd/scene_calendar.webp" alt="" aria-hidden="true"></h2>
     <p class="lead">먹는 시각에서 거꾸로 센 시간 · 화구 2개와 에어프라이어 기준</p>
+    <button class="btn btn-solid raise play-open" id="playOpen">▶ 요리 시작</button>
+    <p class="sub">단계마다 소리와 음성으로 알림 · 화면은 켜 둔 채로</p>
     <div class="card"><ol class="tl" id="time"></ol></div>
   </section>
   <div class="pager"><span></span><button class="btn raise" data-go="1">파스타 →</button></div>
@@ -93,7 +106,7 @@
   <header class="hero">
     <h1>파슬리 알리올리오<img class="mi h" src="../../img/wd/woori_yummy.webp" alt="" aria-hidden="true"></h1>
     <div class="meta"><span class="pill">2인분</span><span class="pill">약 20분</span><span class="pill">영화 〈아메리칸 셰프〉</span></div>
-    <img class="art top" src="img/pasta.webp" width="800" height="600" alt="파슬리를 듬뿍 올린 알리올리오 색연필 그림">
+    <img class="art top" src="img/pasta.webp?v=2" width="800" height="600" alt="파슬리를 듬뿍 올린 알리올리오 색연필 그림">
   </header>
   <div data-recipe="pasta"></div>
   <div class="pager"><button class="btn raise" data-go="0">← 한상</button><button class="btn raise" data-go="2">고구마 →</button></div>
@@ -107,7 +120,7 @@
     <h1>갈릭 마요 고구마<img class="mi h" src="../../img/wd/doori_love.webp" alt="" aria-hidden="true"></h1>
     <div class="meta"><span class="pill">2인분</span><span class="pill">약 60분</span><span class="pill">에어프라이어</span></div>
     <p class="sub" style="margin:10px 0 0">Batata Doce Frita · 포르투 <a class="link" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Z9qYLQkcoxLyVBGW6">Muro do Bacalhau ↗</a>에서 먹은 맛</p>
-    <img class="art top" src="img/sweet.webp" width="800" height="600" alt="갈릭 마요를 지그재그로 뿌린 고구마 색연필 그림">
+    <img class="art top" src="img/sweet.webp?v=2" width="800" height="600" alt="갈릭 마요를 지그재그로 뿌린 고구마 색연필 그림">
   </header>
   <div data-recipe="sweet"></div>
   <div class="pager"><button class="btn raise" data-go="1">← 파스타</button><button class="btn raise" data-go="3">스테이크 →</button></div>
@@ -147,6 +160,24 @@
 
 </main>
 
+<dialog class="big play" id="play" aria-label="요리 타이머">
+  <div class="sub num" id="plTop"></div>
+  <img class="art" id="plImg" width="800" height="600" alt="">
+  <div aria-live="polite"><h3 id="plT"></h3><p id="plD"></p></div>
+  <div class="clock num" id="plClock" role="timer"></div>
+  <div class="sub" id="plNext"></div>
+  <div class="play-b" id="plCtl">
+    <button class="btn raise" data-p="prev">← 이전</button>
+    <button class="btn btn-solid raise" data-p="pause"></button>
+    <button class="btn raise" data-p="next">다음 →</button>
+  </div>
+  <div class="play-b">
+    <button class="btn raise" data-p="more" id="plMore">+1분</button>
+    <button class="btn raise" data-p="stop" id="plStop">끝내기</button>
+    <button class="btn raise" data-p="close">접어 두기</button>
+  </div>
+</dialog>
+
 <nav class="nav" aria-label="페이지">
   <div class="nav-in" id="nav">
     <div role="tablist" style="display:contents">
@@ -170,23 +201,35 @@ const link = (t, u) => '<a class="link" target="_blank" rel="noopener" href="' +
 /* ═════════ 데이터 ═════════ */
 /* 장보기 — id는 저장 키라 바꾸지 않는다 */
 const BUY = [
-  {h:'채소 · 과일', list:[['sweet','호박고구마 400g','지름 5cm 안팎으로 고른 것'], ['garlic','통마늘 1통','파스타 8쪽 + 마요 1쪽'], ['parsley','이탈리안 파슬리 1팩','파스타 20g + 고구마 2g'], ['lemon','레몬 1개','파스타 ½개 + 마요 4ml'], ['chive','차이브 또는 실파','3g']]},
-  {h:'고기 · 양념', list:[['steak','스테이크 밀키트 2팩','12/23 23시 전 주문'], ['pasta','스파게티 160g',''], ['oil','올리브유','파스타 70ml + 고구마 20ml + 굽기'], ['mayo','헬만스 리얼 마요네즈 60g',''], ['chili','페페론치노 4개',''], ['spice','스위트 파프리카 · 흰 후추 · 플레이크 소금',''], ['butter','버터','선택 — 파스타 마무리']]}
+  {h:'살 것 · 채소', list:[['sweet','호박고구마 400g','지름 5cm 안팎으로 고른 것'], ['garlic','통마늘 1통','파스타 8쪽 + 마요 1쪽'], ['parsley','이탈리안 파슬리 1팩','파스타 20g + 고구마 2g']]},
+  {h:'살 것 · 고기와 양념', list:[['steak','스테이크 밀키트 2팩','12/23 23시 전 주문'], ['pasta','스파게티 160g',''], ['lemonjuice','레몬즙 20ml','파스타 15ml + 마요 4ml'], ['paprika','스위트 파프리카 가루','고구마 1g'], ['mayo','헬만스 리얼 마요네즈 60g',''], ['butter','버터','선택 — 파스타 15g + 스테이크 한 조각']]},
+  {h:'집에 있는 것 · 양 확인', list:[['oil','올리브유 105ml','파스타 70 + 고구마 15 + 마요 5 + 스테이크 15ml'], ['chili','페페론치노 4개',''], ['salt','소금 40g','파스타 물 20g + 고구마 물 10g + 간 맞추기'], ['pepper','후추','']]}
 ];
-/* 시간표 — 먹는 시각까지 남은 분 */
+const HAVE = {chili:true, salt:true, pepper:true};  // 이미 있는 것 — 처음부터 체크
+/* 시간표 — [먹는 시각까지 남은 분, 할 일, 설명, 그림]. 재생 타이머도 이 표를 그대로 읽는다 */
 const TIME = [
-  [75,'마늘 갈아 레몬즙에 담그기','고구마 · 10분 두면 매운맛이 부드러워짐'],
-  [65,'갈릭 마요 섞어 냉장','고구마 · 이어서 고구마 썰고 물 끓이기'],
-  [50,'고구마 삶기','다시 끓으면 6분 → 15분 말리기'],
-  [40,'재료 손질','마늘 얇게, 파슬리 잘게 · 스테이크 냉장고에서 꺼내기'],
-  [30,'파스타 물 올리기 · 에어프라이어 예열','예열 200℃ 5분 · 고구마에 올리브유 바르기'],
-  [24,'고구마 1차 굽기','180℃ 8분 → 뒤집어 200℃ 6분'],
-  [20,'스테이크 굽기','앞뒤 2분씩 → 포일 덮어 5분'],
-  [15,'면 삶기 · 소스 데우기','고기 구운 팬에 소스, 끝나면 불을 비움'],
-  [12,'마늘 볶기','약한 중불, 가장자리가 노릇할 때까지'],
-  [7,'면을 팬으로 · 스테이크 썰기','면수와 함께 버무리기'],
-  [3,'불 끄고 파슬리 · 레몬','고구마에 마요와 파프리카'],
-  [0,'메리 크리스마스','세 접시 한꺼번에']
+  [75,'마늘 갈아 레몬즙에 담그기','고구마 · 마늘 1쪽, 레몬즙 4ml. 10분 두면 매운맛이 부드러워짐','sweet1'],
+  [65,'갈릭 마요 섞어 냉장','고구마 · 마요 60g, 올리브유 5ml, 물 3ml, 후추','sweet1'],
+  [60,'고구마 썰고 물 끓이기','고구마 · 3cm 원통, 물 1L에 소금 10g','sweet2'],
+  [50,'고구마 삶기','고구마 · 다시 끓으면 중불로 6분','sweet3'],
+  [42,'고구마 건져 말리기','고구마 · 채반에서 15분','sweet4'],
+  [40,'재료 손질','파스타 · 마늘 얇게, 파슬리 잘게. 스테이크는 꺼내서 물기 닦고 소금, 후추','pasta1'],
+  [30,'파스타 물 올리기','파스타 · 물 2L에 소금 20g','pasta2'],
+  [27,'고구마에 기름 바르기','고구마 · 올리브유 15ml 골고루','sweet4'],
+  [25,'고구마 1차 굽기','고구마 · 에어프라이어 180℃ 8분, 예열 없이','sweet5'],
+  [20,'스테이크 굽기','스테이크 · 센 불에 올리브유 15ml, 한 면 2분','steak2'],
+  [18,'스테이크 뒤집기','스테이크 · 2분, 마지막에 버터','steak2'],
+  [17,'고구마 뒤집기','고구마 · 에어프라이어 200℃ 6분','sweet5'],
+  [16,'스테이크 꺼내 쉬게 하기','스테이크 · 포일을 느슨하게 덮기','steak3'],
+  [15,'소스 데우기','스테이크 · 고기 구운 팬에 약불로 1분','steak4'],
+  [14,'면 삶기','파스타 · 센 불 7분, 면수 한 컵 남기기','pasta2'],
+  [12,'마늘 볶기','파스타 · 올리브유 70ml, 약한 중불. 노릇하면 페페론치노','pasta3'],
+  [11,'고구마 색 확인','고구마 · 연하면 2–4분 더, 다 됐으면 끄고 안에 두기','sweet5'],
+  [7,'면을 팬으로','파스타 · 면수 70ml와 함께 중불에서 버무리기','pasta4'],
+  [5,'불 끄고 파슬리 · 레몬즙','파스타 · 파슬리 20g, 레몬즙 15ml','pasta5'],
+  [4,'스테이크 썰어 담기','스테이크 · 결 반대로, 소스 위에 고기와 궁채','steak5'],
+  [2,'고구마 담기','고구마 · 마요는 지그재그, 파프리카와 파슬리','sweet6'],
+  [0,'메리 크리스마스','세 접시 한꺼번에','table']
 ];
 /* 조사 기준일 2026-12-22 — 컬리 상품 상세(회원가), 쿠팡 검색 목록 */
 const PICK = {price:21030, qty:2};
@@ -201,31 +244,31 @@ const CAND = [
 const RECIPE = {
   /* 조사 기준일 2026-12-22 — babi.sh 재현판(면 227g·기름 ½컵·마늘 ½통)을 2인 세 접시 양으로 줄임, 버터는 만개의레시피 7001633 */
   pasta:{
-    ing:[['스파게티','160g'],['마늘','8쪽'],['올리브유','70ml'],['파슬리','20g (잎만)'],['페페론치노','4개'],['레몬','½개'],['면수','70ml'],['삶는 물','물 2L + 소금 20g'],['버터','15g (선택)']],
+    ing:[['스파게티','160g'],['마늘','8쪽'],['올리브유','70ml'],['파슬리','20g (잎만)'],['페페론치노','4개'],['레몬즙','15ml (1큰술)'],['면수','70ml'],['삶는 물','물 2L + 소금 20g'],['버터','15g (선택)']],
     steps:[
       ['마늘과 파슬리 썰기','마늘은 1–2mm로 얇게 저민다. 파슬리는 물기를 닦고 잎만 다진다.',['5분'],'pasta1','마늘과 파슬리를 써는 도마'],
       ['면 삶기','끓는 소금물에 넣고 봉지 시간보다 2분 일찍 건진다. 면수 한 컵을 남긴다.',['약 7분','센 불'],'pasta2','냄비에 스파게티를 넣는 모습'],
       ['마늘 볶기','올리브유에 마늘을 넣고 계속 저으며 볶는다. 가장자리가 노릇하면 페페론치노를 부숴 넣는다.',['4–5분','약한 중불'],'pasta3','기름에 볶는 마늘과 페페론치노'],
       ['면과 면수 넣기','면과 면수 70ml를 넣고 흔들며 버무린다. 기름과 물이 섞여 뽀얗게 되면 된다.',['1–2분','중불'],'pasta4','팬에 면수를 붓는 모습'],
-      ['불 끄고 파슬리 · 레몬','불을 끄고 파슬리와 레몬즙을 넣어 섞는다. 버터는 이때. 소금과 후추로 맞춘다.',['30초','불 끄기'],'pasta5','파슬리를 넣고 레몬을 짜는 모습']],
+      ['불 끄고 파슬리 · 레몬즙','불을 끄고 파슬리와 레몬즙 15ml를 넣어 섞는다. 버터는 이때. 소금과 후추로 맞춘다.',['30초','불 끄기'],'pasta5','파슬리와 레몬즙을 넣는 모습']],
     tip:['마늘은 갈색이 되면 쓰다. 노릇해지기 직전에 불을 줄인다','뻑뻑하면 면수를 한 숟갈씩 더한다','파슬리는 불을 끄고 넣어야 색과 향이 산다'],
     src:'참고: ' + link('Babish 재현 레시피','https://www.babi.sh/recipes/2017/5/4/aglioeolio?rq=aglio') + ' · ' + link('만개의레시피','https://www.10000recipe.com/recipe/7001633')
   },
   sweet:{
-    ing:[['호박고구마','400g'],['올리브유','15ml'],['삶는 물','물 1L + 소금 10g'],['갈릭 마요','헬만스 마요 60g · 생마늘 3g(1쪽) · 올리브유 5ml · 레몬즙 4ml · 물 3ml · 흰 후추 한 꼬집'],['토핑','스위트 파프리카 1g · 차이브(실파) 3g · 파슬리 2g · 플레이크 소금 한 꼬집']],
+    ing:[['호박고구마','400g'],['올리브유','15ml'],['삶는 물','물 1L + 소금 10g'],['갈릭 마요','헬만스 마요 60g · 생마늘 3g(1쪽) · 올리브유 5ml · 레몬즙 4ml · 물 3ml · 후추 한 꼬집'],['토핑','스위트 파프리카 가루 1g · 파슬리 2g · 소금 한 꼬집']],
     steps:[
-      ['갈릭 마요 만들기','마늘을 곱게 갈아 레몬즙에 10분 둔다. 마요네즈, 올리브유, 물, 흰 후추를 섞어 짤주머니에 담는다.',['10분','냉장 30분'],'sweet1','볼에 섞는 갈릭 마요'],
+      ['갈릭 마요 만들기','마늘을 곱게 갈아 레몬즙에 10분 둔다. 마요네즈, 올리브유, 물, 후추를 섞어 짤주머니에 담는다.',['10분','냉장 30분'],'sweet1','볼에 섞는 갈릭 마요'],
       ['고구마 썰기','껍질을 벗기고 3cm 두께 원통으로 자른다. 모서리를 살짝 둥글린다.',['5분'],'sweet2','도마 위에 원통으로 썬 고구마'],
       ['소금물에 삶기','끓는 소금물에 넣고, 다시 끓기 시작하면 중불로 삶는다.',['6분','중불'],'sweet3','냄비에 삶는 고구마'],
       ['말리고 기름 바르기','채반에서 물기를 날린 뒤 올리브유 15ml를 골고루 바른다.',['15분'],'sweet4','채반 위의 고구마와 올리브유'],
-      ['에어프라이어에 굽기','1cm 넘게 띄워 한 층으로 놓는다. 1차로 굽고 뒤집어 2차로 굽는다. 진한 황갈색이면 꺼낸다.',['예열 200℃ 5분','180℃ 8분','200℃ 6분','필요시 +2–4분'],'sweet5','에어프라이어 속 고구마'],
-      ['뿌리고 담기','소금을 가볍게 뿌려 모아 담는다. 차가운 마요를 지그재그로, 파프리카는 체에 걸러, 허브와 플레이크 소금은 마지막에.',['3분'],'sweet6','고구마에 마요를 짜는 모습']],
+      ['에어프라이어에 굽기','1cm 넘게 띄워 한 층으로 놓는다. 1차로 굽고 뒤집어 2차로 굽는다. 진한 황갈색이면 꺼낸다.',['180℃ 8분','200℃ 6분','필요시 +2–4분'],'sweet5','에어프라이어 속 고구마'],
+      ['뿌리고 담기','소금을 가볍게 뿌려 모아 담는다. 차가운 마요를 지그재그로, 파프리카는 체에 걸러, 파슬리는 마지막에.',['3분'],'sweet6','고구마에 마요를 짜는 모습']],
     tip:['호박고구마는 무르기 쉽다. 6분을 넘기지 말고 살살 건진다','충분히 말려야 겉이 바삭해진다','고구마는 뜨겁게, 마요는 차갑게'],
     src:'참고: ' + link('Muro do Bacalhau 메뉴','https://cardapio.menu/restaurants/porto-2/muro-do-bacalhau')
   },
   /* 조사 기준일 2026-12-22 — 컬리 상품 후기에 적힌 조리 순서. 포장 설명서가 우선 */
   steak:{
-    ing:[['밀키트','2팩 (살치살 · 들깨치즈페퍼 소스 · 궁채 장아찌)'],['더할 것','올리브유 1큰술 · 소금 · 후추'],['있으면','버터 한 조각']],
+    ing:[['밀키트','2팩 (살치살 · 들깨치즈페퍼 소스 · 궁채 장아찌)'],['더할 것','올리브유 15ml (1큰술) · 소금 · 후추'],['있으면','버터 한 조각']],
     steps:[
       ['해동하고 물기 닦기','전날 밤 냉장실로 옮긴다. 굽기 20분 전에 꺼내 키친타월로 꾹꾹 누르고 소금, 후추를 뿌린다.',['전날 밤','20분 전'],'steak1','키친타월 위의 살치살'],
       ['센 불에 굽기','연기가 살짝 날 만큼 달군 팬에 올린다. 한 번만 뒤집고 마지막에 버터를 녹인다.',['앞뒤 2분씩','센 불'],'steak2','팬에 굽는 스테이크'],
@@ -243,7 +286,7 @@ document.querySelectorAll('[data-recipe]').forEach(box => {
   box.innerHTML =
     '<section><h2>재료</h2><div class="card"><dl class="kv">' + r.ing.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></div></section>' +
     '<section><h2>순서</h2><ol class="steps">' + r.steps.map(([t, d, tags, img, alt], i) =>
-      '<li><img class="art" src="img/' + img + '.webp" width="800" height="600" loading="lazy" alt="' + alt + '"><div><h3><b class="num">' + (i + 1) + '</b>' + t + '</h3>' +
+      '<li><img class="art" src="img/' + img + '.webp?v=2" width="800" height="600" loading="lazy" alt="' + alt + '"><div><h3><b class="num">' + (i + 1) + '</b>' + t + '</h3>' +
       '<div class="num">' + tags.map(x => '<span class="tag acc">' + x + '</span>').join('') + '</div><p>' + d + '</p></div></li>').join('') + '</ol></section>' +
     '<section><h2>실패 줄이기</h2><div class="card"><ul class="bul">' + r.tip.map(t => '<li>' + t + '</li>').join('') + '</ul></div></section>' +
     (r.src ? '<p class="src">' + r.src + '</p>' : '');
@@ -252,7 +295,7 @@ $('time').innerHTML = TIME.map(([m, t, d]) => '<li><div class="tm num">' + (m ? 
 $('pickPrice').textContent = won(PICK.price) + ' × ' + PICK.qty + '팩 = ' + won(PICK.price * PICK.qty) + ' (12/22 조회)';
 $('cand').innerHTML = CAND.map(([n, cut, p, w, g, u]) => '<tr><td>' + link(n, u) + '</td><td>' + cut + '</td><td>' + p + '</td><td class="num">' + won(w) + '<br>' + g + '</td></tr>').join('');
 {
-  const state = store.get('xmas_buy', {});
+  const state = {...HAVE, ...store.get('xmas_buy', {})};
   for (const g of BUY) {
     const card = document.createElement('div');
     card.className = 'card';
@@ -268,6 +311,88 @@ $('cand').innerHTML = CAND.map(([n, cut, p, w, g, u]) => '<tr><td>' + link(n, u)
   const now = new Date(new Date().toLocaleString('en-US', {timeZone:'Asia/Seoul'}));
   const n = Math.round((new Date(2026, 11, 25) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
   $('dday').innerHTML = n > 0 ? '저녁까지 <b>D-' + n + '</b>' : n ? '맛있었어요 💕' : '<b>오늘 저녁</b>';
+}
+
+/* ═════════ 요리 타이머 — TIME을 차례로 재생. 저장: {i 단계, end 단계가 끝나는 시각(ms), left 멈췄을 때 남은 ms} ═════════ */
+{
+  const KEY = 'xmas_play', last = TIME.length - 1, dlg = $('play');
+  const dur = i => (TIME[i][0] - TIME[i + 1][0]) * 6e4;
+  const mmss = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  let P = store.get(KEY, null), shown = -1, audio, lock;
+
+  function advance(){  // 시각 기준이라 화면이 잠겼다 켜져도 제 단계를 찾아간다
+    while (P && P.left === null && P.i < last && Date.now() >= P.end) { P.i++; if (P.i < last) P.end += dur(P.i); }
+  }
+  function save(){ store.set(KEY, P && P.i < last ? P : null); }
+  function awake(){  // 재생 중에만 화면 꺼짐 방지
+    const on = P && P.left === null && P.i < last;
+    if (on && !lock && !document.hidden && navigator.wakeLock) {
+      lock = navigator.wakeLock.request('screen').then(w => { w.addEventListener('release', () => { lock = null; }); return w; }).catch(() => { lock = null; });
+    } else if (!on && lock) lock.then(w => w && w.release());
+  }
+  function unlock(){ audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); }
+  function announce(){
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    if (audio) [0, .25, .5].forEach(t => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 880; g.gain.value = .25; o.connect(g).connect(audio.destination);
+      o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .15);
+    });
+    if (window.speechSynthesis) {
+      const u = new SpeechSynthesisUtterance((TIME[P.i][1] + '. ' + TIME[P.i][2]).replace(/ · /g, ', ').replace(/–/g, '에서 ').replace(/℃/g, '도').replace(/ml/g, '밀리리터').replace(/cm/g, '센티미터').replace(/(\d)g/g, '$1그램').replace(/(\d)L/g, '$1리터'));
+      u.lang = 'ko-KR'; speechSynthesis.cancel(); setTimeout(() => speechSynthesis.speak(u), 800);  // 삐 소리 다음에
+    }
+  }
+  function draw(){
+    if (!P) { $('playOpen').textContent = '▶ 요리 시작'; return; }
+    const {i} = P, [, t, d, img] = TIME[i], done = i === last;
+    const rem = done ? 0 : P.left === null ? Math.max(0, P.end - Date.now()) : P.left;
+    if (shown !== i) {
+      shown = i;
+      $('plImg').src = 'img/' + img + '.webp?v=2'; $('plT').textContent = t; $('plD').textContent = d;
+      $('plNext').textContent = done ? '' : '다음 · ' + TIME[i + 1][1];
+      $('plClock').hidden = $('plCtl').hidden = $('plMore').hidden = $('plStop').hidden = done;
+    }
+    $('plTop').textContent = (i + 1) + ' / ' + TIME.length + (done ? '' : ' · 식사 ' +
+      new Date(Date.now() + rem + TIME[i + 1][0] * 6e4).toLocaleTimeString('ko-KR', {hour:'numeric', minute:'2-digit'}));
+    $('plClock').textContent = mmss(rem);
+    $('plClock').classList.toggle('off', P.left !== null);
+    dlg.querySelector('[data-p=pause]').textContent = P.left === null ? '일시정지' : '▶ 계속';
+    $('playOpen').textContent = done ? '▶ 요리 시작' : (P.left === null ? '▶ ' : '❚❚ ') + t + ' ' + mmss(rem);
+  }
+  function jump(i){
+    P.i = i;
+    if (i < last) { P.end = Date.now() + dur(i); if (P.left !== null) P.left = dur(i); }
+    update(true);
+  }
+  function update(say){ save(); awake(); draw(); if (say) announce(); }
+
+  $('playOpen').addEventListener('click', () => {
+    unlock();
+    if (!P || P.i === last) { P = {i:0, end:0, left:null}; jump(0); }
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    unlock();
+    const act = b.dataset.p;
+    if (act === 'close') return dlg.close();
+    if (act === 'stop') { if (window.speechSynthesis) speechSynthesis.cancel(); P = null; shown = -1; update(); return dlg.close(); }
+    advance();
+    if (P.i === last) return update();
+    if (act === 'prev') jump(Math.max(0, P.i - 1));
+    if (act === 'next') jump(P.i + 1);
+    if (act === 'more') { if (P.left === null) P.end += 6e4; else P.left += 6e4; update(); }
+    if (act === 'pause') { if (P.left === null) P.left = Math.max(1, P.end - Date.now()); else { P.end = Date.now() + P.left; P.left = null; } update(); }
+  });
+  document.addEventListener('visibilitychange', awake);
+  setInterval(() => {
+    if (!P || P.i === last) return;
+    const was = P.i; advance();
+    if (P.i !== was) update(true); else draw();
+  }, 250);
+  advance(); if (P && P.i === last) P = null;  // 이미 끝난 지난 재생은 버린다
+  update();
 }
 
 /* ═════════ 페이지 넘김 (scroll-snap + 하단 탭 + #p1~#p4) — 여행 페이지와 같음 ═════════ */
@@ -286,7 +411,7 @@ pagesEl.addEventListener('scroll', sync, {passive:true});
 addEventListener('resize', () => go(Math.max(cur, 0), false));
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(Number(b.dataset.go)); });
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input')) return;
+  if (e.target.closest('input') || $('play').open) return;
   if (e.key === 'ArrowRight') go(Math.min(cur + 1, 3));
   if (e.key === 'ArrowLeft') go(Math.max(cur - 1, 0));
 });
