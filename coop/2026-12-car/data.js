@@ -357,6 +357,7 @@ window.DATA = {
    "decided": true,
    "upkeep": {
     "asOf": "2026-12-24",
+    "trim": 1,
     "insurance": 900000,
     "wash": {
      "price": 15000,

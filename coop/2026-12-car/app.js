@@ -56,7 +56,7 @@
 
   /* ── 유지비 — 확정한 차(upkeep 데이터가 있는 차) 하나만 ── */
   const UC = cars.find(c => c.upkeep), U = UC?.upkeep;
-  const up = {trim: 0, ins: U?.insurance, etc: 0};  // 등급 · 연 보험료 · 월 주차·통행료
+  const up = {trim: U?.trim ?? 0, ins: U?.insurance, etc: 0};  // 등급 · 연 보험료 · 월 주차·통행료
   function upkeep() {
     const t = UC.trims[up.trim], n = x => x.toLocaleString('ko-KR');
     const gas = fuel.km / t.efficiency * fuel.p, tax = t.cc * 200 * 1.3;
@@ -88,7 +88,7 @@
   const upkeepPage = () => `<div>
       <h2>GV70 예상 유지비 <small>${esc(U.asOf)} 기준</small>${mi('scene_budget')}</h2>
       <div class="fuelbar">
-        <label>등급 <select data-up="trim">${UC.trims.map((t, i) => `<option value="${i}">${esc(t.name.replace('가솔린 ', ''))}</option>`).join('')}</select></label>
+        <label>등급 <select data-up="trim">${UC.trims.map((t, i) => `<option value="${i}"${i === up.trim ? ' selected' : ''}>${esc(t.name.replace('가솔린 ', ''))}</option>`).join('')}</select></label>
         <label>휘발유 <input data-fuel="p" type="number" inputmode="numeric" min="1000" max="3000" step="10" value="${fuel.p}"> 원/L</label>
         <label>연 주행 <input data-fuel="km" type="number" inputmode="numeric" min="1000" max="100000" step="1000" value="${fuel.km}"> km</label>
         <label>연 보험료 <input data-up="ins" type="number" inputmode="numeric" min="0" step="10000" value="${up.ins}"> 원</label>
