@@ -159,10 +159,6 @@ details .inner h4{margin:0 0 4px;font-size:var(--t-label);font-weight:800}
 .int button{cursor:zoom-in}
 .int img{width:100%;height:100%;object-fit:cover}
 .int figcaption{flex:1;border-top:1.5px solid var(--line);padding:10px 12px;display:grid;align-content:start;gap:2px;font-size:var(--t-label)}
-.disp li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line-soft);font-size:var(--t-label)}
-.disp li:last-child{border-bottom:0}
-.st{font-weight:800;white-space:nowrap}
-.st.yes{color:var(--positive)} .st.no{color:var(--accent)} .st.ask{color:var(--warning)}
 
 /* 색상 교차 */
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -184,16 +180,8 @@ details .inner h4{margin:0 0 4px;font-size:var(--t-label);font-weight:800}
   .cross .none{display:none}
 }
 
-/* ── 지점 ── */
-.branch h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.addr{font-size:var(--t-label)}
-.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .btn{border:1.5px solid var(--line);background:var(--bg);padding:6px 12px;font-weight:800;font-size:var(--t-label);text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .btn:hover,.btn:focus-visible{background:var(--surface);outline:none}
-.mx{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-top:10px;font-size:var(--t-label);align-items:center}
-.mx>span:nth-child(odd){display:flex;align-items:center;gap:6px}
-ol.steps{margin:0;padding-left:20px;font-size:var(--t-label)}
-ol.steps li{margin:3px 0}
 .src{font-size:var(--t-meta)}
 .src li{margin:2px 0}
 .src a{word-break:break-all}

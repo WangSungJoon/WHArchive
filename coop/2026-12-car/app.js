@@ -1,5 +1,5 @@
 /* 렌더러 — 데이터: data.js(window.DATA). 재생성: python3 merge.py
-   페이지: #home(종합) · #santafe · #gv70 · #branch (해시 라우팅) */
+   페이지: #home(종합) · #santafe · #gv70 · #upkeep(유지비) (해시 라우팅) */
 (() => {
   const D = window.DATA;
   const cars = ['santafe', 'gv70'].map(id => D.cars.find(c => c.id === id)).filter(Boolean);
@@ -20,9 +20,6 @@
   const pickOf = c => ({ext: c.exteriorColors?.find(x => x.adopted), int: c.interiorColors?.find(x => x.adopted)});
   const heroImg = c => pickOf(c).ext?.img || c.exteriorColors?.find(x => x.img)?.img || c.gallery?.[0]?.src;
   const ADOPT = '<span class="tag adopt">채택</span>';
-  const stClass = s => /있음|확인됨/.test(s || '') ? 'yes' : /없음/.test(s || '') ? 'no' : 'ask';
-  const tel = p => p ? `<a class="btn" href="tel:${esc(String(p).replace(/[^\d+]/g, ''))}">전화 ${esc(p)}</a>` : '';
-  const mapBtn = u => u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">지도</a>` : '';
 
   /* ── 기름값 상태 — 종합 카드·비교표·차종 페이지가 공유 ── */
   const fp = C.fuelPrice || {};
@@ -82,13 +79,14 @@
     $('upRows').innerHTML = k.rows.map(([a, d, v]) => `<tr><td><b>${a}</b><span class="tdesc">${esc(d)}</span></td><td>${won(v)}</td><td>${won(v / 12)}</td></tr>`).join('') +
       `<tr class="sum"><td><b>합계</b></td><td><b>${won(k.sum)}</b></td><td><b>${won(k.sum / 12)}</b></td></tr>`;
     $('upTips').innerHTML = [
-      `첫해 취득세 약 ${man1((k.t.price + U.interiorOption) * 1e4 / 1.1 * .07)} — 채택 내장 옵션 포함 가격 기준, 다른 옵션을 넣으면 늘어남`,
-      `자동차세를 1월에 한꺼번에 내면 약 ${won(Math.round(k.tax * .05 * 334 / 365 / 100) * 100)} 할인`,
-      `실제 연비가 공인보다 15% 낮으면 기름값 연 ${man1(k.gas / .85 - k.gas)} 추가`,
-      ...U.tips].map(x => `<li>${esc(x)}</li>`).join('');
+      ['첫해 취득세', `약 ${man1((k.t.price + U.interiorOption) * 1e4 / 1.1 * .07)}, 합계와 별도 · 옵션을 더 넣으면 늘어남`],
+      ['실제 연비', `공인보다 15% 낮으면 기름값 연 ${man1(k.gas / .85 - k.gas)} 추가`],
+      ['자동차세', `1월에 한꺼번에 내면 약 ${won(Math.round(k.tax * .05 * 334 / 365 / 100) * 100)} 할인`],
+      ['4년 차부터', '엔진오일 유상, 1회 15~18만원'],
+      ['합계에 없는 것', U.excluded]].map(([a, b]) => `<li><b>${a}</b> — ${esc(b)}</li>`).join('');
   }
-  const upkeepBox = () => `<div id="upkeep">
-      <h2>예상 유지비 <small>${esc(U.asOf)} 기준</small>${mi('scene_budget')}</h2>
+  const upkeepPage = () => `<div>
+      <h2>GV70 예상 유지비 <small>${esc(U.asOf)} 기준</small>${mi('scene_budget')}</h2>
       <div class="fuelbar">
         <label>등급 <select data-up="trim">${UC.trims.map((t, i) => `<option value="${i}">${esc(t.name.replace('가솔린 ', ''))}</option>`).join('')}</select></label>
         <label>휘발유 <input data-fuel="p" type="number" inputmode="numeric" min="1000" max="3000" step="10" value="${fuel.p}"> 원/L</label>
@@ -99,9 +97,14 @@
       <div class="figs up3 num" id="upFigs"></div>
       <table class="trims num"><thead><tr><th>항목</th><th>1년</th><th>한 달</th></tr></thead><tbody id="upRows"></tbody></table>
       <p class="meta" style="margin-top:6px">휘발유: 오피넷 ${esc(fpDay)} 서울 평균 · 보험료: 30대 중반·부부한정 견적 사례(51~66만원)에 신차 값과 누구나 운전을 더한 추정. 나이·경력에 따라 크게 달라 실제 견적 입력 필요</p>
-      <div class="box pad" style="margin-top:12px"><h3>놓치기 쉬운 것</h3><ul class="bul num" id="upTips"></ul>
-        <p class="meta" style="margin-top:8px">합계에 없는 것: ${esc(U.excluded)}</p></div>
-      <details class="box" style="margin-top:12px"><summary>유지비 출처</summary><div class="inner">${srcList(U.sources)}</div></details>
+    </div>
+    <div>
+      <h2>놓치기 쉬운 것${mi('woori_pondering')}</h2>
+      <div class="box pad"><ul class="bul num" id="upTips"></ul></div>
+    </div>
+    <div class="stack">
+      <details class="box"><summary>자세히 — 보험 · 무상 소모품 · 검사</summary><div class="inner">${list(U.tips)}</div></details>
+      <details class="box"><summary>출처</summary><div class="inner">${srcList(U.sources)}</div></details>
     </div>`;
   document.addEventListener('input', e => {
     const u = e.target.dataset?.up;
@@ -117,7 +120,6 @@
   const maxId = f => { const v = cars.map(f); const m = Math.max(...v.filter(x => x != null)); return cars[v.indexOf(m)]?.id; };
   const cheapStart = minId(c => c.priceRange?.min), bestEff = maxId(c => c.efficiency?.max);
   const row = (label, cell) => `<tr><th scope="row">${label}</th>${cars.map(cell).join('')}</tr>`;
-  const C0 = C.brief || {};
   $('v-home').innerHTML = `
     <div class="g2">${cars.map(c => `<a class="box car" href="#${c.id}" style="${carVar(c)}">
       <div class="car-photo"><img src="${esc(heroImg(c))}" alt="${esc(c.name)}"></div>
@@ -151,7 +153,6 @@
           ${row('크기', c => `<td>${esc(c.segment)}</td>`)}
           ${row('좌석', c => `<td>${esc(c.body?.seats)}인승</td>`)}
           ${row('트렁크', c => `<td>${esc(B(c).trunk || c.body?.trunk)}</td>`)}
-          ${row('지점 전시', c => { const s = (C.branches || []).map(b => b.display?.[c.id]?.status); const has = s.some(x => stClass(x) === 'yes'); return `<td class="st ${has ? 'yes' : stClass(s[0])}">${has ? '일부 있음' : esc(s[0] || '전화 확인')}</td>`; })}
         </tbody>
       </table>
       <p class="meta" style="margin-top:6px">연비: 공인 복합연비 · 실주행 10~20% 차이 가능 · 가득 주유 = 탱크 용량 × 기름값</p>
@@ -233,15 +234,9 @@
 
   /* ── 차종 페이지 ── */
   const state = Object.fromEntries(cars.map(c => [c.id, Math.max(0, c.exteriorColors?.findIndex(x => x.adopted) ?? 0)])); // 선택한 외장 색 index(채택 색 우선)
-  const displayRows = c => (C.branches || []).map(b => {
-    const d = b.display?.[c.id] || {};
-    return `<li><span>${esc((b.name || '').replace('현대자동차 ', ''))}</span><span class="st ${stClass(d.status)}">${esc(d.status || '전화 확인')}</span></li>`;
-  }).join('');
-  const nearbyOf = c => (C.branches || []).flatMap(b => b.display?.[c.id]?.nearby || [])
-    .filter((n, i, a) => a.findIndex(x => x.name === n.name) === i);
 
   cars.forEach(c => {
-    const b = B(c), near = nearbyOf(c);
+    const b = B(c);
     $('v-' + c.id).innerHTML = `
       <div class="hero">
         <div>
@@ -269,8 +264,6 @@
         <button type="button" data-src="${esc(x.img)}" data-cap="${esc(`${c.name} · ${k} ${x.name}`)}"><img src="${esc(x.img)}" alt="${esc(`${c.name} ${k} ${x.name}`)}"></button>
         <figcaption><span class="meta">${k}</span><b>${esc(x.name)}</b></figcaption></figure>`).join('')}</div></div>` : '')(pickOf(c))}
 
-      ${c.upkeep ? upkeepBox() : ''}
-
       ${c.interiorColors?.length ? `<div>
         <h2>내장 색상${mi('woori_pondering')}</h2>
         <div class="ints">${c.interiorColors.map(x => `<figure class="int${x.adopted ? ' adopted' : ''}">
@@ -292,12 +285,7 @@
         </table>
       </div>
 
-      <div class="g2">
-        <div class="box pad"><h3>안전·편의</h3>${list(b.safety || c.safety, 'chips')}<p class="meta" style="margin-top:10px">보증: ${esc(b.warranty || c.warranty)}</p></div>
-        <div class="box pad"><h3>지점 전시${mi('woori_sleepy')}</h3><ul class="disp">${displayRows(c)}</ul>
-          ${near.length ? `<p class="meta" style="margin-top:8px">근처 전시: ${near.map(n => `${esc(n.name)} ${n.phone ? `<a href="tel:${esc(n.phone.replace(/[^\d+]/g, ''))}">${esc(n.phone)}</a>` : ''}`).join(' · ')}</p>` : ''}
-          <div class="btns"><a class="btn" href="#branch">지점 정보</a></div></div>
-      </div>
+      <div class="box pad"><h3>안전·편의</h3>${list(b.safety || c.safety, 'chips')}<p class="meta" style="margin-top:10px">보증: ${esc(b.warranty || c.warranty)}</p></div>
 
       ${c.gallery?.length ? `<div><h2>사진${mi('woori_love')}</h2><div class="gallery">${c.gallery.map(g => `<button type="button" data-src="${esc(g.src)}" data-cap="${esc(c.name + ' · ' + (g.caption || ''))}"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"></button>`).join('')}</div></div>` : ''}
 
@@ -344,39 +332,11 @@
       : '–';
   }
 
-  /* ── 지점 ── */
-  $('v-branch').innerHTML = `
-    <div>
-      <h2>마곡 · 영등포 · 종로 <small>${C.displayCheckedAt ? `전시 현황 ${esc(C.displayCheckedAt)} 기준 · 수시 변동` : ''}</small>${mi('scene_calendar')}</h2>
-      <div class="g3">${(C.branches || []).map(b => `<article class="box pad branch">
-        <h3>${esc(b.name)} <span class="tag">${esc(b.type)}</span></h3>
-        <div class="addr">${esc(b.address)}</div>
-        <div class="mx">${cars.map(c => { const d = b.display?.[c.id] || {}; return `<span style="${carVar(c)}"><i class="dot"></i>${SHORT[c.id]}</span><span class="st ${stClass(d.status)}">${esc(d.status || '전화 확인')}</span>`; }).join('')}</div>
-        <div class="btns">${tel(b.phone)}${mapBtn(b.mapUrl)}</div>
-        <details class="box" style="margin-top:12px"><summary>자세히</summary><div class="inner">
-          ${cars.map(c => { const d = b.display?.[c.id] || {}; return (d.note || d.nearby?.length) ? `<div><h4>${SHORT[c.id]}</h4>${d.note ? `<p>${esc(d.note)}</p>` : ''}${d.nearby?.length ? `<ul class="bul">${d.nearby.map(n => `<li>${esc(n.name)} · ${esc(n.address)} ${n.phone ? `<a href="tel:${esc(n.phone.replace(/[^\d+]/g, ''))}">${esc(n.phone)}</a>` : ''}</li>`).join('')}</ul>` : ''}</div>` : ''; }).join('')}
-          ${b.testDrive ? `<div><h4>시승</h4><p>${esc(b.testDrive)}</p></div>` : ''}
-          ${b.extra ? `<div><h4>참고</h4><p>${esc(b.extra)}</p></div>` : ''}
-          ${srcList(b.sources)}
-        </div></details>
-      </article>`).join('')}</div>
-    </div>
-
-    ${C.genesisShowrooms?.length ? `<div>
-      <h2>GV70 실물 — 제네시스 전시장${mi('doori_love')}</h2>
-      ${C.genesisSalesNote ? `<p class="meta" style="margin:-4px 0 10px">${esc(C.genesisSalesNote)}</p>` : ''}
-      <div class="g3">${C.genesisShowrooms.map(g => `<article class="box pad">
-        <h3>${esc(g.name)}</h3><div class="addr">${esc(g.address)}</div>${g.display ? `<p class="meta" style="margin-top:6px">${esc(g.display)}</p>` : ''}
-        <div class="btns">${tel(g.phone)}${mapBtn(g.mapUrl)}</div></article>`).join('')}</div>
-    </div>` : ''}
-
-    <div class="box pad">
-      <h3>전시차·시승 직접 확인${mi('woori_confident')}</h3>
-      ${C0.howTo?.length ? `<ol class="steps">${C0.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p>${esc(C.howToCheckDisplay)}</p>`}
-    </div>`;
+  /* ── 유지비 페이지 ── */
+  if (U) $('v-upkeep').innerHTML = upkeepPage();
 
   /* ── 라우팅 ── */
-  const VIEWS = ['home', ...cars.map(c => c.id), 'branch'];
+  const VIEWS = ['home', ...cars.map(c => c.id), 'upkeep'];
   history.scrollRestoration = 'manual';
   let pos = {}, cur;
   try { pos = JSON.parse(sessionStorage.getItem('car_scroll')) || {}; } catch {}
@@ -387,7 +347,7 @@
     document.querySelectorAll('.view').forEach(s => s.hidden = s.dataset.v !== v);
     document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const car = cars.find(c => c.id === v);
-    document.title = car ? `${SHORT[v]} · 왕효카` : v === 'branch' ? '지점·전시 · 왕효카' : '왕효카';
+    document.title = car ? `${SHORT[v]} · 왕효카` : v === 'upkeep' ? '유지비 · 왕효카' : '왕효카';
     cur = v;
     window.scrollTo(0, pos[v] || 0);
   }
