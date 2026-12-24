@@ -62,9 +62,8 @@
     const gas = fuel.km / t.efficiency * fuel.p, tax = t.cc * 200 * 1.3;
     const rows = [
       ['기름값', `${n(fuel.km)}km ÷ ${t.efficiency}km/L × ${n(fuel.p)}원`, gas],
-      ['자동차보험', '누구나 운전(가족 외 포함) + 자차 · 추정', up.ins],
+      ['자동차보험', '누구나 운전(가족 외 포함) + 자차 · 예상', up.ins],
       ['자동차세', `${n(t.cc)}cc × 200원 + 지방교육세 30%`, tax],
-      ['타이어 적립', `4짝 ${n(U.tire.set / 1e4)}만원, ${n(U.tire.lifeKm / 1e4)}만km마다 교체`, U.tire.set * fuel.km / U.tire.lifeKm],
       ['노터치 세차', `${n(U.wash.price)}원 × ${U.wash.times}회(두 달에 한 번)`, U.wash.price * U.wash.times],
       ['엔진오일 등 소모품', '3년·6만km까지 제네시스 무상', 0],
       ...(up.etc ? [['주차·통행료', `월 ${n(up.etc)}원`, up.etc * 12]] : [])
@@ -75,13 +74,14 @@
     if (!U) return;
     const k = upkeep(), man1 = x => (Math.round(x / 1e3) / 10).toLocaleString('ko-KR') + '만원';
     document.querySelectorAll('[data-upm]').forEach(el => el.textContent = '월 약 ' + man1(k.sum / 12));
-    $('upFigs').innerHTML = [['1년', man1(k.sum)], ['한 달', man1(k.sum / 12)], ['1km', fuel.km ? won(k.sum / fuel.km) : '–']].map(([a, b]) => `<div class="fig"><span>${a}</span><b>${b}</b></div>`).join('');
+    $('upFigs').innerHTML = [['1년', man1(k.sum)], ['월평균', man1(k.sum / 12)], ['1km', fuel.km ? won(k.sum / fuel.km) : '–']].map(([a, b]) => `<div class="fig"><span>${a}</span><b>${b}</b></div>`).join('');
     $('upRows').innerHTML = k.rows.map(([a, d, v]) => `<tr><td><b>${a}</b><span class="tdesc">${esc(d)}</span></td><td>${won(v)}</td><td>${won(v / 12)}</td></tr>`).join('') +
       `<tr class="sum"><td><b>합계</b></td><td><b>${won(k.sum)}</b></td><td><b>${won(k.sum / 12)}</b></td></tr>`;
     $('upTips').innerHTML = [
       ['첫해 취득세', `약 ${man1((k.t.price + U.interiorOption) * 1e4 / 1.1 * .07)}, 합계와 별도 · 옵션을 더 넣으면 늘어남`],
       ['실제 연비', `공인보다 15% 낮으면 기름값 연 ${man1(k.gas / .85 - k.gas)} 추가`],
       ['자동차세', `1월에 한꺼번에 내면 약 ${won(Math.round(k.tax * .05 * 334 / 365 / 100) * 100)} 할인`],
+      ['타이어', `${U.tire.lifeKm / 1e4}만km${fuel.km ? `(약 ${Math.round(U.tire.lifeKm / fuel.km * 10) / 10}년)` : ''}마다 4짝 약 ${U.tire.set / 1e4}만원, 합계와 별도`],
       ['4년 차부터', '엔진오일 유상, 1회 15~18만원'],
       ['합계에 없는 것', U.excluded]].map(([a, b]) => `<li><b>${a}</b> — ${esc(b)}</li>`).join('');
   }
@@ -95,8 +95,8 @@
         <label>월 주차·통행료 <input data-up="etc" type="number" inputmode="numeric" min="0" step="10000" value="0"> 원</label>
       </div>
       <div class="figs up3 num" id="upFigs"></div>
-      <table class="trims num"><thead><tr><th>항목</th><th>1년</th><th>한 달</th></tr></thead><tbody id="upRows"></tbody></table>
-      <p class="meta" style="margin-top:6px">휘발유: 오피넷 ${esc(fpDay)} 서울 평균 · 보험료: 30대 중반·부부한정 견적 사례(51~66만원)에 신차 값과 누구나 운전을 더한 추정. 나이·경력에 따라 크게 달라 실제 견적 입력 필요</p>
+      <table class="trims num"><thead><tr><th>항목</th><th>1년</th><th>월평균</th></tr></thead><tbody id="upRows"></tbody></table>
+      <p class="meta" style="margin-top:6px">휘발유: 오피넷 ${esc(fpDay)} 서울 평균 · 보험료: 120만원 이상으로 예상한 값. 나이·경력에 따라 크게 달라 견적이 나오면 교체</p>
     </div>
     <div>
       <h2>놓치기 쉬운 것${mi('woori_pondering')}</h2>
